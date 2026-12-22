@@ -117,6 +117,54 @@
   .modal .box{background:var(--card);border:1px solid var(--line2);border-radius:14px;width:min(720px,92vw);max-height:80vh;overflow:auto;padding:22px}
   .toast{position:fixed;bottom:22px;right:22px;background:#1f2d4a;border:1px solid var(--line2);padding:11px 16px;border-radius:10px;display:none;z-index:10}
   .toast.on{display:block}
+  /* Kho nghiệp vụ – cây chọn */
+  .kbar{display:flex;justify-content:space-between;align-items:center;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 18px;margin-bottom:16px}
+  .kver{display:flex;gap:12px;align-items:center}
+  .kver>svg{width:22px;height:22px}
+  .kgrid{display:grid;grid-template-columns:1fr 360px;gap:16px;align-items:start}
+  .kside{position:sticky;top:16px}
+  .ktools{display:flex;align-items:center;gap:14px;margin-bottom:12px;flex-wrap:wrap}
+  .khead{display:grid;grid-template-columns:28px 1fr 220px;align-items:center;padding:8px 6px;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}
+  .kcov-h{text-align:right;padding-right:6px}
+  .kr{display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:0;padding:7px 6px;border-bottom:1px solid var(--line);border-radius:6px}
+  .kr:hover{background:#1a2540}
+  .kr.sel{background:rgba(99,102,241,.08)}
+  .kr .lbl{display:flex;align-items:center;gap:8px;min-width:0;cursor:pointer}
+  .kr .tw{background:none;border:0;padding:0;width:18px;height:18px;display:grid;place-items:center;cursor:pointer;color:var(--muted);flex-shrink:0}
+  .kr .tw svg{width:15px;height:15px}
+  .kr .tag{font-size:11.5px;background:#22304d;padding:2px 8px;border-radius:6px;color:#d5dcea;flex-shrink:0}
+  .kr .tag.mod{background:rgba(99,102,241,.2);color:#c7d2fe}
+  .kr .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto;max-width:65%}
+  .kr .slug{font-family:var(--mono);font-size:11px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1 1 0}
+  .kr .cnt{font-size:11.5px;color:var(--muted);flex-shrink:0}
+  .kr.pending .nm,.kr.pending .tag{opacity:.55}
+  .kr .right{display:flex;gap:5px;align-items:center;justify-content:flex-end}
+  .cov{font-size:10.5px;padding:2px 6px;border-radius:5px;background:#1b2640;color:var(--dim);border:1px solid var(--line)}
+  .cov.on{background:var(--green-bg);color:var(--green-tx);border-color:transparent}
+  .kcb{display:grid;place-items:center;cursor:pointer}
+  .cb{width:16px;height:16px;border-radius:4px;border:1.5px solid #52607e;display:inline-grid;place-items:center;background:transparent;vertical-align:-3px}
+  .cb.on{background:var(--accent);border-color:var(--accent)}
+  .cb.on::after{content:'';width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+  .cb.part{background:var(--accent);border-color:var(--accent)}
+  .cb.part::after{content:'';width:8px;height:2px;background:#fff}
+  .cb.lock{border-style:dashed;opacity:.5;cursor:not-allowed}
+  .cb.sm{width:12px;height:12px}
+  .cb.sm.on::after{width:3px;height:6px}
+  .klegend{display:flex;gap:18px;font-size:11.5px;color:var(--muted);margin-top:14px;flex-wrap:wrap;align-items:center}
+  .sel-list{max-height:260px;overflow:auto;display:flex;flex-direction:column;gap:6px}
+  .sel-item .tag{white-space:nowrap;flex-shrink:0}
+  .sel-item{display:flex;align-items:center;gap:8px;background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:12.5px}
+  .sel-item .x{margin-left:auto;background:none;border:0;color:var(--muted);cursor:pointer}
+  .sel-item .x svg{width:13px;height:13px}
+  .kinds{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .kinds button{background:var(--card2);border:1px solid var(--line2);border-radius:10px;padding:10px;text-align:left;cursor:pointer;color:#d5dcea;font-weight:500}
+  .kinds button small{display:block;color:var(--muted);font-weight:400;font-size:11px;margin-top:3px}
+  .kinds button.on{border-color:#6366f1;background:rgba(99,102,241,.12)}
+  .kinds button:disabled{opacity:.45;cursor:not-allowed}
+  .appr{display:flex;gap:4px}
+  .appr button{font-size:11.5px;border-radius:6px;padding:2px 8px;cursor:pointer;border:1px solid var(--line2);background:var(--card);color:#d5dcea}
+  .appr button.ok{background:var(--green-bg);color:var(--green-tx);border-color:transparent}
+  @media (max-width:1300px){.kgrid{grid-template-columns:1fr}.kside{position:static}}
   /* Import – thư viện nguồn */
   .imp{display:grid;grid-template-columns:320px 1fr;gap:16px}
   .btn.sm{padding:6px 10px;font-size:12.5px;white-space:nowrap}
@@ -223,31 +271,58 @@
           <button data-tab="truyvet">Truy vết</button>
           <button data-tab="cauhinh">Cấu hình</button>
         </div>
-        <span class="hint">Bạn duyệt được</span>
+        <span class="hint">Member · chọn mục đã duyệt để sinh tài liệu</span>
       </div>
 
       <!-- ============ KHO NGHIỆP VỤ ============ -->
       <section class="panel on" id="p-kho">
-        <div class="grid2">
-          <div class="card">
-            <h2>Phiên bản 1 (hiện hành)</h2>
-            <p class="desc">Đã đọc 5 BRD của OMICX: Thiết lập tài khoản, Đăng nhập/Đăng ký/Quên mật khẩu, Mua Credit &amp; Quản lý đơn hàng, Admin Quản lý bảng giá, Hồ sơ &amp; Bảo mật. Kho hiện có đang trống nên mọi mục đều gắn nhãn mới (new).</p>
-            <input class="input" id="treeSearch" placeholder="Tìm mục" style="max-width:190px;margin-bottom:8px">
-            <div class="tree" id="tree"></div>
+        <div class="kbar">
+          <div class="kver">
+            <i data-lucide="shield-check" style="color:var(--green-tx)"></i>
+            <div><b>Kho v1 · hiện hành</b> <span class="muted">— QA lead <b style="color:#d5dcea">quidn</b> duyệt lúc 10:12 22/12/2026</span>
+              <div class="muted" style="font-size:12px;margin-top:2px" id="kStats"></div></div>
           </div>
-          <div class="card" style="align-self:start">
-            <h2 style="margin-bottom:14px">Lịch sử phiên bản</h2>
-            <table>
-              <thead><tr><th style="width:90px">Bản</th><th>Ghi chú</th><th style="width:150px">Người tạo</th><th style="width:50px"></th></tr></thead>
-              <tbody>
-                <tr>
-                  <td>v1 <span class="muted" style="font-size:12px">(177 mục)</span></td>
-                  <td style="font-size:12.5px;line-height:1.6">Đã đọc 5 BRD của OMICX: Thiết lập tài khoản, Đăng nhập/Đăng ký/Quên mật khẩu, Mua Credit &amp; Quản lý đơn hàng, Admin Quản lý bảng giá, Hồ sơ &amp; Bảo mật. Kho hiện có đang trống nên mọi mục đều gắn nhãn mới (new).</td>
-                  <td>quidn<br><span class="muted" style="font-size:12px">10:12:05 22/12/2026</span></td>
-                  <td><span class="link" onclick="openModal('Phiên bản v1','177 mục nghiệp vụ · nguồn: import #1 · người duyệt: quidn')">Xem</span></td>
-                </tr>
-              </tbody>
-            </table>
+          <div style="display:flex;align-items:center;gap:12px">
+            <span class="link" style="font-size:12.5px" onclick="showHistory()"><i data-lucide="history" style="width:14px;height:14px;vertical-align:-2px"></i> Lịch sử phiên bản</span>
+            <div class="seg" id="roleSeg" title="Mockup: xem màn hình theo vai trò">
+              <button class="on" data-r="member">Member</button><button data-r="lead">QA Lead</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="kgrid">
+          <!-- Cây -->
+          <div class="card" style="min-width:0">
+            <div class="ktools">
+              <input class="input" id="treeSearch" placeholder="Tìm module, chức năng, quy tắc (R1, AC…)" style="max-width:340px">
+              <label class="chk"><input type="checkbox" id="showPending" checked> Hiện mục chờ duyệt</label>
+              <span style="flex:1"></span>
+              <button class="btn ghost sm" onclick="expandAll(true)"><i data-lucide="chevrons-up-down"></i>Mở hết</button>
+              <button class="btn ghost sm" onclick="expandAll(false)"><i data-lucide="chevrons-down-up"></i>Thu gọn</button>
+            </div>
+            <div class="khead">
+              <label class="kcb" onclick="event.preventDefault();toggleAll()"><span class="cb" id="cbAll"></span></label>
+              <span>Mục nghiệp vụ</span>
+              <span class="kcov-h">Đã có tài liệu</span>
+            </div>
+            <div id="ktree"></div>
+            <div class="klegend">
+              <span><span class="cb on sm"></span> đã chọn</span><span><span class="cb part sm"></span> chọn một phần</span>
+              <span><i data-lucide="lock" style="width:12px;height:12px"></i> chờ QA lead duyệt – chưa chọn được</span>
+            </div>
+          </div>
+
+          <!-- Panel chọn & sinh -->
+          <div class="card kside">
+            <h2>Sinh tài liệu từ mục đã chọn</h2>
+            <p class="desc" id="selSummary"></p>
+            <div id="selList" class="sel-list"></div>
+            <div class="field" style="margin-top:14px"><label>Loại tài liệu</label>
+              <div class="kinds" id="kinds"></div>
+            </div>
+            <div class="field"><label>Yêu cầu thêm (tuỳ chọn)</label><input class="input" id="kReq" placeholder="Vd. ưu tiên ca Negative, bỏ phần UI"></div>
+            <button class="btn green" id="kGen" style="width:100%" onclick="genFromKho()"></button>
+            <p class="muted" style="font-size:11.5px;margin:10px 0 0;line-height:1.5">Chỉ sinh từ mục đã duyệt của kho hiện hành. Bản sinh ra là <b style="color:var(--amber-tx)">Nháp</b>, xem và duyệt ở tab Tài liệu.</p>
           </div>
         </div>
       </section>
@@ -508,13 +583,6 @@ const DATA = [
 const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const label = d => (d.code ? `<b>${d.code}</b> · ` : '') + esc(d.name);
 
-function renderTree(q=''){
-  q = q.trim().toLowerCase();
-  const rows = DATA.filter(d => !q || (d.name+' '+(d.code||'')+' '+d.slug).toLowerCase().includes(q));
-  document.getElementById('tree').innerHTML = rows.map(d =>
-    `<div class="row lv${d.lv}"><span class="tag">${d.t}</span><span class="name">${label(d)}</span><span class="mono">${d.slug}</span></div>`
-  ).join('') || '<p class="muted">Không tìm thấy mục phù hợp.</p>';
-}
 function cell(v, green){ return v ? `<span class="pill ${green?'green':''}">${v}</span>` : '<span class="dash">—</span>'; }
 function renderTrace(){
   const only = document.getElementById('onlyMissing').checked;
@@ -545,7 +613,6 @@ document.querySelectorAll('.tplTabs').forEach(g => g.querySelectorAll('button').
 document.querySelectorAll('.collapse').forEach(b => { if(!b.closest('.modal')) b.onclick = () => b.closest('.card').classList.toggle('closed'); });
 
 // ---- Interactions ----
-document.getElementById('treeSearch').oninput = e => renderTree(e.target.value);
 document.getElementById('onlyMissing').onchange = renderTrace;
 
 function generate(){
@@ -777,7 +844,140 @@ function approve(k){
 }
 document.getElementById('nodeSearch').oninput = () => { renderNodeTree(); lucide.createIcons(); };
 
-renderTree(); renderTrace(); renderScope(); renderImport();
+// ================= KHO NGHIỆP VỤ – cây chọn để sinh tài liệu =================
+// Cây dựng từ DATA (kho v1 đã duyệt) + 4 module còn lại (chức năng minh hoạ) + mục chờ duyệt từ import mới
+function buildTree(){
+  const root = [];
+  let mod, fn;
+  DATA.forEach(d=>{
+    const n = {...d, id:d.slug, children:[], st:'ok'};
+    if(d.t==='Module'){ mod=n; root.push(n); }
+    else if(d.t==='Chức năng'){ fn=n; mod.children.push(n); }
+    else fn.children.push(n);
+  });
+  // mục chờ QA lead duyệt (lần import #2)
+  const tts = root[0].children.find(f=>f.slug.endsWith('text-to-speech'));
+  tts.children.push(
+    {t:'Quy tắc', name:'Giới hạn số giọng đọc trên một bảng giá', slug:tts.slug+'/r-new1', id:tts.slug+'/r-new1', children:[], st:'pending'},
+    {t:'Quy tắc', name:'Bắt buộc nhập đơn giá > 0 khi bật giọng đọc', slug:tts.slug+'/r-new2', id:tts.slug+'/r-new2', children:[], st:'pending'});
+  const extra = [
+    ['thiet-lap-tai-khoan','Thiết lập tài khoản',['Khởi tạo tenant','Thông tin doanh nghiệp','Mời thành viên']],
+    ['dang-nhap-dang-ky-quen-mat-khau','Đăng nhập/Đăng ký/Quên mật khẩu',['Đăng nhập','Đăng ký','Quên mật khẩu']],
+    ['mua-credit-quan-ly-don-hang','Mua Credit & Quản lý đơn hàng',['Mua Credit','Quản lý đơn hàng']],
+    ['ho-so-bao-mat','Hồ sơ & Bảo mật',['Hồ sơ cá nhân','Bảo mật tài khoản']],
+  ];
+  extra.forEach(([s,name,fns])=>root.push({t:'Module', name, slug:s, id:s, st:'ok', brd:null, children:fns.map(f=>{
+    const fs = s+'/'+f.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/[^a-z0-9]+/g,'-');
+    return {t:'Chức năng', name:f, slug:fs, id:fs, st:'ok', children:[]};
+  })}));
+  return root;
+}
+const KT = buildTree();
+const KIDX = {}; (function idx(ns,p){ ns.forEach(n=>{ n.parent=p; KIDX[n.id]=n; idx(n.children,n); }); })(KT,null);
+let kSel = new Set(), kOpen = new Set([KT[0].id, KT[0].id+'/cau-hinh-bang-gia-text-to-speech']), kRole='member', kKind='BRD';
+
+const leaves = n => n.children.length ? n.children.flatMap(leaves) : [n];
+const okLeaves = n => leaves(n).filter(l=>l.st==='ok');
+function cbState(n){
+  const ls = okLeaves(n); if(!ls.length) return n.st==='pending' ? 'lock' : '';
+  const c = ls.filter(l=>kSel.has(l.id)).length;
+  return c===0 ? '' : c===ls.length ? 'on' : 'part';
+}
+function toggleNode(id){
+  const n = KIDX[id], ls = okLeaves(n); if(!ls.length){ toast('Mục đang chờ QA lead duyệt – chưa dùng để sinh tài liệu được'); return; }
+  const all = ls.every(l=>kSel.has(l.id));
+  ls.forEach(l=> all ? kSel.delete(l.id) : kSel.add(l.id));
+  renderKho();
+}
+function toggleAll(){ const ls = KT.flatMap(okLeaves); const all = ls.every(l=>kSel.has(l.id)); ls.forEach(l=>all?kSel.delete(l.id):kSel.add(l.id)); renderKho(); }
+function toggleOpen(id){ kOpen.has(id)?kOpen.delete(id):kOpen.add(id); renderKho(); }
+function expandAll(v){ kOpen = new Set(v ? Object.values(KIDX).filter(n=>n.children.length).map(n=>n.id) : []); renderKho(); }
+
+function covBadges(n){
+  const has = (k)=> k==='BRD' ? !!n.brd : k==='TC' ? !!n.tc : false;
+  return ['BRD','SRS','TC','Auto'].map(k=>`<span class="cov ${has(k)?'on':''}" title="${k}${has(k)?': '+(k==='TC'?n.tc:n.brd):': chưa có'}">${k}</span>`).join('');
+}
+function renderKho(){
+  const q = document.getElementById('treeSearch').value.trim().toLowerCase();
+  const showP = document.getElementById('showPending').checked;
+  const match = n => (n.name+' '+(n.code||'')+' '+n.slug).toLowerCase().includes(q);
+  const visible = n => (showP || n.st!=='pending') && (!q || match(n) || n.children.some(visible));
+  let h = '';
+  const walk = (ns, lv) => ns.filter(visible).forEach(n=>{
+    const st = cbState(n), open = kOpen.has(n.id) || !!q, has = n.children.length;
+    const nRules = leaves(n).filter(l=>l.t==='Quy tắc' && l.st==='ok').length;
+    const pend = n.st==='pending';
+    const right = pend
+      ? (kRole==='lead'
+          ? `<span class="appr"><button class="ok" onclick="approveItem('${n.id}')">Duyệt</button><button onclick="rejectItem('${n.id}')">Từ chối</button></span>`
+          : `<span class="pill violet"><i data-lucide="lock" style="width:11px;height:11px;vertical-align:-1px"></i> Chờ QA lead duyệt</span>`)
+      : covBadges(n);
+    h += `<div class="kr ${st==='on'?'sel':''} ${pend?'pending':''}">
+      <label class="kcb" onclick="event.preventDefault();toggleNode('${n.id}')"><span class="cb ${st}"></span></label>
+      <div class="lbl" style="padding-left:${lv*22}px" onclick="toggleNode('${n.id}')">
+        ${has?`<button class="tw" onclick="event.stopPropagation();toggleOpen('${n.id}')"><i data-lucide="${open?'chevron-down':'chevron-right'}"></i></button>`:'<span style="width:18px;flex-shrink:0"></span>'}
+        <span class="tag ${n.t==='Module'?'mod':''}">${n.t}</span>
+        <span class="nm">${label(n)}</span>
+        ${has?`<span class="cnt">${n.t==='Module'?n.children.length+' chức năng · ':''}${nRules} quy tắc</span>`:''}
+        <span class="slug" title="${n.slug}">${n.slug}</span>
+      </div>
+      <div class="right">${right}</div></div>`;
+    if(has && open) walk(n.children, lv+1);
+  });
+  walk(KT, 0);
+  document.getElementById('ktree').innerHTML = h || '<div class="empty">Không tìm thấy mục phù hợp.</div>';
+  const all = KT.flatMap(okLeaves), c = all.filter(l=>kSel.has(l.id)).length;
+  document.getElementById('cbAll').className = 'cb ' + (c===0?'':c===all.length?'on':'part');
+  const nodes = Object.values(KIDX), pendN = nodes.filter(n=>n.st==='pending').length;
+  document.getElementById('kStats').textContent = `${KT.length} module · ${nodes.filter(n=>n.t==='Chức năng').length} chức năng · ${nodes.filter(n=>n.t==='Quy tắc'&&n.st==='ok').length} quy tắc đã duyệt` + (pendN?` · ${pendN} mục chờ duyệt`:'');
+  renderSel(); lucide.createIcons();
+}
+// Gom phạm vi: cả module → tên module; cả chức năng → tên chức năng; còn lại → từng quy tắc
+function scopeItems(){
+  const out = [];
+  const walk = n => { const st = cbState(n); if(st==='on'){ out.push(n); return; } if(st==='part') n.children.forEach(walk); };
+  KT.forEach(walk); return out;
+}
+function renderSel(){
+  const items = scopeItems();
+  const sel = [...kSel].map(id=>KIDX[id]);
+  const mods = new Set(sel.map(n=>{ let p=n; while(p.parent) p=p.parent; return p.id; })).size;
+  const fns = new Set(sel.map(n=> n.t==='Chức năng' ? n.id : n.parent?.id)).size;
+  const rules = sel.filter(n=>n.t==='Quy tắc').length;
+  document.getElementById('selSummary').innerHTML = items.length
+    ? `Đã chọn <b style="color:#fff">${mods}</b> module · <b style="color:#fff">${fns}</b> chức năng · <b style="color:#fff">${rules}</b> quy tắc`
+    : 'Tích chọn module, chức năng hoặc từng quy tắc ở cây bên trái.';
+  document.getElementById('selList').innerHTML = items.map(n=>`<div class="sel-item"><span class="tag" style="font-size:11px;background:#22304d;padding:1px 7px;border-radius:5px">${n.t}</span><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${label(n)}</span><button class="x" onclick="toggleNode('${n.id}')" title="Bỏ chọn"><i data-lucide="x"></i></button></div>`).join('');
+  const K = {'BRD':'Theo mẫu BRD dự án','SRS':'Theo mẫu SRS dự án','Test case':'Bám AC / Rx, xuất CSV','Script automation':'Cần repo ở Cấu hình'};
+  document.getElementById('kinds').innerHTML = Object.entries(K).map(([k,d])=>`<button class="${kKind===k?'on':''}" ${k==='Script automation'?'disabled title="Chưa có repo automation – thêm ở tab Cấu hình"':''} onclick="kKind='${k}';renderSel();lucide.createIcons()">${k}<small>${d}</small></button>`).join('');
+  const b = document.getElementById('kGen');
+  b.textContent = items.length ? `Sinh ${kKind} cho ${items.length} mục đã chọn` : `Chọn mục để sinh ${kKind}`;
+  b.disabled = !items.length; b.style.opacity = items.length ? 1 : .45;
+}
+function genFromKho(){
+  const items = scopeItems(); if(!items.length) return;
+  const nm = items.length===1 ? items[0].name : `${items[0].name} +${items.length-1} mục`;
+  const now = new Date(), ts = now.toLocaleTimeString('vi-VN',{hour12:false})+' '+now.toLocaleDateString('vi-VN');
+  const tr = document.createElement('tr');
+  tr.innerHTML = `<td><span class="pill">${kKind}</span>&nbsp;&nbsp; <span class="link">${kKind} - ${esc(nm)}</span><div class="muted" style="font-size:12px;margin-top:6px">${items.map(i=>esc(i.code||i.name)).join(', ')}${document.getElementById('kReq').value?' · '+esc(document.getElementById('kReq').value):''}</div></td><td><span class="pill blue">Đang sinh…</span></td><td>v1</td><td>quidn<br><span class="muted" style="font-size:12px">${ts}</span></td>`;
+  document.getElementById('docRows').prepend(tr);
+  setTimeout(()=>{ tr.children[1].innerHTML = '<span class="pill amber">Nháp</span>'; }, 1800);
+  toast(`Đang sinh ${kKind} cho ${items.length} mục – theo dõi ở tab Tài liệu`);
+}
+function approveItem(id){ KIDX[id].st='ok'; renderKho(); toast('Đã duyệt mục vào kho – member có thể chọn để sinh tài liệu'); }
+function rejectItem(id){ const n=KIDX[id]; n.parent.children = n.parent.children.filter(c=>c!==n); delete KIDX[id]; renderKho(); toast('Đã từ chối – mục bị loại khỏi kho, nguồn quay về trạng thái Chưa vào kho'); }
+function showHistory(){
+  openModal('Lịch sử phiên bản kho', `<table><thead><tr><th>Bản</th><th>Ghi chú</th><th>Duyệt bởi</th></tr></thead><tbody><tr><td>v1 <span class="muted">(177 mục)</span></td><td style="font-size:12.5px;line-height:1.6;color:#d5dcea">Đã đọc 5 BRD của OMICX: Thiết lập tài khoản, Đăng nhập/Đăng ký/Quên mật khẩu, Mua Credit &amp; Quản lý đơn hàng, Admin Quản lý bảng giá, Hồ sơ &amp; Bảo mật.</td><td>quidn<br><span class="muted" style="font-size:12px">10:12:05 22/12/2026</span></td></tr></tbody></table>`);
+}
+document.querySelectorAll('#roleSeg button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#roleSeg button').forEach(x=>x.classList.toggle('on',x===b)); kRole=b.dataset.r;
+  document.querySelector('.tabbar .hint').textContent = kRole==='lead' ? 'QA Lead · bạn duyệt được' : 'Member · chọn mục đã duyệt để sinh tài liệu';
+  renderKho();
+});
+document.getElementById('treeSearch').oninput = renderKho;
+document.getElementById('showPending').onchange = renderKho;
+
+renderKho(); renderTrace(); renderScope(); renderImport();
 const start = location.hash.slice(1); if(start) document.querySelector(`#mainTabs [data-tab="${start}"]`)?.click();
 lucide.createIcons();
 </script>
