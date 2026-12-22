@@ -117,6 +117,69 @@
   .modal .box{background:var(--card);border:1px solid var(--line2);border-radius:14px;width:min(720px,92vw);max-height:80vh;overflow:auto;padding:22px}
   .toast{position:fixed;bottom:22px;right:22px;background:#1f2d4a;border:1px solid var(--line2);padding:11px 16px;border-radius:10px;display:none;z-index:10}
   .toast.on{display:block}
+  /* Sinh tài liệu */
+  .step{display:flex;align-items:center;gap:10px;font-weight:600;margin:6px 0 12px;font-size:13.5px}
+  .step .muted{font-weight:400;font-size:12.5px}
+  .sn{width:22px;height:22px;border-radius:99px;background:#6366f1;color:#fff;display:grid;place-items:center;font-size:12px}
+  .fmts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:22px}
+  .fmts button{position:relative;background:var(--card2);border:1px solid var(--line2);border-radius:12px;padding:14px;text-align:left;cursor:pointer;color:#e6ebf4;font-weight:600}
+  .fmts button svg.fi{width:20px;height:20px;display:block;margin-bottom:8px;color:#a5b4fc}
+  .fmts button small{display:block;color:var(--muted);font-weight:400;font-size:11.5px;margin-top:4px;line-height:1.4}
+  .fmts button .ck{position:absolute;top:12px;right:12px}
+  .fmts button.on{border-color:#6366f1;background:rgba(99,102,241,.13)}
+  .garea{display:grid;grid-template-columns:1fr 340px;gap:16px;align-items:start}
+  .gbox{border:1px solid var(--line);border-radius:12px;padding:14px;background:#141e35;min-width:0}
+  .gtree{max-height:440px;overflow:auto}
+  .ph-empty{border:1.5px dashed var(--line2);border-radius:12px;padding:36px;text-align:center;color:var(--muted)}
+  .radio{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border:1px solid var(--line2);border-radius:9px;cursor:pointer;margin-bottom:6px;font-size:12.5px}
+  .radio input{accent-color:#6366f1;margin-top:2px}
+  .radio small{display:block;color:var(--muted);font-size:11.5px}
+  .plan{background:var(--card2);border-radius:9px;padding:10px 12px;font-size:12.5px;margin:12px 0;line-height:1.7}
+  /* Drawer */
+  .dmask{position:fixed;inset:0;background:rgba(4,8,18,.6);opacity:0;pointer-events:none;transition:opacity .2s;z-index:19}
+  .dmask.on{opacity:1;pointer-events:auto}
+  .drawer{position:fixed;top:0;right:0;height:100vh;width:min(1000px,80vw);background:var(--panel);border-left:1px solid var(--line2);transform:translateX(102%);transition:transform .25s ease;z-index:20;display:flex;flex-direction:column;box-shadow:-20px 0 40px rgba(0,0,0,.35)}
+  .drawer.on{transform:none}
+  .dh{padding:14px 22px 12px;border-bottom:1px solid var(--line)}
+  .dtabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+  .dtabs:empty{display:none}
+  .dtabs button{background:none;border:1px solid var(--line2);border-radius:8px;padding:5px 10px;font-size:12px;color:var(--muted);cursor:pointer;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .dtabs button.on{background:#e6ebf4;color:#0f1729;border-color:#e6ebf4;font-weight:600}
+  .dtitle{width:100%;background:transparent;border:1px solid transparent;border-radius:8px;font-size:18px;font-weight:700;padding:4px 8px;margin-left:-8px}
+  .dtitle:hover,.dtitle:focus{border-color:var(--line2);outline:none}
+  .dmeta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px;font-size:12px;color:var(--muted)}
+  .dtool{display:flex;align-items:center;gap:4px;padding:8px 22px;border-bottom:1px solid var(--line);background:var(--card)}
+  .dtool button{background:none;border:0;color:#c7d0df;padding:6px 8px;border-radius:6px;cursor:pointer;font-size:12.5px;display:flex;align-items:center;gap:5px}
+  .dtool button:hover{background:#22304d}
+  .dtool button:disabled{opacity:.35;cursor:not-allowed}
+  .dtool svg{width:15px;height:15px}
+  .vsep{width:1px;height:18px;background:var(--line2);margin:0 6px}
+  .dsaved{font-size:12px;color:var(--muted)}
+  .dsaved.dirty{color:var(--amber-tx)}
+  .dbody{flex:1;overflow:auto;padding:24px;background:#0c1322}
+  .dfoot{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 22px;border-top:1px solid var(--line);background:var(--panel)}
+  .banner{max-width:860px;margin:0 auto 12px;border-radius:10px;padding:10px 14px;font-size:12.5px;display:flex;align-items:center;gap:10px}
+  .banner.info{background:rgba(34,197,94,.1);color:#86efac}
+  .banner.warn{background:rgba(245,158,11,.12);color:#fcd34d}
+  .banner button{margin-left:auto}
+  .paper{max-width:860px;margin:0 auto;background:#fff;color:#1e293b;border-radius:6px;padding:44px 52px;font-size:13.5px;line-height:1.65;box-shadow:0 8px 30px rgba(0,0,0,.4);outline:none}
+  .paper[contenteditable=true]:focus{box-shadow:0 0 0 2px #6366f1,0 8px 30px rgba(0,0,0,.4)}
+  .paper h1{font-size:22px;margin:0 0 4px;color:#0f172a}
+  .paper h2{font-size:15.5px;margin:22px 0 8px;color:#0f172a;border-bottom:1px solid #e2e8f0;padding-bottom:4px}
+  .paper .pmeta{color:#64748b;font-size:12px;margin-bottom:8px}
+  .paper table{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:12.5px}
+  .paper th,.paper td{border:1px solid #cbd5e1;padding:6px 8px;text-align:left;vertical-align:top;color:#1e293b}
+  .paper tr:last-child td{border-bottom:1px solid #cbd5e1}
+  .paper th{background:#f1f5f9;font-weight:600;font-size:12px}
+  .paper .ph{background:#fef3c7;color:#92400e;border-radius:3px;padding:0 3px}
+  .paper .gap{background:#fee2e2;color:#991b1b;border-radius:3px;padding:0 3px}
+  .paper .code{font-family:var(--mono);font-size:11.5px;color:#4f46e5}
+  .paper .center{text-align:center}
+  .skel{max-width:860px;margin:0 auto;background:#fff;border-radius:6px;padding:44px 52px}
+  .skel div{height:12px;border-radius:6px;background:linear-gradient(90deg,#e2e8f0,#f1f5f9,#e2e8f0);background-size:200% 100%;animation:sh 1.2s infinite;margin-bottom:12px}
+  @keyframes sh{to{background-position:-200% 0}}
+  .toast{z-index:50}.modal{z-index:45}
+  @media (max-width:1300px){.garea{grid-template-columns:1fr}.fmts{grid-template-columns:1fr 1fr}}
   /* Kho nghiệp vụ – cây chọn */
   .kbar{display:flex;justify-content:space-between;align-items:center;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 18px;margin-bottom:16px}
   .kver{display:flex;gap:12px;align-items:center}
@@ -267,7 +330,7 @@
         <div class="seg" id="mainTabs">
           <button class="on" data-tab="kho">Kho nghiệp vụ</button>
           <button data-tab="import">Import</button>
-          <button data-tab="tailieu">Tài liệu</button>
+          <button data-tab="tailieu">Sinh tài liệu</button>
           <button data-tab="truyvet">Truy vết</button>
           <button data-tab="cauhinh">Cấu hình</button>
         </div>
@@ -322,7 +385,7 @@
             </div>
             <div class="field"><label>Yêu cầu thêm (tuỳ chọn)</label><input class="input" id="kReq" placeholder="Vd. ưu tiên ca Negative, bỏ phần UI"></div>
             <button class="btn green" id="kGen" style="width:100%" onclick="genFromKho()"></button>
-            <p class="muted" style="font-size:11.5px;margin:10px 0 0;line-height:1.5">Chỉ sinh từ mục đã duyệt của kho hiện hành. Bản sinh ra là <b style="color:var(--amber-tx)">Nháp</b>, xem và duyệt ở tab Tài liệu.</p>
+            <p class="muted" style="font-size:11.5px;margin:10px 0 0;line-height:1.5">Chỉ sinh từ mục đã duyệt của kho hiện hành. Bản sinh ra là <b style="color:var(--amber-tx)">Nháp</b>, mở ngay trong drawer để xem và sửa.</p>
           </div>
         </div>
       </section>
@@ -386,48 +449,29 @@
         </div>
       </section>
 
-      <!-- ============ TÀI LIỆU ============ -->
+      <!-- ============ SINH TÀI LIỆU ============ -->
       <section class="panel" id="p-tailieu">
         <div class="card">
           <div class="card-h">
-            <div><h2>Sinh tài liệu</h2><p class="desc">Từ kho nghiệp vụ hiện hành; bản sinh ra là nháp, cần người duyệt.</p></div>
+            <div><h2>Sinh tài liệu</h2><p class="desc">Từ kho nghiệp vụ đã duyệt (v1). Bản sinh ra là nháp: xem, sửa trực tiếp, lưu nháp rồi gửi người duyệt.</p></div>
             <button class="collapse"><i data-lucide="chevron-up"></i></button>
           </div>
           <div class="card-b">
-            <div class="seg full" id="docTabs" style="margin-bottom:18px">
-              <button class="on" data-k="BRD">BRD</button>
-              <button data-k="SRS">SRS</button>
-              <button data-k="Test case">Test case</button>
-              <button data-k="Script automation">Script automation</button>
-            </div>
-            <div class="field">
-              <label>Phạm vi (module / chức năng; bỏ trống = toàn bộ kho)</label>
-              <select multiple size="2" id="scopeSel" style="height:auto"></select>
-            </div>
-            <div class="field" id="repoField" style="display:none">
-              <label>Repo automation đích</label>
-              <select><option>Chưa có repo – thêm ở tab Cấu hình</option></select>
-            </div>
-            <div class="field"><label>Yêu cầu thêm (tuỳ chọn)</label><input class="input"></div>
-            <button class="btn green" id="genBtn" onclick="generate()">Sinh BRD</button>
+            <div class="step"><span class="sn">1</span>Chọn định dạng tài liệu <span class="muted">— chọn một hoặc nhiều</span></div>
+            <div class="fmts" id="fmts"></div>
+            <div class="step"><span class="sn">2</span>Chọn chức năng cần sinh <span class="muted">— chọn một hoặc nhiều module / chức năng / quy tắc</span></div>
+            <div id="gArea"></div>
           </div>
         </div>
+
         <div class="card">
-          <h2 style="margin-bottom:14px">Tài liệu</h2>
+          <div class="card-h" style="align-items:center;margin-bottom:6px">
+            <h2 style="margin:0">Tài liệu đã sinh</h2>
+            <div class="chips" id="docFilter" style="margin:0"></div>
+          </div>
           <table>
-            <thead><tr><th>Tài liệu</th><th style="width:13%">Trạng thái</th><th style="width:6%">Kho</th><th style="width:20%">Người tạo</th></tr></thead>
-            <tbody id="docRows">
-              <tr>
-                <td><span class="pill">Test case</span>&nbsp;&nbsp; <span class="link" onclick="openDoc(0)">Test case - Cấu hình Bảng giá – Text to Speech</span><div class="muted" style="font-size:12px;margin-top:6px">38 ca</div></td>
-                <td><span class="pill green">Đã duyệt</span></td><td>v1</td>
-                <td>quidn<br><span class="muted" style="font-size:12px">10:28:34 22/12/2026</span></td>
-              </tr>
-              <tr>
-                <td><span class="pill">BRD</span>&nbsp;&nbsp; <span class="link" onclick="openDoc(1)">BRD - Admin – Cấu hình Bảng giá Text to Speech</span></td>
-                <td><span class="pill amber">Nháp</span></td><td>v1</td>
-                <td>quidn<br><span class="muted" style="font-size:12px">10:12:46 22/12/2026</span></td>
-              </tr>
-            </tbody>
+            <thead><tr><th>Tài liệu</th><th style="width:13%">Trạng thái</th><th style="width:6%">Kho</th><th style="width:17%">Người tạo</th><th style="width:8%"></th></tr></thead>
+            <tbody id="docRows"></tbody>
           </table>
         </div>
       </section>
@@ -552,6 +596,36 @@
     <div id="mBody" class="muted" style="line-height:1.7;font-size:13px"></div>
   </div>
 </div>
+<div class="dmask" id="dMask" onclick="closeDrawer()"></div>
+<aside class="drawer" id="drawer">
+  <div class="dh">
+    <div id="dTabs" class="dtabs"></div>
+    <div style="display:flex;align-items:flex-start;gap:12px">
+      <div style="flex:1;min-width:0">
+        <input id="dTitle" class="dtitle" oninput="markDirty()">
+        <div class="dmeta" id="dMeta"></div>
+      </div>
+      <button class="collapse" onclick="closeDrawer()" title="Đóng"><i data-lucide="x" style="width:20px;height:20px"></i></button>
+    </div>
+  </div>
+  <div class="dtool" id="dTool">
+    <button onclick="fmt('bold')" title="Đậm"><i data-lucide="bold"></i></button>
+    <button onclick="fmt('italic')" title="Nghiêng"><i data-lucide="italic"></i></button>
+    <button onclick="fmt('formatBlock','H2')" title="Tiêu đề"><i data-lucide="heading-2"></i></button>
+    <button onclick="fmt('insertUnorderedList')" title="Danh sách"><i data-lucide="list"></i></button>
+    <span class="vsep"></span>
+    <button id="addRowBtn" onclick="addTcRow()" title="Thêm ca kiểm thử"><i data-lucide="list-plus"></i>Thêm ca</button>
+    <button onclick="regen()" title="Sinh lại từ kho"><i data-lucide="sparkles"></i>Sinh lại</button>
+    <button onclick="toast('Xuất file (mockup): BRD/SRS/Biên bản → .docx, Test case → .xlsx/.csv')"><i data-lucide="download"></i>Xuất</button>
+    <span style="flex:1"></span>
+    <span id="dSaved" class="dsaved"></span>
+  </div>
+  <div class="dbody" id="dBody"></div>
+  <div class="dfoot">
+    <div class="muted" style="font-size:12px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" id="dSrc"></div>
+    <div style="display:flex;gap:8px;flex-shrink:0" id="dActs"></div>
+  </div>
+</aside>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -591,22 +665,12 @@ function renderTrace(){
     `<tr><td class="l${d.lv}"><span class="kind">${d.t}</span>${label(d)}</td><td>${cell(d.brd)}</td><td>${cell()}</td><td>${cell(d.tc,true)}</td><td>${cell()}</td></tr>`
   ).join('');
 }
-function renderScope(){
-  document.getElementById('scopeSel').innerHTML = DATA.filter(d=>d.t!=='Quy tắc').map(d=>`<option>${esc(d.name)}</option>`).join('');
-}
 
 // ---- Tabs ----
 document.querySelectorAll('#mainTabs button').forEach(b => b.onclick = () => {
   document.querySelectorAll('#mainTabs button').forEach(x=>x.classList.toggle('on', x===b));
   document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on', p.id==='p-'+b.dataset.tab));
   history.replaceState(null,'','#'+b.dataset.tab);
-});
-let docKind = 'BRD';
-document.querySelectorAll('#docTabs button').forEach(b => b.onclick = () => {
-  document.querySelectorAll('#docTabs button').forEach(x=>x.classList.toggle('on', x===b));
-  docKind = b.dataset.k;
-  document.getElementById('genBtn').textContent = 'Sinh ' + docKind;
-  document.getElementById('repoField').style.display = docKind==='Script automation' ? 'block' : 'none';
 });
 document.querySelectorAll('.tplTabs').forEach(g => g.querySelectorAll('button').forEach(b => b.onclick = () =>
   g.querySelectorAll('button').forEach(x=>x.classList.toggle('on', x===b))));
@@ -615,20 +679,6 @@ document.querySelectorAll('.collapse').forEach(b => { if(!b.closest('.modal')) b
 // ---- Interactions ----
 document.getElementById('onlyMissing').onchange = renderTrace;
 
-function generate(){
-  const now = new Date(), ts = now.toLocaleTimeString('vi-VN',{hour12:false})+' '+now.toLocaleDateString('vi-VN');
-  const scope = [...document.getElementById('scopeSel').selectedOptions].map(o=>o.text)[0] || 'Toàn bộ kho';
-  const tr = document.createElement('tr');
-  tr.innerHTML = `<td><span class="pill">${docKind}</span>&nbsp;&nbsp; <span class="link">${docKind} - ${esc(scope)}</span></td><td><span class="pill amber">Đang sinh…</span></td><td>v1</td><td>quidn<br><span class="muted" style="font-size:12px">${ts}</span></td>`;
-  document.getElementById('docRows').prepend(tr);
-  setTimeout(()=>{ tr.children[1].innerHTML = '<span class="pill amber">Nháp</span>'; }, 1500);
-  toast(`Đang sinh ${docKind} cho “${scope}”`);
-}
-const DOCS = [
-  ['Test case - Cấu hình Bảng giá – Text to Speech','38 ca · Đã duyệt · bám AC – Cấu hình Text to Speech, R8 Tính phí Text to Speech.<br>Xuất: CSV / Excel · Đẩy sang module Testcase.'],
-  ['BRD - Admin – Cấu hình Bảng giá Text to Speech','Bản nháp sinh từ kho v1 theo Mẫu BRD mặc định.<br>Hành động: <b style="color:#fff">Sửa</b> · <b style="color:#fff">Duyệt</b> · <b style="color:#fff">Xuất .docx</b>'],
-];
-function openDoc(i){ openModal(DOCS[i][0], DOCS[i][1]); }
 function openModal(t,b){ mTitle.textContent=t; mBody.innerHTML=b; modal.classList.add('on'); }
 function closeModal(){ modal.classList.remove('on'); }
 let tt; function toast(m){ const t=document.getElementById('toast'); t.textContent=m; t.classList.add('on'); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove('on'),2200); }
@@ -948,21 +998,15 @@ function renderSel(){
     ? `Đã chọn <b style="color:#fff">${mods}</b> module · <b style="color:#fff">${fns}</b> chức năng · <b style="color:#fff">${rules}</b> quy tắc`
     : 'Tích chọn module, chức năng hoặc từng quy tắc ở cây bên trái.';
   document.getElementById('selList').innerHTML = items.map(n=>`<div class="sel-item"><span class="tag" style="font-size:11px;background:#22304d;padding:1px 7px;border-radius:5px">${n.t}</span><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${label(n)}</span><button class="x" onclick="toggleNode('${n.id}')" title="Bỏ chọn"><i data-lucide="x"></i></button></div>`).join('');
-  const K = {'BRD':'Theo mẫu BRD dự án','SRS':'Theo mẫu SRS dự án','Test case':'Bám AC / Rx, xuất CSV','Script automation':'Cần repo ở Cấu hình'};
-  document.getElementById('kinds').innerHTML = Object.entries(K).map(([k,d])=>`<button class="${kKind===k?'on':''}" ${k==='Script automation'?'disabled title="Chưa có repo automation – thêm ở tab Cấu hình"':''} onclick="kKind='${k}';renderSel();lucide.createIcons()">${k}<small>${d}</small></button>`).join('');
+  document.getElementById('kinds').innerHTML = Object.entries(FMT).map(([k,f])=>`<button class="${kKind===k?'on':''}" onclick="kKind='${k}';renderSel();lucide.createIcons()">${f.label}<small>${f.hint.split(' · ')[0]}</small></button>`).join('');
   const b = document.getElementById('kGen');
-  b.textContent = items.length ? `Sinh ${kKind} cho ${items.length} mục đã chọn` : `Chọn mục để sinh ${kKind}`;
+  b.textContent = items.length ? `Sinh ${FMT[kKind].label} cho ${items.length} mục đã chọn` : `Chọn mục để sinh ${FMT[kKind].label}`;
   b.disabled = !items.length; b.style.opacity = items.length ? 1 : .45;
 }
 function genFromKho(){
   const items = scopeItems(); if(!items.length) return;
-  const nm = items.length===1 ? items[0].name : `${items[0].name} +${items.length-1} mục`;
-  const now = new Date(), ts = now.toLocaleTimeString('vi-VN',{hour12:false})+' '+now.toLocaleDateString('vi-VN');
-  const tr = document.createElement('tr');
-  tr.innerHTML = `<td><span class="pill">${kKind}</span>&nbsp;&nbsp; <span class="link">${kKind} - ${esc(nm)}</span><div class="muted" style="font-size:12px;margin-top:6px">${items.map(i=>esc(i.code||i.name)).join(', ')}${document.getElementById('kReq').value?' · '+esc(document.getElementById('kReq').value):''}</div></td><td><span class="pill blue">Đang sinh…</span></td><td>v1</td><td>quidn<br><span class="muted" style="font-size:12px">${ts}</span></td>`;
-  document.getElementById('docRows').prepend(tr);
-  setTimeout(()=>{ tr.children[1].innerHTML = '<span class="pill amber">Nháp</span>'; }, 1800);
-  toast(`Đang sinh ${kKind} cho ${items.length} mục – theo dõi ở tab Tài liệu`);
+  document.querySelector('#mainTabs [data-tab="tailieu"]').click();
+  createDocs([kKind], items, 'merge');
 }
 function approveItem(id){ KIDX[id].st='ok'; renderKho(); toast('Đã duyệt mục vào kho – member có thể chọn để sinh tài liệu'); }
 function rejectItem(id){ const n=KIDX[id]; n.parent.children = n.parent.children.filter(c=>c!==n); delete KIDX[id]; renderKho(); toast('Đã từ chối – mục bị loại khỏi kho, nguồn quay về trạng thái Chưa vào kho'); }
@@ -977,7 +1021,202 @@ document.querySelectorAll('#roleSeg button').forEach(b=>b.onclick=()=>{
 document.getElementById('treeSearch').oninput = renderKho;
 document.getElementById('showPending').onchange = renderKho;
 
-renderKho(); renderTrace(); renderScope(); renderImport();
+// ================= SINH TÀI LIỆU =================
+const FMT = {
+  BRD:{label:'BRD', icon:'file-text', hint:'Tài liệu yêu cầu nghiệp vụ theo Mẫu BRD dự án · .docx'},
+  SRS:{label:'SRS', icon:'file-code-2', hint:'Đặc tả yêu cầu phần mềm theo Mẫu SRS · .docx'},
+  TC: {label:'Test case manual', icon:'list-checks', hint:'Ca kiểm thử thủ công bám AC / Rx · .xlsx, .csv'},
+  BB: {label:'Biên bản nghiệm thu', icon:'stamp', hint:'Phạm vi, kết quả và kết luận nghiệm thu · .docx'},
+};
+const DST = {gen:['Đang sinh…','blue'], draft:['Nháp','amber'], review:['Chờ duyệt','violet'], approved:['Đã duyệt','green'], returned:['Trả lại','red']};
+let gFmts = new Set(['BRD']), gSel = new Set(), gOpen = new Set([KT[0].id]), gSplit = 'merge', docFilter = 'all';
+const okL = n => leaves(n).filter(l=>l.st==='ok');
+function stIn(n,set){ const ls=okL(n); if(!ls.length) return ''; const c=ls.filter(l=>set.has(l.id)).length; return c===0?'':c===ls.length?'on':'part'; }
+function scopeIn(set){ const out=[]; const w=n=>{const s=stIn(n,set); if(s==='on'){out.push(n);return;} if(s==='part') n.children.forEach(w);}; KT.forEach(w); return out; }
+const fid = s => s.replace(/[^a-z0-9]/gi,'_');
+
+function renderFmts(){
+  document.getElementById('fmts').innerHTML = Object.entries(FMT).map(([k,f])=>`<button class="${gFmts.has(k)?'on':''}" onclick="toggleFmt('${k}')"><span class="cb ck ${gFmts.has(k)?'on':''}"></span><i class="fi" data-lucide="${f.icon}"></i>${f.label}<small>${f.hint}</small></button>`).join('');
+}
+function toggleFmt(k){ gFmts.has(k)?gFmts.delete(k):gFmts.add(k); renderGen(); }
+function gToggle(id){ const ls=okL(KIDX[id]); const all=ls.every(l=>gSel.has(l.id)); ls.forEach(l=>all?gSel.delete(l.id):gSel.add(l.id)); renderGen(); }
+function gToggleAll(){ const ls=KT.flatMap(okL); const all=ls.every(l=>gSel.has(l.id)); ls.forEach(l=>all?gSel.delete(l.id):gSel.add(l.id)); renderGen(); }
+function gOpenT(id){ gOpen.has(id)?gOpen.delete(id):gOpen.add(id); renderGen(); }
+function renderGen(){
+  renderFmts();
+  const area = document.getElementById('gArea');
+  if(!gFmts.size){ area.innerHTML = `<div class="ph-empty"><i data-lucide="mouse-pointer-click" style="width:26px;height:26px"></i><br>Chọn ít nhất một định dạng tài liệu ở bước 1 để hiển thị cây chức năng.</div>`; lucide.createIcons(); return; }
+  const q = (document.getElementById('gSearch')?.value||'').trim().toLowerCase();
+  const vis = n => n.st==='ok' && (!q || (n.name+' '+(n.code||'')).toLowerCase().includes(q) || n.children.some(vis));
+  let h=''; const walk=(ns,lv)=>ns.filter(vis).forEach(n=>{
+    const st=stIn(n,gSel), has=n.children.some(c=>c.st==='ok'), open=gOpen.has(n.id)||!!q;
+    const nR = okL(n).filter(l=>l.t==='Quy tắc').length;
+    h+=`<div class="kr ${st==='on'?'sel':''}"><label class="kcb" onclick="event.preventDefault();gToggle('${n.id}')"><span class="cb ${st}"></span></label>
+      <div class="lbl" style="padding-left:${lv*22}px" onclick="gToggle('${n.id}')">${has?`<button class="tw" onclick="event.stopPropagation();gOpenT('${n.id}')"><i data-lucide="${open?'chevron-down':'chevron-right'}"></i></button>`:'<span style="width:18px;flex-shrink:0"></span>'}
+      <span class="tag ${n.t==='Module'?'mod':''}">${n.t}</span><span class="nm">${label(n)}</span>${has?`<span class="cnt">${nR} quy tắc</span>`:''}</div>
+      <div class="right">${covBadges(n)}</div></div>`;
+    if(has&&open) walk(n.children,lv+1);
+  }); walk(KT,0);
+  const items = scopeIn(gSel), nDocs = gSplit==='merge' ? gFmts.size : gFmts.size*items.length;
+  const all=KT.flatMap(okL), c=all.filter(l=>gSel.has(l.id)).length;
+  area.innerHTML = `<div class="garea">
+    <div class="gbox">
+      <div class="ktools" style="margin-bottom:8px"><input class="input" id="gSearch" placeholder="Tìm chức năng, quy tắc…" style="max-width:300px" value="${esc(q)}">
+        <span style="flex:1"></span><span class="muted" style="font-size:12px">Chỉ hiện mục đã được QA lead duyệt</span></div>
+      <div class="khead" style="grid-template-columns:28px 1fr 200px"><label class="kcb" onclick="event.preventDefault();gToggleAll()"><span class="cb ${c===0?'':c===all.length?'on':'part'}"></span></label><span>Chọn tất cả</span><span class="kcov-h">Đã có tài liệu</span></div>
+      <div class="gtree">${h||'<div class="empty">Không tìm thấy.</div>'}</div>
+    </div>
+    <div class="gbox">
+      <div style="font-weight:600;margin-bottom:8px">Phạm vi đã chọn <span class="muted" style="font-weight:400">(${items.length})</span></div>
+      <div class="sel-list">${items.map(n=>`<div class="sel-item"><span class="tag" style="font-size:11px;background:#22304d;padding:1px 7px;border-radius:5px">${n.t}</span><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${label(n)}</span><button class="x" onclick="gToggle('${n.id}')"><i data-lucide="x"></i></button></div>`).join('') || '<div class="muted" style="font-size:12.5px">Chưa chọn chức năng nào.</div>'}</div>
+      <div style="font-weight:600;margin:14px 0 8px">Cách tạo tài liệu</div>
+      <label class="radio"><input type="radio" name="split" ${gSplit==='merge'?'checked':''} onchange="gSplit='merge';renderGen()"><span>Gộp<small>Mỗi định dạng 1 tài liệu chứa toàn bộ phạm vi</small></span></label>
+      <label class="radio"><input type="radio" name="split" ${gSplit==='split'?'checked':''} onchange="gSplit='split';renderGen()"><span>Tách theo chức năng<small>Mỗi mục đã chọn × mỗi định dạng = 1 tài liệu</small></span></label>
+      <div class="field" style="margin-top:12px"><label>Yêu cầu thêm (tuỳ chọn)</label><input class="input" id="gReq" placeholder="Vd. ưu tiên ca Negative, viết ngắn gọn"></div>
+      <div class="plan">${items.length ? `Sẽ tạo <b style="color:#fff">${nDocs}</b> tài liệu: ${[...gFmts].map(k=>FMT[k].label+(gSplit==='split'?' ×'+items.length:'')).join(', ')}` : 'Chọn chức năng ở cây bên trái.'}</div>
+      <button class="btn green" style="width:100%;${items.length?'':'opacity:.45'}" ${items.length?'':'disabled'} onclick="startGen()"><i data-lucide="sparkles"></i>Sinh ${nDocs||''} tài liệu</button>
+    </div></div>`;
+  const s=document.getElementById('gSearch'); s.oninput=()=>{ renderGen(); const n=document.getElementById('gSearch'); n.focus(); n.setSelectionRange(n.value.length,n.value.length); };
+  lucide.createIcons();
+}
+
+// ---- Danh sách tài liệu ----
+let DOCLIST = [], dSeq = 0;
+function newDoc(kind, nodes, extra={}){
+  const scope = nodes.length===1 ? nodes[0].name : `${nodes[0].name} +${nodes.length-1} mục`;
+  const d = {id:++dSeq, kind, title:`${FMT[kind].label} - ${scope}`, nodes:nodes.map(n=>n.id), status:'draft', by:'quidn', at:'', html:'', ver:'v1', ...extra};
+  if(!d.html) d.html = genHtml(d);
+  return d;
+}
+const nowTs = () => { const n=new Date(); return n.toLocaleTimeString('vi-VN',{hour12:false})+' '+n.toLocaleDateString('vi-VN'); };
+function seedDocs(){
+  const tts = KIDX[M+'/cau-hinh-bang-gia-text-to-speech'], qtc = KIDX[M+'/bang-gia-quy-tac-chung'];
+  DOCLIST = [
+    newDoc('BRD',[qtc],{at:'14:16:13 22/12/2026'}),
+    newDoc('TC',[tts],{status:'approved', at:'10:28:34 22/12/2026', approvedBy:'quidn'}),
+    newDoc('BRD',[tts],{title:'BRD - Admin – Cấu hình Bảng giá Text to Speech', at:'10:12:46 22/12/2026'}),
+  ];
+}
+function renderDocs(){
+  const cnt = s => DOCLIST.filter(d=>s==='all'||d.status===s).length;
+  document.getElementById('docFilter').innerHTML = [['all','Tất cả'],['draft','Nháp'],['review','Chờ duyệt'],['approved','Đã duyệt']].map(([k,l])=>`<button class="${docFilter===k?'on':''}" onclick="docFilter='${k}';renderDocs()">${l} ${cnt(k)}</button>`).join('');
+  document.getElementById('docRows').innerHTML = DOCLIST.filter(d=>docFilter==='all'||d.status===docFilter).map(d=>{
+    const n = d.kind==='TC' ? ` · ${(d.html.match(/<tr data-tc/g)||[]).length} ca` : '';
+    return `<tr><td><span class="pill">${FMT[d.kind].label}</span>&nbsp;&nbsp; <span class="link" onclick="openDrawer([${d.id}])">${esc(d.title)}</span>
+      <div class="muted" style="font-size:12px;margin-top:6px">${d.nodes.map(id=>esc(KIDX[id]?.code||KIDX[id]?.name||'')).join(', ')}${n}</div></td>
+      <td><span class="pill ${DST[d.status][1]}">${DST[d.status][0]}</span></td><td>${d.ver}</td>
+      <td>${d.by}<br><span class="muted" style="font-size:12px">${d.at}</span></td>
+      <td><span class="link" onclick="openDrawer([${d.id}])">Mở</span></td></tr>`;
+  }).join('') || '<tr><td colspan="5" class="empty">Không có tài liệu.</td></tr>';
+}
+
+// ---- Sinh nội dung (mẫu) từ các mục kho ----
+function genHtml(d){
+  const nodes = d.nodes.map(id=>KIDX[id]).filter(Boolean);
+  const lv = nodes.flatMap(okL);
+  const rules = lv.filter(l=>l.t==='Quy tắc');
+  const fns = [...new Set(lv.map(l=> l.t==='Chức năng' ? l : l.parent))];
+  const modOf = n => { let p=n; while(p.parent) p=p.parent; return p; };
+  const role = n => modOf(n).name.startsWith('Admin') ? 'Admin' : 'Người dùng';
+  const rcode = (r,i) => r.code || ('AC'+(i+1));
+  const today = new Date().toLocaleDateString('vi-VN');
+  const req = document.getElementById('gReq')?.value || document.getElementById('kReq')?.value || '';
+  const head = (t) => `<h1>${t}</h1><div class="pmeta">Dự án OMICX-TESTER · Kho nghiệp vụ v1 (đã duyệt) · Sinh ngày ${today}${req?` · Yêu cầu thêm: ${esc(req)}`:''}</div>`;
+  const gapRow = (cols, f) => `<tr><td colspan="${cols}"><span class="gap">${esc(f.name)}: chưa có quy tắc trong kho – cần bổ sung nguồn ở tab Import</span></td></tr>`;
+  const noRule = fns.filter(f=>!f.children.some(c=>c.st==='ok'));
+  if(d.kind==='BRD') return head('BRD – '+esc(nodes.map(n=>n.name).join(', ')))+`
+    <h2>1. Mục đích</h2><p>Mô tả yêu cầu nghiệp vụ cho ${fns.length} chức năng: ${fns.map(f=>'<b>'+esc(f.name)+'</b>').join(', ')}. Tài liệu là căn cứ để Dev phát triển, QA viết test case và nghiệm thu.</p>
+    <h2>2. Phạm vi</h2><ul><li><b>Trong phạm vi:</b> ${fns.map(f=>esc(f.name)).join('; ')}.</li><li><b>Ngoài phạm vi:</b> <span class="ph">&lt;bổ sung&gt;</span></li></ul>
+    <h2>3. Luồng nghiệp vụ</h2><table><tr><th>Bước</th><th>Tác nhân</th><th>Hành động</th><th>Kết quả</th></tr>${fns.slice(0,4).map((f,i)=>`<tr><td>${i+1}</td><td>${role(f)}</td><td>Thao tác tại màn ${esc(f.name)}</td><td>Hệ thống lưu và áp dụng theo quy tắc liên quan</td></tr>`).join('')}</table>
+    <h2>4. User story</h2><table><tr><th>Mã</th><th>Là</th><th>Tôi muốn</th><th>Để</th></tr>${fns.map((f,i)=>`<tr><td>US-${i+1}</td><td>${role(f)}</td><td>${esc(f.name)}</td><td><span class="ph">&lt;giá trị mang lại&gt;</span></td></tr>`).join('')}</table>
+    <h2>5. Acceptance Criteria</h2><table><tr><th>Mã</th><th>Given</th><th>When</th><th>Then</th><th>Nguồn</th></tr>${rules.map((r,i)=>`<tr><td>AC-${i+1}</td><td>${role(r)} ở màn ${esc(r.parent.name)}</td><td>Thực hiện thao tác liên quan</td><td>Hệ thống đảm bảo: ${esc(r.name)}</td><td class="code">${rcode(r,i)}</td></tr>`).join('')}${noRule.map(f=>gapRow(5,f)).join('')}</table>
+    <h2>6. Quy tắc nghiệp vụ</h2><table><tr><th>Mã</th><th>Quy tắc</th><th>Mục kho</th></tr>${rules.map((r,i)=>`<tr><td><b>${rcode(r,i)}</b></td><td>${esc(r.name)}</td><td class="code">${r.slug}</td></tr>`).join('')}</table>
+    <h2>7. Câu hỏi mở</h2><ul><li><span class="ph">&lt;bổ sung câu hỏi cần PO/BA chốt&gt;</span></li></ul>`;
+  if(d.kind==='SRS') return head('SRS – '+esc(nodes.map(n=>n.name).join(', ')))+`
+    <h2>1. Giới thiệu</h2><p>Đặc tả yêu cầu phần mềm cho: ${fns.map(f=>esc(f.name)).join('; ')}. Tài liệu liên quan: BRD cùng phạm vi.</p>
+    <h2>2. Yêu cầu chức năng</h2><table><tr><th>Mã</th><th>Yêu cầu</th><th>Đầu vào</th><th>Xử lý</th><th>Đầu ra</th><th>Nguồn</th></tr>${rules.map((r,i)=>`<tr><td>FR-${i+1}</td><td>${esc(r.name)}</td><td><span class="ph">&lt;…&gt;</span></td><td><span class="ph">&lt;…&gt;</span></td><td><span class="ph">&lt;…&gt;</span></td><td class="code">${rcode(r,i)}</td></tr>`).join('')}${noRule.map(f=>gapRow(6,f)).join('')}</table>
+    <h2>3. Yêu cầu phi chức năng</h2><p><span class="ph">&lt;Hiệu năng, bảo mật, phân quyền, log / giám sát&gt;</span></p>
+    <h2>4. API</h2><table><tr><th>Method</th><th>Path</th><th>Mô tả</th><th>Request</th><th>Response</th><th>Lỗi</th></tr><tr><td colspan="6"><span class="ph">&lt;bổ sung từ nguồn Code / Swagger&gt;</span></td></tr></table>
+    <h2>5. Dữ liệu</h2><p><span class="ph">&lt;Thực thể, trường, kiểu, ràng buộc&gt;</span></p>`;
+  if(d.kind==='TC'){
+    let k=0; const row=(f,title,type,steps,exp,pri,src)=>`<tr data-tc><td>TC-${String(++k).padStart(3,'0')}</td><td>${esc(f)}</td><td>${title}</td><td>${type}</td><td>${steps}</td><td>${exp}</td><td class="center">${pri}</td><td class="code">${src}</td></tr>`;
+    const body = rules.map((r,i)=>
+      row(r.parent.name,'Kiểm tra: '+esc(r.name),'Functional','1. Đăng nhập '+role(r)+'<br>2. Mở màn '+esc(r.parent.name)+'<br>3. Thực hiện thao tác hợp lệ','Hệ thống tuân thủ: '+esc(r.name),'Cao',rcode(r,i)) +
+      row(r.parent.name,'Vi phạm: '+esc(r.name),'Negative','1. Mở màn '+esc(r.parent.name)+'<br>2. Nhập / thao tác vi phạm quy tắc','Hệ thống chặn và hiển thị thông báo lỗi phù hợp','Trung bình',rcode(r,i))
+    ).join('') + noRule.map(f=>row(f.name,'Kiểm tra hiển thị màn '+esc(f.name),'UI','1. Mở màn '+esc(f.name),'Màn hình hiển thị đúng bố cục, dữ liệu','Thấp','—')).join('');
+    return head('Test case manual – '+esc(nodes.map(n=>n.name).join(', ')))+`<table id="tcTable"><tr><th>ID</th><th>Chức năng</th><th>Tiêu đề</th><th>Loại</th><th>Bước thực hiện</th><th>Kết quả mong đợi</th><th>Ưu tiên</th><th>Nguồn</th></tr>${body}</table>${noRule.length?`<p><span class="gap">${noRule.length} chức năng chưa có quy tắc trong kho – chỉ sinh được ca UI cơ bản.</span></p>`:''}`;
+  }
+  // Biên bản nghiệm thu
+  return `<h1 style="text-align:center">BIÊN BẢN NGHIỆM THU</h1><div class="pmeta" style="text-align:center">Dự án OMICX-TESTER · Căn cứ kho nghiệp vụ v1 · Ngày ${today}</div>
+    <h2>1. Thông tin chung</h2><table><tr><th style="width:30%">Hạng mục nghiệm thu</th><td>${esc(nodes.map(n=>n.name).join('; '))}</td></tr><tr><th>Căn cứ</th><td>BRD, Test case manual cùng phạm vi (kho v1)</td></tr><tr><th>Thời gian nghiệm thu</th><td><span class="ph">&lt;dd/mm/yyyy&gt;</span></td></tr><tr><th>Thành phần tham gia</th><td><span class="ph">&lt;Bên A: …; Bên B: …&gt;</span></td></tr></table>
+    <h2>2. Phạm vi &amp; kết quả</h2><table><tr><th>STT</th><th>Chức năng</th><th>Số quy tắc</th><th>Số TC</th><th>Pass</th><th>Fail</th><th>Kết luận</th></tr>${fns.map((f,i)=>{const nr=f.children.filter(c=>c.st==='ok').length;return `<tr><td class="center">${i+1}</td><td>${esc(f.name)}</td><td class="center">${nr}</td><td class="center"><span class="ph">…</span></td><td class="center"><span class="ph">…</span></td><td class="center"><span class="ph">…</span></td><td><span class="ph">Đạt / Không đạt</span></td></tr>`}).join('')}</table>
+    <p style="font-size:12px;color:#64748b">Số TC / Pass / Fail điền từ kết quả chạy test (module Testcase).</p>
+    <h2>3. Tồn tại &amp; kiến nghị</h2><ul><li><span class="ph">&lt;lỗi còn tồn tại, cam kết khắc phục&gt;</span></li></ul>
+    <h2>4. Kết luận</h2><p><span class="ph">&lt;Đồng ý nghiệm thu / Nghiệm thu có điều kiện / Không nghiệm thu&gt;</span></p>
+    <table style="margin-top:28px"><tr><th class="center">ĐẠI DIỆN BÊN A</th><th class="center">ĐẠI DIỆN BÊN B</th></tr><tr><td style="height:80px"></td><td></td></tr></table>`;
+}
+
+// ---- Sinh ----
+function createDocs(fmts, nodes, split){
+  const groups = split==='split' ? nodes.map(n=>[n]) : [nodes];
+  const ds = []; fmts.forEach(k=>groups.forEach(g=>{ const d=newDoc(k,g,{status:'gen', at:nowTs()}); DOCLIST.unshift(d); ds.push(d); }));
+  renderDocs(); openDrawer(ds.map(d=>d.id), true);
+  setTimeout(()=>{ ds.forEach(d=>d.status='draft'); renderDocs(); renderDrawer(); toast(`Đã sinh ${ds.length} tài liệu – đang ở trạng thái Nháp`); }, 1400);
+}
+function startGen(){ const items=scopeIn(gSel); if(!items.length||!gFmts.size) return; createDocs([...gFmts], items, gSplit); }
+
+// ---- Drawer review & chỉnh sửa ----
+let dBatch=[], dCur=null, dDirty=false;
+const curDoc = () => DOCLIST.find(d=>d.id===dCur);
+function openDrawer(ids){ dBatch=ids; dCur=ids[0]; dDirty=false; document.getElementById('drawer').classList.add('on'); document.getElementById('dMask').classList.add('on'); renderDrawer(); }
+function closeDrawer(){ if(dDirty && !confirm('Có thay đổi chưa lưu. Đóng và bỏ thay đổi?')) return; dDirty=false; document.getElementById('drawer').classList.remove('on'); document.getElementById('dMask').classList.remove('on'); }
+function switchDoc(id){ if(dDirty && !confirm('Có thay đổi chưa lưu ở tài liệu này. Bỏ thay đổi?')) return; dCur=id; dDirty=false; renderDrawer(); }
+function markDirty(){ dDirty=true; const s=document.getElementById('dSaved'); s.textContent='● Có thay đổi chưa lưu'; s.className='dsaved dirty'; }
+function renderDrawer(){
+  const d=curDoc(); if(!d) return;
+  const lead = kRole==='lead', editable = d.status==='draft' || d.status==='returned';
+  document.getElementById('dTabs').innerHTML = dBatch.length>1 ? dBatch.map(id=>{const x=DOCLIST.find(y=>y.id===id); return `<button class="${id===dCur?'on':''}" onclick="switchDoc(${id})" title="${esc(x.title)}">${FMT[x.kind].label} · ${esc(x.title.split(' - ').slice(1).join(' - '))}</button>`}).join('') : '';
+  const t=document.getElementById('dTitle'); t.value=d.title; t.readOnly=!editable;
+  document.getElementById('dMeta').innerHTML = `<span class="pill">${FMT[d.kind].label}</span><span class="pill ${DST[d.status][1]}">${DST[d.status][0]}</span><span>Kho ${d.ver}</span><span>·</span><span>${d.by} ${d.at}</span>${d.approvedBy?`<span>· duyệt bởi ${d.approvedBy}</span>`:''}`;
+  const body=document.getElementById('dBody');
+  if(d.status==='gen'){ body.innerHTML = `<div class="skel">${'<div></div>'.repeat(14)}</div>`; }
+  else {
+    const banner = d.status==='review' ? `<div class="banner warn"><i data-lucide="clock" style="width:16px;height:16px"></i>Đang chờ QA lead duyệt – chỉ xem.${lead?'':' Muốn sửa, bấm “Rút lại để sửa”.'}</div>`
+      : d.status==='approved' ? `<div class="banner info"><i data-lucide="badge-check" style="width:16px;height:16px"></i>Tài liệu đã duyệt – chỉ xem. Muốn sửa, tạo bản nháp mới từ bản này.<button class="btn ghost sm" onclick="cloneDraft()">Tạo bản nháp mới</button></div>`
+      : d.status==='returned' ? `<div class="banner warn"><i data-lucide="undo-2" style="width:16px;height:16px"></i>QA lead trả lại: ${esc(d.note||'cần chỉnh sửa')}</div>` : '';
+    body.innerHTML = banner + `<div class="paper" id="paper" contenteditable="${editable}" spellcheck="false">${d.html}</div>`;
+    document.getElementById('paper').oninput = markDirty;
+  }
+  document.querySelectorAll('#dTool button').forEach(b=>b.disabled = !editable || d.status==='gen');
+  document.getElementById('addRowBtn').style.display = d.kind==='TC' ? '' : 'none';
+  const s=document.getElementById('dSaved'); s.className='dsaved'; s.textContent = d.status==='gen' ? 'AI đang sinh nội dung…' : editable ? (d.savedAt?'Đã lưu nháp '+d.savedAt:'Bản nháp do AI sinh – chưa chỉnh sửa') : '';
+  document.getElementById('dSrc').innerHTML = 'Phạm vi: ' + d.nodes.map(id=>esc(KIDX[id]?.name||'')).join(', ');
+  let a = `<button class="btn ghost" onclick="closeDrawer()">Đóng</button>`;
+  if(editable) a += `<button class="btn ghost" onclick="saveDraft()"><i data-lucide="save"></i>Lưu nháp</button><button class="btn green" onclick="submitReview()"><i data-lucide="send"></i>Lưu &amp; gửi duyệt</button>`;
+  if(d.status==='review' && lead) a += `<button class="btn ghost" onclick="returnDoc()"><i data-lucide="undo-2"></i>Trả lại</button><button class="btn green" onclick="approveDoc()"><i data-lucide="check"></i>Duyệt</button>`;
+  if(d.status==='review' && !lead) a += `<button class="btn ghost" onclick="withdraw()">Rút lại để sửa</button>`;
+  document.getElementById('dActs').innerHTML = a;
+  lucide.createIcons();
+}
+function fmt(cmd,val){ document.getElementById('paper')?.focus(); document.execCommand(cmd,false,val); markDirty(); }
+function addTcRow(){
+  const tb=document.querySelector('#paper #tcTable tbody')||document.querySelector('#paper #tcTable'); if(!tb) return;
+  const n=tb.querySelectorAll('tr[data-tc]').length+1, tr=document.createElement('tr'); tr.setAttribute('data-tc','');
+  tr.innerHTML=`<td>TC-${String(n).padStart(3,'0')}</td><td></td><td><span class="ph">&lt;tiêu đề&gt;</span></td><td>Functional</td><td></td><td></td><td class="center">Trung bình</td><td class="code">—</td>`;
+  tb.appendChild(tr); tr.scrollIntoView({block:'center'}); markDirty();
+}
+function captureEdits(){ const d=curDoc(), p=document.getElementById('paper'); if(p) d.html=p.innerHTML; d.title=document.getElementById('dTitle').value; }
+function saveDraft(){ const d=curDoc(); captureEdits(); d.status='draft'; d.savedAt=new Date().toLocaleTimeString('vi-VN',{hour12:false}); dDirty=false; renderDocs(); renderDrawer(); toast('Đã lưu bản nháp'); }
+function submitReview(){ const d=curDoc(); captureEdits(); d.status='review'; dDirty=false; renderDocs(); renderDrawer(); toast('Đã gửi QA lead duyệt'); }
+function withdraw(){ curDoc().status='draft'; renderDocs(); renderDrawer(); }
+function approveDoc(){ const d=curDoc(); d.status='approved'; d.approvedBy='quidn'; renderDocs(); renderDrawer(); toast('Đã duyệt tài liệu'); }
+function returnDoc(){ const note=prompt('Lý do trả lại','Bổ sung luồng ngoại lệ'); if(note===null) return; const d=curDoc(); d.status='returned'; d.note=note; renderDocs(); renderDrawer(); }
+function regen(){ if(!confirm('Sinh lại từ kho sẽ thay nội dung hiện tại. Tiếp tục?')) return; const d=curDoc(); d.status='gen'; renderDrawer(); setTimeout(()=>{ d.html=genHtml(d); d.status='draft'; dDirty=false; renderDocs(); renderDrawer(); },1200); }
+function cloneDraft(){ const d=curDoc(); const c={...d, id:++dSeq, status:'draft', title:d.title+' (bản sửa)', at:nowTs(), approvedBy:null, savedAt:null}; DOCLIST.unshift(c); renderDocs(); dBatch=[c.id]; dCur=c.id; renderDrawer(); }
+document.addEventListener('keydown', e=>{ if(e.key==='Escape' && document.getElementById('drawer').classList.contains('on')) closeDrawer(); if((e.metaKey||e.ctrlKey)&&e.key==='s' && document.getElementById('drawer').classList.contains('on')){ e.preventDefault(); const d=curDoc(); if(d && (d.status==='draft'||d.status==='returned')) saveDraft(); } });
+
+seedDocs();
+renderKho(); renderTrace(); renderImport(); renderGen(); renderDocs();
 const start = location.hash.slice(1); if(start) document.querySelector(`#mainTabs [data-tab="${start}"]`)?.click();
 lucide.createIcons();
 </script>
