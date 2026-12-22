@@ -25,3 +25,10 @@ Một file `index.html` duy nhất, không cần build. Dữ liệu mẫu lấy 
 - Kho lên phiên bản mới có quy tắc đổi (thử duyệt import #2 ở tab Import – R8 đổi) → ca gắn R8 vào **Cần test lại**, tài liệu TC gắn nhãn “Nghiệp vụ đổi – cần sinh lại”.
 - Các tài liệu đã duyệt SRS/BB Text to Speech, BRD Speech to Text, BRD gộp Quy tắc chung + Speech to Text, BRD Đăng nhập là dữ liệu minh hoạ cho thư viện Kho.
 - Biên bản nghiệm thu lấy Số TC / Pass / Fail từ Test run của các ca đã đồng bộ. Kết quả Test run #1 (3 Pass, 1 Fail) và ca C102 “sửa tay” là dữ liệu minh hoạ.
+
+## Import test case / test suite (module Testcase)
+- Nút **Import test case** (hoặc icon upload ở “Bộ testcase”); khi đang ở một thư mục có nút **Import vào chức năng này**.
+- B1 Nguồn: file .csv (đọc thật) / .xlsx (mockup dùng dữ liệu mẫu), link Google Sheet, tải file mẫu, dùng dữ liệu mẫu.
+- B2 Import vào đâu: **cả bộ / test suite theo cột Chức năng** (mỗi dòng vào thư mục chức năng tương ứng, bộ = module) hoặc **tất cả vào một chức năng**. Ghép cột tự nhận diện (Tiêu đề, Bước, Kết quả bắt buộc; Chức năng, Quy tắc, Loại, Ưu tiên, ID gốc). Xử lý ca trùng tiêu đề: cập nhật / bỏ qua / tạo mới.
+- B3 Xem trước: từng dòng có chức năng đích (sửa được), quy tắc gắn (tự khớp R7/R8/AC), trạng thái Mới / Trùng → cập nhật / Thiếu bước-kết quả / Không khớp chức năng; bỏ tích dòng không import; chặn khi còn dòng lỗi.
+- Ca import có nhãn nguồn `Import · tên file · R7`, lọc Nguồn = Import; gắn quy tắc thì được tính vào Ma trận truy vết và nhãn TC ở DocStudio. Import cập nhật ca từ DocStudio sẽ gắn cờ “sửa tay”.
