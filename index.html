@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CodePulse · DocStudio – Mockup</title>
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<style>
+  :root{
+    --bg:#0f1729; --panel:#141e33; --card:#16213a; --card2:#1a2742; --line:#24314d; --line2:#2c3a58;
+    --text:#e6ebf4; --muted:#93a0b8; --dim:#6b7892; --accent:#6366f1;
+    --green:#3ecf6e; --green-bg:rgba(62,207,110,.14); --green-tx:#5ee08a;
+    --amber-bg:rgba(245,158,11,.16); --amber-tx:#f5a524; --red:#ef4444;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);font-size:14px}
+  button,input,select,textarea{font:inherit;color:inherit}
+  .app{display:grid;grid-template-columns:236px 1fr;min-height:100vh}
+  /* Sidebar */
+  aside{background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+  .brand{display:flex;align-items:center;gap:10px;height:50px;padding:0 14px;border-bottom:1px solid var(--line);font-weight:700;font-size:15px}
+  .logo{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,#6366f1,#8b5cf6);display:grid;place-items:center}
+  .logo svg{width:18px;height:18px;color:#fff}
+  nav{padding:14px 8px;flex:1;overflow:auto}
+  .grp{font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--muted);padding:12px 10px 8px}
+  .nav-i{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;color:#d4dbe8;cursor:pointer;margin-bottom:2px}
+  .nav-i svg{width:17px;height:17px;color:#aab4c8}
+  .nav-i:hover{background:#1b2640}
+  .nav-i.active{background:#fff;color:#0f1729;font-weight:500}
+  .nav-i.active svg{color:#0f1729}
+  .side-foot{border-top:1px solid var(--line);padding:12px 16px;color:var(--muted)}
+  .side-foot svg{width:16px;height:16px}
+  /* Topbar */
+  .main{display:flex;flex-direction:column;min-width:0}
+  .topbar{height:50px;border-bottom:1px solid var(--line);display:flex;justify-content:flex-end;align-items:center;gap:18px;padding:0 24px;background:var(--panel)}
+  .search{display:flex;align-items:center;gap:8px;border:1px solid var(--line2);border-radius:8px;padding:5px 10px;color:var(--muted);font-size:13px}
+  .search svg{width:15px;height:15px}
+  kbd{font-family:var(--mono);font-size:10.5px;border:1px solid var(--line2);border-radius:4px;padding:1px 5px;background:#1b2640}
+  .ic{width:17px;height:17px;color:#c7d0df;position:relative}
+  .bell{position:relative}
+  .bell .dot{position:absolute;top:-7px;right:-7px;background:var(--red);color:#fff;font-size:9px;font-weight:700;border-radius:99px;min-width:14px;height:14px;display:grid;place-items:center}
+  .avatar{width:30px;height:30px;border-radius:99px;background:#24314d;display:grid;place-items:center;font-size:11px;font-weight:700}
+  /* Content */
+  .content{width:100%;max-width:1500px;margin:0 auto;padding:28px 40px 40px}
+  .crumb{font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+  .head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
+  h1{font-size:23px;margin:6px 0 4px}
+  .sub{color:var(--muted);margin:0}
+  .proj label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
+  select,.input,textarea{background:var(--card);border:1px solid var(--line2);border-radius:8px;padding:8px 12px;outline:none;width:100%}
+  select:focus,.input:focus,textarea:focus{border-color:#4b5b85}
+  .input::placeholder,textarea::placeholder{color:var(--dim)}
+  .proj select{min-width:180px;padding:9px 14px}
+  .tabbar{display:flex;justify-content:space-between;align-items:center;margin:18px 0 16px}
+  .seg{display:inline-flex;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:4px;gap:2px}
+  .seg button{background:none;border:0;padding:6px 11px;border-radius:7px;color:var(--muted);cursor:pointer}
+  .seg button.on{background:var(--bg);color:#fff;font-weight:600}
+  .seg.full{display:flex;width:100%}
+  .hint{font-size:12px;color:var(--muted)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 20px 22px;margin-bottom:16px}
+  .card-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .card h2{font-size:16px;margin:0 0 4px}
+  .card .desc{font-size:12px;color:var(--muted);margin:0 0 14px;line-height:1.6}
+  .collapse{background:none;border:0;color:var(--muted);cursor:pointer;padding:2px}
+  .collapse svg{width:16px;height:16px;transition:transform .15s}
+  .card.closed .card-b{display:none}
+  .card.closed .collapse svg{transform:rotate(180deg)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .field{margin-bottom:14px}
+  .field>label{display:block;font-size:12px;color:var(--muted);margin-bottom:7px}
+  .btn{border:0;border-radius:8px;padding:9px 16px;font-weight:600;cursor:pointer}
+  .btn.green{background:var(--green);color:#0d2a17}
+  .btn.green.dim{background:#2e7d4a;color:#9fd3b0}
+  .btn.ghost{background:transparent;border:1px solid var(--line2);color:var(--muted);font-weight:500}
+  .btn.ghost:hover{color:var(--text)}
+  .btn svg{width:14px;height:14px;vertical-align:-2px;margin-right:6px}
+  /* Tables */
+  table{width:100%;border-collapse:collapse}
+  th{font-size:12px;font-weight:500;color:var(--muted);text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+  td{padding:14px 8px;border-bottom:1px solid var(--line);vertical-align:middle;font-size:13px}
+  tr:last-child td{border-bottom:0}
+  .pill{display:inline-block;font-size:12px;padding:3px 9px;border-radius:7px;background:#22304d;color:#d5dcea;white-space:nowrap}
+  .pill.green{background:var(--green-bg);color:var(--green-tx)}
+  .pill.amber{background:var(--amber-bg);color:var(--amber-tx)}
+  .muted{color:var(--muted)}
+  .mono{font-family:var(--mono);font-size:12px;color:var(--dim)}
+  .link{color:#fff;cursor:pointer;font-weight:500}
+  .link:hover{text-decoration:underline}
+  /* Tree */
+  .tree .row{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 8px;padding:9px 0;border-bottom:1px solid var(--line)}
+  .tree .row:last-child{border-bottom:0}
+  .tree .lv1{padding-left:20px}.tree .lv2{padding-left:40px}
+  .tree .tag{font-size:12px;background:#22304d;padding:3px 9px;border-radius:7px;color:#d5dcea}
+  .tree .name b{font-weight:700}
+  .tree .mono{flex-basis:auto}
+  .tree .new{font-size:10.5px;background:rgba(99,102,241,.18);color:#a5b4fc;border-radius:5px;padding:1px 6px}
+  /* Trace */
+  .trace td{padding:12px 8px}
+  .trace .kind{font-size:12px;color:var(--muted);margin-right:4px}
+  .trace .l1{padding-left:24px}.trace .l2{padding-left:40px}
+  .dash{color:var(--dim)}
+  .chk{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#d5dcea;cursor:pointer}
+  .chk input{width:14px;height:14px;accent-color:var(--accent)}
+  /* Upload */
+  .file{display:flex;align-items:center;gap:8px;border:1px solid var(--line2);border-radius:8px;padding:5px 10px;background:var(--card)}
+  .file .pick{background:#4b5563;color:#f1f5f9;border-radius:4px;padding:3px 8px;font-size:13px}
+  .drop.drag{outline:2px dashed var(--accent);outline-offset:3px}
+  textarea{resize:vertical;min-height:58px}
+  textarea.code{font-family:var(--mono);font-size:12.5px;line-height:1.6;min-height:330px;background:#121b30}
+  .repo-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+  .footnote{border-top:1px solid var(--line);margin-top:36px;padding-top:18px;font-size:12px;color:var(--muted)}
+  .panel{display:none}.panel.on{display:block}
+  /* Modal */
+  .modal{position:fixed;inset:0;background:rgba(5,10,20,.6);display:none;align-items:center;justify-content:center;z-index:9}
+  .modal.on{display:flex}
+  .modal .box{background:var(--card);border:1px solid var(--line2);border-radius:14px;width:min(720px,92vw);max-height:80vh;overflow:auto;padding:22px}
+  .toast{position:fixed;bottom:22px;right:22px;background:#1f2d4a;border:1px solid var(--line2);padding:11px 16px;border-radius:10px;display:none;z-index:10}
+  .toast.on{display:block}
+  @media (max-width:1100px){.repo-grid{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.app{grid-template-columns:1fr}aside{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="brand"><div class="logo"><i data-lucide="audio-waveform"></i></div>CodePulse</div>
+    <nav>
+      <div class="grp">THEO DÕI</div>
+      <div class="nav-i"><i data-lucide="activity"></i>Tổng quan</div>
+      <div class="nav-i"><i data-lucide="users"></i>Team</div>
+      <div class="nav-i"><i data-lucide="activity"></i>Thành viên</div>
+      <div class="nav-i"><i data-lucide="book"></i>Báo cáo thành viên</div>
+      <div class="nav-i"><i data-lucide="square-terminal"></i>Tích hợp MCP</div>
+      <div class="nav-i"><i data-lucide="radio"></i>Trạng thái online</div>
+      <div class="nav-i"><i data-lucide="user"></i>Của tôi</div>
+      <div class="nav-i"><i data-lucide="square-check"></i>Review &amp; Finding</div>
+      <div class="nav-i"><i data-lucide="flag"></i>Task Jira</div>
+      <div class="nav-i"><i data-lucide="file-text"></i>Tài liệu dự án</div>
+      <div class="nav-i active"><i data-lucide="book"></i>DocStudio</div>
+      <div class="nav-i"><i data-lucide="clipboard-check"></i>Testcase</div>
+      <div class="nav-i"><i data-lucide="table"></i>Task</div>
+      <div class="nav-i"><i data-lucide="trending-up"></i>DPI hàng tháng</div>
+      <div class="grp">KHÁC</div>
+      <div class="nav-i"><i data-lucide="message-square-text"></i>Phản ánh &amp; Đề xuất</div>
+      <div class="nav-i"><i data-lucide="book"></i>Hướng dẫn</div>
+    </nav>
+    <div class="side-foot"><i data-lucide="panel-left"></i></div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="search"><i data-lucide="search"></i>Tìm / lệnh <kbd>Ctrl K</kbd></div>
+      <i class="ic" data-lucide="circle-help"></i>
+      <span class="bell"><i class="ic" data-lucide="bell"></i><span class="dot">1</span></span>
+      <i class="ic" data-lucide="sun"></i>
+      <div class="avatar">QU</div>
+    </header>
+
+    <main class="content">
+      <div class="head">
+        <div>
+          <div class="crumb">Nghiệp vụ &amp; tài liệu</div>
+          <h1>DocStudio</h1>
+          <p class="sub">Kho nghiệp vụ có phiên bản; sinh BRD, SRS, test case, script automation từ kho, có duyệt và truy vết.</p>
+        </div>
+        <div class="proj">
+          <label>Dự án</label>
+          <select><option>OMICX-TESTER (v1)</option></select>
+        </div>
+      </div>
+
+      <div class="tabbar">
+        <div class="seg" id="mainTabs">
+          <button class="on" data-tab="kho">Kho nghiệp vụ</button>
+          <button data-tab="import">Import</button>
+          <button data-tab="tailieu">Tài liệu</button>
+          <button data-tab="truyvet">Truy vết</button>
+          <button data-tab="cauhinh">Cấu hình</button>
+        </div>
+        <span class="hint">Bạn duyệt được</span>
+      </div>
+
+      <!-- ============ KHO NGHIỆP VỤ ============ -->
+      <section class="panel on" id="p-kho">
+        <div class="grid2">
+          <div class="card">
+            <h2>Phiên bản 1 (hiện hành)</h2>
+            <p class="desc">Đã đọc 5 BRD của OMICX: Thiết lập tài khoản, Đăng nhập/Đăng ký/Quên mật khẩu, Mua Credit &amp; Quản lý đơn hàng, Admin Quản lý bảng giá, Hồ sơ &amp; Bảo mật. Kho hiện có đang trống nên mọi mục đều gắn nhãn mới (new).</p>
+            <input class="input" id="treeSearch" placeholder="Tìm mục" style="max-width:190px;margin-bottom:8px">
+            <div class="tree" id="tree"></div>
+          </div>
+          <div class="card" style="align-self:start">
+            <h2 style="margin-bottom:14px">Lịch sử phiên bản</h2>
+            <table>
+              <thead><tr><th style="width:90px">Bản</th><th>Ghi chú</th><th style="width:150px">Người tạo</th><th style="width:50px"></th></tr></thead>
+              <tbody>
+                <tr>
+                  <td>v1 <span class="muted" style="font-size:12px">(177 mục)</span></td>
+                  <td style="font-size:12.5px;line-height:1.6">Đã đọc 5 BRD của OMICX: Thiết lập tài khoản, Đăng nhập/Đăng ký/Quên mật khẩu, Mua Credit &amp; Quản lý đơn hàng, Admin Quản lý bảng giá, Hồ sơ &amp; Bảo mật. Kho hiện có đang trống nên mọi mục đều gắn nhãn mới (new).</td>
+                  <td>quidn<br><span class="muted" style="font-size:12px">10:12:05 22/12/2026</span></td>
+                  <td><span class="link" onclick="openModal('Phiên bản v1','177 mục nghiệp vụ · nguồn: import #1 · người duyệt: quidn')">Xem</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ IMPORT ============ -->
+      <section class="panel" id="p-import">
+        <div class="card">
+          <div class="card-h">
+            <div><h2>Import nghiệp vụ mới</h2><p class="desc">Tối đa 5 nguồn (file docx, pdf, xlsx, md, txt; link; văn bản dán) và 5 ảnh chụp màn hình.</p></div>
+            <button class="collapse"><i data-lucide="chevron-up"></i></button>
+          </div>
+          <div class="card-b">
+            <div class="field drop" id="drop">
+              <label>File hoặc ảnh chụp (có thể kéo thả, hoặc dán ảnh bằng Ctrl+V vào khung này)</label>
+              <label class="file" style="cursor:pointer;margin:0">
+                <span class="pick">Chọn tệp</span><span id="fileName">Không có tệp nào được chọn</span>
+                <input type="file" multiple hidden id="fileInput" accept=".docx,.pdf,.xlsx,.md,.txt,image/*">
+              </label>
+            </div>
+            <div class="field"><label>Link (mỗi dòng một link: wiki, GitLab, trang công khai)</label><textarea rows="2"></textarea></div>
+            <div class="field"><label>Văn bản dán (biên bản họp, mô tả nghiệp vụ…)</label><textarea rows="4" style="min-height:96px"></textarea></div>
+            <div class="field"><label>Ghi chú cho AI (tuỳ chọn)</label><input class="input" placeholder="Vd. chỉ lấy module Thanh toán"></div>
+            <button class="btn green dim" onclick="toast('Đã gửi import #2 – AI đang đọc nguồn…')">Bắt đầu import</button>
+          </div>
+        </div>
+        <div class="card">
+          <h2 style="margin-bottom:14px">Các lần import</h2>
+          <table>
+            <thead><tr><th style="width:9%">#</th><th style="width:19%">Trạng thái</th><th>Nội dung</th><th style="width:20%">Mục</th><th style="width:18%">Người gửi</th></tr></thead>
+            <tbody>
+              <tr>
+                <td style="padding-left:18px;font-weight:600">#1</td>
+                <td><span class="pill green">Đã vào kho</span> <span class="muted">→ v1</span></td>
+                <td style="font-size:12.5px;line-height:1.6">Đã đọc 5 BRD của OMICX: Thiết lập tài khoản, Đăng nhập/Đăng ký/Quên mật khẩu, Mua Credit &amp; Quản lý đơn hàng, Admin Quản lý bảng giá, Hồ sơ &amp; Bảo mật. Kho hiện có đang trống nên mọi mục đều gắn nhãn mới (new).</td>
+                <td>157 mục · 0 mâu thuẫn</td>
+                <td>quidn<br><span class="muted" style="font-size:12px">10:03:46 22/12/2026</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ============ TÀI LIỆU ============ -->
+      <section class="panel" id="p-tailieu">
+        <div class="card">
+          <div class="card-h">
+            <div><h2>Sinh tài liệu</h2><p class="desc">Từ kho nghiệp vụ hiện hành; bản sinh ra là nháp, cần người duyệt.</p></div>
+            <button class="collapse"><i data-lucide="chevron-up"></i></button>
+          </div>
+          <div class="card-b">
+            <div class="seg full" id="docTabs" style="margin-bottom:18px">
+              <button class="on" data-k="BRD">BRD</button>
+              <button data-k="SRS">SRS</button>
+              <button data-k="Test case">Test case</button>
+              <button data-k="Script automation">Script automation</button>
+            </div>
+            <div class="field">
+              <label>Phạm vi (module / chức năng; bỏ trống = toàn bộ kho)</label>
+              <select multiple size="2" id="scopeSel" style="height:auto"></select>
+            </div>
+            <div class="field" id="repoField" style="display:none">
+              <label>Repo automation đích</label>
+              <select><option>Chưa có repo – thêm ở tab Cấu hình</option></select>
+            </div>
+            <div class="field"><label>Yêu cầu thêm (tuỳ chọn)</label><input class="input"></div>
+            <button class="btn green" id="genBtn" onclick="generate()">Sinh BRD</button>
+          </div>
+        </div>
+        <div class="card">
+          <h2 style="margin-bottom:14px">Tài liệu</h2>
+          <table>
+            <thead><tr><th>Tài liệu</th><th style="width:13%">Trạng thái</th><th style="width:6%">Kho</th><th style="width:20%">Người tạo</th></tr></thead>
+            <tbody id="docRows">
+              <tr>
+                <td><span class="pill">Test case</span>&nbsp;&nbsp; <span class="link" onclick="openDoc(0)">Test case - Cấu hình Bảng giá – Text to Speech</span><div class="muted" style="font-size:12px;margin-top:6px">38 ca</div></td>
+                <td><span class="pill green">Đã duyệt</span></td><td>v1</td>
+                <td>quidn<br><span class="muted" style="font-size:12px">10:28:34 22/12/2026</span></td>
+              </tr>
+              <tr>
+                <td><span class="pill">BRD</span>&nbsp;&nbsp; <span class="link" onclick="openDoc(1)">BRD - Admin – Cấu hình Bảng giá Text to Speech</span></td>
+                <td><span class="pill amber">Nháp</span></td><td>v1</td>
+                <td>quidn<br><span class="muted" style="font-size:12px">10:12:46 22/12/2026</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ============ TRUY VẾT ============ -->
+      <section class="panel" id="p-truyvet">
+        <div class="card">
+          <div class="card-h">
+            <div><h2>Ma trận truy vết</h2><p class="desc">2/116 quy tắc có test case · 0 tài liệu cần sinh lại</p></div>
+            <label class="chk"><input type="checkbox" id="onlyMissing"> Chỉ quy tắc chưa có test case</label>
+          </div>
+          <table class="trace">
+            <thead><tr><th>Mục nghiệp vụ</th><th style="width:8%">BRD</th><th style="width:7%">SRS</th><th style="width:14%">Test case</th><th style="width:12%">Automation</th></tr></thead>
+            <tbody id="traceRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ============ CẤU HÌNH ============ -->
+      <section class="panel" id="p-cauhinh">
+        <div class="card">
+          <div class="card-h">
+            <div><h2>Repo automation</h2><p class="desc" style="margin-bottom:8px">Repo nhận script, command .claude viết script, nhánh đích của MR.</p></div>
+            <button class="collapse"><i data-lucide="chevron-up"></i></button>
+          </div>
+          <div class="card-b">
+            <p class="muted" style="font-size:12.5px;margin:0 0 18px">Chưa có repo automation nào.</p>
+            <div class="repo-grid">
+              <div class="field"><label>Tên</label><input class="input" placeholder="E2E web"></div>
+              <div class="field"><label>Repo</label><select><option>Chọn...</option><option>omicx-playwright</option><option>OMICX (Java Selenium)</option><option>omicx-mobile</option></select></div>
+              <div class="field"><label>Framework</label><select><option>Playwright TypeScript</option><option>Java Selenium TestNG</option><option>Appium WebdriverIO</option></select></div>
+              <div class="field"><label>Command (không có dấu /)</label><input class="input" placeholder="automation:generate"></div>
+              <div class="field"><label>Nguồn command</label><select><option>.claude chung của dự án</option><option>.claude trong repo</option></select></div>
+              <div class="field"><label>Nhánh đích của MR</label><input class="input" placeholder="main"></div>
+              <div class="field"><label>Thư mục script</label><input class="input" placeholder="src/test/java"></div>
+            </div>
+            <button class="btn ghost" onclick="toast('Đã thêm repo automation (mockup)')"><i data-lucide="plus"></i>Thêm repo automation</button>
+          </div>
+        </div>
+        <div class="grid2">
+          <div class="card tpl">
+            <div class="card-h"><h2 style="margin-bottom:16px">Mẫu BRD</h2><button class="collapse"><i data-lucide="chevron-up"></i></button></div>
+            <div class="card-b">
+              <div class="seg full tplTabs" style="margin-bottom:16px"><button class="on">Mọi dự án</button><button>Riêng OMICX-TESTER</button></div>
+              <p class="muted" style="font-size:12px;margin:0 0 14px">Đang dùng: mẫu mặc định. Các tiêu đề `##` là khung bắt buộc của bản sinh.</p>
+              <textarea class="code" spellcheck="false"># BRD – &lt;Tên chức năng / module&gt;
+
+## 1. Mục đích
+&lt;Vấn đề nghiệp vụ cần giải quyết, giá trị mang lại, ai hưởng lợi.&gt;
+
+## 2. Phạm vi
+- **Trong phạm vi:** &lt;các chức năng, màn hình, đối tượng người dùng&gt;
+- **Ngoài phạm vi:** &lt;những gì không làm ở đợt này&gt;
+
+## 3. Luồng nghiệp vụ
+&lt;Luồng chính từng bước, luồng thay thế, luồng ngoại lệ. Có thể dùng bảng Bước | Tác nhân | Hành động | Kết quả.&gt;
+
+## 4. User story
+| Mã | Là (vai trò) | Tôi muốn | Để |
+|---|---|---|---|
+| US-1 | | | |
+
+## 5. Acceptance Criteria
+| Mã | Given | When | Then | Nguồn (Rx) |
+|---|---|---|---|---|
+| AC-1 | | | | |
+
+## 6. Quy tắc nghiệp vụ
+| Mã | Quy tắc | Ghi chú |
+|---|---|---|
+| R1 | | |
+
+## 7. Câu hỏi mở
+- </textarea>
+              <button class="btn ghost" style="margin-top:14px" onclick="toast('Đã lưu mẫu BRD')">Lưu mẫu</button>
+            </div>
+          </div>
+          <div class="card tpl">
+            <div class="card-h"><h2 style="margin-bottom:16px">Mẫu SRS</h2><button class="collapse"><i data-lucide="chevron-up"></i></button></div>
+            <div class="card-b">
+              <div class="seg full tplTabs" style="margin-bottom:16px"><button class="on">Mọi dự án</button><button>Riêng OMICX-TESTER</button></div>
+              <p class="muted" style="font-size:12px;margin:0 0 14px">Đang dùng: mẫu mặc định. Các tiêu đề `##` là khung bắt buộc của bản sinh.</p>
+              <textarea class="code" spellcheck="false"># SRS – &lt;Tên hệ thống / module&gt;
+
+## 1. Giới thiệu
+&lt;Mục đích tài liệu, phạm vi, thuật ngữ, tài liệu liên quan (BRD).&gt;
+
+## 2. Yêu cầu chức năng
+| Mã | Yêu cầu | Đầu vào | Xử lý | Đầu ra | Nguồn (Rx / AC) |
+|---|---|---|---|---|---|
+| FR-1 | | | | | |
+
+## 3. Yêu cầu phi chức năng
+&lt;Hiệu năng (thời gian phản hồi, tải), bảo mật (xác thực, phân quyền, dữ liệu nhạy cảm), khả dụng, khả năng mở rộng, log / giám sát.&gt;
+
+## 4. API
+| Method | Path | Mô tả | Request | Response | Lỗi |
+|---|---|---|---|---|---|
+| | | | | | |
+
+## 5. Dữ liệu
+| Thực thể | Trường | Kiểu | Ràng buộc |
+|---|---|---|---|
+| | | | |
+
+## 6. Ràng buộc &amp; giả định
+- </textarea>
+              <button class="btn ghost" style="margin-top:14px" onclick="toast('Đã lưu mẫu SRS')">Lưu mẫu</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="footnote">Điểm là tín hiệu coaching, không phải căn cứ duy nhất để đánh giá hiệu suất. Mỗi người xem được toàn bộ dữ liệu về mình và có thể khiếu nại (dispute) từng finding.</div>
+    </main>
+  </div>
+</div>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="box">
+    <div class="card-h"><h2 id="mTitle" style="margin:0 0 12px;font-size:17px"></h2><button class="collapse" onclick="closeModal()"><i data-lucide="x"></i></button></div>
+    <div id="mBody" class="muted" style="line-height:1.7;font-size:13px"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+// ---- Dữ liệu kho nghiệp vụ (lấy theo màn hình thật) ----
+const M = 'admin-quan-ly-bang-gia';
+const DATA = [
+  {t:'Module', name:'Admin – Quản lý bảng giá', slug:M, lv:0, brd:'#1', tc:'#2 · 4 ca'},
+  {t:'Chức năng', name:'Bảng giá – Quy tắc chung', slug:M+'/bang-gia-quy-tac-chung', lv:1},
+  {t:'Quy tắc', code:'R1', name:'Luôn có đúng 1 Bảng giá Mặc định', slug:M+'/bang-gia-quy-tac-chung/r-r1', lv:2},
+  {t:'Quy tắc', code:'R13', name:'Đơn giá mới có hiệu lực ngay', slug:M+'/bang-gia-quy-tac-chung/r-r13', lv:2},
+  {t:'Quy tắc', code:'R2', name:'Thứ tự ưu tiên Tenant > User > Mặc định', slug:M+'/bang-gia-quy-tac-chung/r-r2', lv:2},
+  {t:'Quy tắc', code:'R3', name:'Không xoá vĩnh viễn bảng giá đang áp dụng', slug:M+'/bang-gia-quy-tac-chung/r-r3', lv:2},
+  {t:'Quy tắc', code:'R5', name:'Tên Bảng giá duy nhất', slug:M+'/bang-gia-quy-tac-chung/r-r5', lv:2},
+  {t:'Quy tắc', code:'R6', name:'Đơn vị tính giá là Credit', slug:M+'/bang-gia-quy-tac-chung/r-r6', lv:2},
+  {t:'Chức năng', name:'cau-hinh-bang-gia-model-ai', slug:M+'/cau-hinh-bang-gia-model-ai', lv:1},
+  {t:'Quy tắc', name:'AC – Cấu hình Model AI', slug:M+'/cau-hinh-bang-gia-model-ai/r-ac1ac4', lv:2},
+  {t:'Quy tắc', code:'R12', name:'Fallback Model chưa cấu hình về Bảng giá Mặc định', slug:M+'/cau-hinh-bang-gia-model-ai/r-r12', lv:2},
+  {t:'Quy tắc', code:'R9', name:'Tính phí Model AI theo Input/Output Token', slug:M+'/cau-hinh-bang-gia-model-ai/r-r9', lv:2},
+  {t:'Chức năng', name:'Cấu hình Bảng giá – Model AI (AI Agent)', slug:M+'/cau-hinh-bang-gia-model-ai-ai-agent', lv:1},
+  {t:'Chức năng', name:'Cấu hình Bảng giá – Speech to Text', slug:M+'/cau-hinh-bang-gia-speech-to-text', lv:1},
+  {t:'Quy tắc', name:'AC – Cấu hình Speech to Text', slug:M+'/cau-hinh-bang-gia-speech-to-text/r-ac1ac8', lv:2},
+  {t:'Quy tắc', code:'R7', name:'Tính phí Speech to Text', slug:M+'/cau-hinh-bang-gia-speech-to-text/r-r7', lv:2},
+  {t:'Chức năng', name:'Cấu hình Bảng giá – Text to Speech', slug:M+'/cau-hinh-bang-gia-text-to-speech', lv:1, brd:'#1', tc:'#2 · 13 ca'},
+  {t:'Quy tắc', name:'AC – Cấu hình Text to Speech', slug:M+'/cau-hinh-bang-gia-text-to-speech/r-ac1ac4', lv:2, brd:'#1', tc:'#2 · 28 ca'},
+  {t:'Quy tắc', code:'R8', name:'Tính phí Text to Speech', slug:M+'/cau-hinh-bang-gia-text-to-speech/r-r8', lv:2, brd:'#1', tc:'#2 · 9 ca'},
+  {t:'Chức năng', name:'Danh sách bảng giá', slug:M+'/danh-sach-bang-gia', lv:1},
+  {t:'Quy tắc', code:'R14', name:'Tạo nhiều Bảng giá theo User/Tenant', slug:M+'/danh-sach-bang-gia/r-r14', lv:2},
+];
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const label = d => (d.code ? `<b>${d.code}</b> · ` : '') + esc(d.name);
+
+function renderTree(q=''){
+  q = q.trim().toLowerCase();
+  const rows = DATA.filter(d => !q || (d.name+' '+(d.code||'')+' '+d.slug).toLowerCase().includes(q));
+  document.getElementById('tree').innerHTML = rows.map(d =>
+    `<div class="row lv${d.lv}"><span class="tag">${d.t}</span><span class="name">${label(d)}</span><span class="mono">${d.slug}</span></div>`
+  ).join('') || '<p class="muted">Không tìm thấy mục phù hợp.</p>';
+}
+function cell(v, green){ return v ? `<span class="pill ${green?'green':''}">${v}</span>` : '<span class="dash">—</span>'; }
+function renderTrace(){
+  const only = document.getElementById('onlyMissing').checked;
+  const rows = DATA.filter(d => !only || (d.t==='Quy tắc' && !d.tc));
+  document.getElementById('traceRows').innerHTML = rows.map(d =>
+    `<tr><td class="l${d.lv}"><span class="kind">${d.t}</span>${label(d)}</td><td>${cell(d.brd)}</td><td>${cell()}</td><td>${cell(d.tc,true)}</td><td>${cell()}</td></tr>`
+  ).join('');
+}
+function renderScope(){
+  document.getElementById('scopeSel').innerHTML = DATA.filter(d=>d.t!=='Quy tắc').map(d=>`<option>${esc(d.name)}</option>`).join('');
+}
+
+// ---- Tabs ----
+document.querySelectorAll('#mainTabs button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#mainTabs button').forEach(x=>x.classList.toggle('on', x===b));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on', p.id==='p-'+b.dataset.tab));
+  history.replaceState(null,'','#'+b.dataset.tab);
+});
+let docKind = 'BRD';
+document.querySelectorAll('#docTabs button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#docTabs button').forEach(x=>x.classList.toggle('on', x===b));
+  docKind = b.dataset.k;
+  document.getElementById('genBtn').textContent = 'Sinh ' + docKind;
+  document.getElementById('repoField').style.display = docKind==='Script automation' ? 'block' : 'none';
+});
+document.querySelectorAll('.tplTabs').forEach(g => g.querySelectorAll('button').forEach(b => b.onclick = () =>
+  g.querySelectorAll('button').forEach(x=>x.classList.toggle('on', x===b))));
+document.querySelectorAll('.collapse').forEach(b => { if(!b.closest('.modal')) b.onclick = () => b.closest('.card').classList.toggle('closed'); });
+
+// ---- Interactions ----
+document.getElementById('treeSearch').oninput = e => renderTree(e.target.value);
+document.getElementById('onlyMissing').onchange = renderTrace;
+const fi = document.getElementById('fileInput');
+fi.onchange = () => document.getElementById('fileName').textContent = fi.files.length ? [...fi.files].map(f=>f.name).join(', ') : 'Không có tệp nào được chọn';
+const drop = document.getElementById('drop');
+['dragover','dragenter'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('drag')}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('drag')}));
+drop.addEventListener('drop', e => { document.getElementById('fileName').textContent = [...e.dataTransfer.files].map(f=>f.name).join(', '); });
+
+function generate(){
+  const now = new Date(), ts = now.toLocaleTimeString('vi-VN',{hour12:false})+' '+now.toLocaleDateString('vi-VN');
+  const scope = [...document.getElementById('scopeSel').selectedOptions].map(o=>o.text)[0] || 'Toàn bộ kho';
+  const tr = document.createElement('tr');
+  tr.innerHTML = `<td><span class="pill">${docKind}</span>&nbsp;&nbsp; <span class="link">${docKind} - ${esc(scope)}</span></td><td><span class="pill amber">Đang sinh…</span></td><td>v1</td><td>quidn<br><span class="muted" style="font-size:12px">${ts}</span></td>`;
+  document.getElementById('docRows').prepend(tr);
+  setTimeout(()=>{ tr.children[1].innerHTML = '<span class="pill amber">Nháp</span>'; }, 1500);
+  toast(`Đang sinh ${docKind} cho “${scope}”`);
+}
+const DOCS = [
+  ['Test case - Cấu hình Bảng giá – Text to Speech','38 ca · Đã duyệt · bám AC – Cấu hình Text to Speech, R8 Tính phí Text to Speech.<br>Xuất: CSV / Excel · Đẩy sang module Testcase.'],
+  ['BRD - Admin – Cấu hình Bảng giá Text to Speech','Bản nháp sinh từ kho v1 theo Mẫu BRD mặc định.<br>Hành động: <b style="color:#fff">Sửa</b> · <b style="color:#fff">Duyệt</b> · <b style="color:#fff">Xuất .docx</b>'],
+];
+function openDoc(i){ openModal(DOCS[i][0], DOCS[i][1]); }
+function openModal(t,b){ mTitle.textContent=t; mBody.innerHTML=b; modal.classList.add('on'); }
+function closeModal(){ modal.classList.remove('on'); }
+let tt; function toast(m){ const t=document.getElementById('toast'); t.textContent=m; t.classList.add('on'); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove('on'),2200); }
+
+renderTree(); renderTrace(); renderScope();
+const start = location.hash.slice(1); if(start) document.querySelector(`#mainTabs [data-tab="${start}"]`)?.click();
+lucide.createIcons();
+</script>
+</body>
+</html>
