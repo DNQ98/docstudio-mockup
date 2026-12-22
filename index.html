@@ -224,6 +224,38 @@
   @keyframes sh{to{background-position:-200% 0}}
   .toast{z-index:50}.modal{z-index:45}
   @media (max-width:1300px){.garea{grid-template-columns:1fr}.fmts{grid-template-columns:1fr 1fr}}
+  /* Kho – thư viện tài liệu đã duyệt */
+  .lgrid{display:grid;grid-template-columns:1fr 440px;gap:16px;align-items:start}
+  .lr{display:grid;grid-template-columns:1fr 210px;align-items:center;padding:8px 6px;border-bottom:1px solid var(--line);border-radius:6px}
+  .lr:hover{background:#1a2540}
+  .lr .lbl{display:flex;align-items:center;gap:8px;min-width:0}
+  .lr .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lr .tw{background:none;border:0;padding:0;width:18px;height:18px;display:grid;place-items:center;cursor:pointer;color:var(--muted);flex-shrink:0}
+  .lr .tw svg{width:15px;height:15px}
+  .lr .tag{font-size:11.5px;background:#22304d;padding:2px 8px;border-radius:6px;color:#d5dcea;flex-shrink:0}
+  .lr .tag.mod{background:rgba(99,102,241,.2);color:#c7d2fe}
+  .lr .cnt{font-size:11.5px;color:var(--muted);flex-shrink:0}
+  .lr.doc{cursor:pointer;grid-template-columns:1fr auto}
+  .lr.doc.sel{background:rgba(99,102,241,.14);outline:1px solid rgba(99,102,241,.5)}
+  .lr.doc .di{width:28px;height:28px;border-radius:7px;display:grid;place-items:center;flex-shrink:0}
+  .lr.doc .di svg{width:15px;height:15px}
+  .lr.doc .dt{min-width:0}
+  .lr.doc .dt .nm{font-weight:500;color:#fff}
+  .lr.doc .dm{font-size:11.5px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lr .right{display:flex;gap:5px;justify-content:flex-end;align-items:center}
+  .tyb{font-size:10.5px;padding:2px 6px;border-radius:5px;border:1px solid var(--line);color:var(--dim);background:#1b2640;white-space:nowrap}
+  .tyb.on{background:var(--green-bg);color:var(--green-tx);border-color:transparent}
+  .tyb.add{cursor:pointer;border-style:dashed}
+  .tyb.add:hover{color:#fff;border-color:#6366f1}
+  .ty-BRD{background:rgba(59,130,246,.16);color:#93c5fd}.ty-SRS{background:rgba(34,211,238,.14);color:#67e8f9}
+  .ty-TC{background:rgba(62,207,110,.14);color:#5ee08a}.ty-BB{background:rgba(245,158,11,.14);color:#fbbf24}
+  .prev{max-height:520px;overflow:auto;border-radius:10px;background:#0c1322;padding:14px;margin:12px 0}
+  .prev .paper{padding:26px 28px;font-size:12px;box-shadow:none}
+  .prev .paper h1{font-size:17px}.prev .paper h2{font-size:13.5px}
+  .covt td,.covt th{padding:9px 6px}
+  .bar{height:6px;border-radius:99px;background:#22304d;overflow:hidden;margin-top:5px}
+  .bar i{display:block;height:100%;background:var(--green)}
+  @media (max-width:1300px){.lgrid{grid-template-columns:1fr}}
   /* Kho nghiệp vụ – cây chọn */
   .kbar{display:flex;justify-content:space-between;align-items:center;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 18px;margin-bottom:16px}
   .kver{display:flex;gap:12px;align-items:center}
@@ -379,15 +411,15 @@
           <button data-tab="truyvet">Truy vết</button>
           <button data-tab="cauhinh">Cấu hình</button>
         </div>
-        <span class="hint">Member · chọn mục đã duyệt để sinh tài liệu</span>
+        <span class="hint">Member · xem tài liệu đã duyệt, sinh và sửa bản nháp</span>
       </div>
 
       <!-- ============ KHO NGHIỆP VỤ ============ -->
       <section class="panel on" id="p-kho">
         <div class="kbar">
           <div class="kver">
-            <i data-lucide="shield-check" style="color:var(--green-tx)"></i>
-            <div><b>Kho v1 · hiện hành</b> <span class="muted">— QA lead <b style="color:#d5dcea">quidn</b> duyệt lúc 10:12 22/12/2026</span>
+            <i data-lucide="library" style="color:var(--green-tx)"></i>
+            <div><b>Kho tài liệu đã duyệt</b> <span class="muted">— kho nghiệp vụ v1 · QA lead <b style="color:#d5dcea">quidn</b> duyệt lúc 10:12 22/12/2026</span>
               <div class="muted" style="font-size:12px;margin-top:2px" id="kStats"></div></div>
           </div>
           <div style="display:flex;align-items:center;gap:12px">
@@ -398,40 +430,22 @@
           </div>
         </div>
 
-        <div class="kgrid">
-          <!-- Cây -->
+        <div class="lgrid">
           <div class="card" style="min-width:0">
             <div class="ktools">
-              <input class="input" id="treeSearch" placeholder="Tìm module, chức năng, quy tắc (R1, AC…)" style="max-width:340px">
-              <label class="chk"><input type="checkbox" id="showPending" checked> Hiện mục chờ duyệt</label>
+              <input class="input" id="treeSearch" placeholder="Tìm tài liệu hoặc chức năng…" style="max-width:300px">
+              <div class="chips" id="libFilter" style="margin:0"></div>
+            </div>
+            <div class="ktools" style="margin-top:-2px">
+              <label class="chk"><input type="checkbox" id="hideEmpty"> Ẩn chức năng chưa có tài liệu</label>
               <span style="flex:1"></span>
-              <button class="btn ghost sm" onclick="expandAll(true)"><i data-lucide="chevrons-up-down"></i>Mở hết</button>
-              <button class="btn ghost sm" onclick="expandAll(false)"><i data-lucide="chevrons-down-up"></i>Thu gọn</button>
+              <button class="btn ghost sm" onclick="libExpand(true)"><i data-lucide="chevrons-up-down"></i>Mở hết</button>
+              <button class="btn ghost sm" onclick="libExpand(false)"><i data-lucide="chevrons-down-up"></i>Thu gọn</button>
             </div>
-            <div class="khead">
-              <label class="kcb" onclick="event.preventDefault();toggleAll()"><span class="cb" id="cbAll"></span></label>
-              <span>Mục nghiệp vụ</span>
-              <span class="kcov-h">Đã có tài liệu</span>
-            </div>
-            <div id="ktree"></div>
-            <div class="klegend">
-              <span><span class="cb on sm"></span> đã chọn</span><span><span class="cb part sm"></span> chọn một phần</span>
-              <span><i data-lucide="lock" style="width:12px;height:12px"></i> chờ QA lead duyệt – chưa chọn được</span>
-            </div>
+            <div class="khead" style="grid-template-columns:1fr 210px"><span>Module / Chức năng / Tài liệu</span><span class="kcov-h">Đã có (bấm ＋ để sinh)</span></div>
+            <div id="libTree"></div>
           </div>
-
-          <!-- Panel chọn & sinh -->
-          <div class="card kside">
-            <h2>Sinh tài liệu từ mục đã chọn</h2>
-            <p class="desc" id="selSummary"></p>
-            <div id="selList" class="sel-list"></div>
-            <div class="field" style="margin-top:14px"><label>Loại tài liệu</label>
-              <div class="kinds" id="kinds"></div>
-            </div>
-            <div class="field"><label>Yêu cầu thêm (tuỳ chọn)</label><input class="input" id="kReq" placeholder="Vd. ưu tiên ca Negative, bỏ phần UI"></div>
-            <button class="btn green" id="kGen" style="width:100%" onclick="genFromKho()"></button>
-            <p class="muted" style="font-size:11.5px;margin:10px 0 0;line-height:1.5">Chỉ sinh từ mục đã duyệt của kho hiện hành. Bản sinh ra là <b style="color:var(--amber-tx)">Nháp</b>, mở ngay trong drawer để xem và sửa.</p>
-          </div>
+          <div class="card kside" id="libSide"></div>
         </div>
       </section>
 
@@ -1018,41 +1032,97 @@ function covBadges(n){
   const has = (k)=> k==='BRD' ? !!n.brd : k==='TC' ? (tcN>0) : false;
   return ['BRD','SRS','TC','Auto'].map(k=> k==='TC' && tcN ? `<span class="cov on link" title="${tcN} ca trong Testcase – bấm để mở" onclick="event.stopPropagation();openTestcase('${n.id}')">TC ${tcN}</span>` : `<span class="cov ${has(k)?'on':''}" title="${k}${has(k)?': '+n.brd:': chưa có'}">${k}</span>`).join('');
 }
-function renderKho(){
-  const q = document.getElementById('treeSearch').value.trim().toLowerCase();
-  const showP = document.getElementById('showPending').checked;
-  const match = n => (n.name+' '+(n.code||'')+' '+n.slug).toLowerCase().includes(q);
-  const visible = n => (showP || n.st!=='pending') && (!q || match(n) || n.children.some(visible));
-  let h = '';
-  const walk = (ns, lv) => ns.filter(visible).forEach(n=>{
-    const st = cbState(n), open = kOpen.has(n.id) || !!q, has = n.children.length;
-    const nRules = leaves(n).filter(l=>l.t==='Quy tắc' && l.st==='ok').length;
-    const pend = n.st==='pending';
-    const right = pend
-      ? (kRole==='lead'
-          ? `<span class="appr"><button class="ok" onclick="approveItem('${n.id}')">Duyệt</button><button onclick="rejectItem('${n.id}')">Từ chối</button></span>`
-          : `<span class="pill violet"><i data-lucide="lock" style="width:11px;height:11px;vertical-align:-1px"></i> Chờ QA lead duyệt</span>`)
-      : covBadges(n);
-    h += `<div class="kr ${st==='on'?'sel':''} ${pend?'pending':''}">
-      <label class="kcb" onclick="event.preventDefault();toggleNode('${n.id}')"><span class="cb ${st}"></span></label>
-      <div class="lbl" style="padding-left:${lv*22}px" onclick="toggleNode('${n.id}')">
-        ${has?`<button class="tw" onclick="event.stopPropagation();toggleOpen('${n.id}')"><i data-lucide="${open?'chevron-down':'chevron-right'}"></i></button>`:'<span style="width:18px;flex-shrink:0"></span>'}
-        <span class="tag ${n.t==='Module'?'mod':''}">${n.t}</span>
-        <span class="nm">${label(n)}</span>
-        ${has?`<span class="cnt">${n.t==='Module'?n.children.length+' chức năng · ':''}${nRules} quy tắc</span>`:''}
-        <span class="slug" title="${n.slug}">${n.slug}</span>
-      </div>
-      <div class="right">${right}</div></div>`;
-    if(has && open) walk(n.children, lv+1);
-  });
-  walk(KT, 0);
-  document.getElementById('ktree').innerHTML = h || '<div class="empty">Không tìm thấy mục phù hợp.</div>';
-  const all = KT.flatMap(okLeaves), c = all.filter(l=>kSel.has(l.id)).length;
-  document.getElementById('cbAll').className = 'cb ' + (c===0?'':c===all.length?'on':'part');
-  const nodes = Object.values(KIDX), pendN = nodes.filter(n=>n.st==='pending').length;
-  document.getElementById('kStats').textContent = `${KT.length} module · ${nodes.filter(n=>n.t==='Chức năng').length} chức năng · ${nodes.filter(n=>n.t==='Quy tắc'&&n.st==='ok').length} quy tắc đã duyệt` + (pendN?` · ${pendN} mục chờ duyệt`:'');
-  renderSel(); lucide.createIcons();
+function renderKho(){ renderLib(); }
+// ================= KHO – THƯ VIỆN TÀI LIỆU ĐÃ DUYỆT, GOM THEO CHỨC NĂNG =================
+const TYI = {BRD:'file-text', SRS:'file-code-2', TC:'list-checks', BB:'stamp'};
+let libType='all', libSel=null, libOpen=new Set([KT[0].id, M+'/cau-hinh-bang-gia-text-to-speech']);
+const approvedDocs = () => (typeof DOCLIST!=='undefined' ? DOCLIST : []).filter(d=>d.status==='approved');
+// tài liệu gắn vào nút nào: module → module; chức năng → chức năng; quy tắc → chức năng cha
+const attachIds = d => [...new Set(d.nodes.map(id=>{ const n=KIDX[id]; return !n ? null : n.t==='Quy tắc' ? n.parent.id : n.id; }).filter(Boolean))];
+const docsAt = id => approvedDocs().filter(d=>attachIds(d).includes(id));
+const coversFn = (d, f) => attachIds(d).some(id=> id===f.id || id===rootOf(f).id);
+function docExtra(d){
+  if(d.kind==='TC'){ const n=(d.html.match(/<tr data-tc/g)||[]).length; const re=TCASES.some(c=>c.docId===d.id&&c.retest&&c.status!=='archived');
+    return `${n} ca${d.synced?' · đã đồng bộ Testcase':' · chưa đồng bộ'}${re?' · <span style="color:#ff8a8a">nghiệp vụ đổi – cần sinh lại</span>':''}`; }
+  if(d.kind==='BB'){ const m=d.html.match(/<td>(Đạt|Không đạt|Chưa chạy đủ)<\/td>/g)||[]; return m.length ? 'Kết luận: '+[...new Set(m.map(x=>x.replace(/<\/?td>/g,'')))].join(', ') : 'Chưa có kết quả test'; }
+  return d.kind==='BRD' ? 'Theo Mẫu BRD dự án' : 'Theo Mẫu SRS dự án';
 }
+function docRow(d, lv, at){
+  const multi = attachIds(d).length>1 ? ` · gộp ${attachIds(d).length} mục` : '';
+  return `<div class="lr doc ${libSel===d.id?'sel':''}" onclick="libSel=${d.id};renderLib()"><div class="lbl" style="padding-left:${lv*22}px">
+      <span style="width:18px;flex-shrink:0"></span><span class="di ty-${d.kind}"><i data-lucide="${TYI[d.kind]}"></i></span>
+      <div class="dt"><div class="nm" title="${esc(d.title)}">${esc(d.title)}</div><div class="dm">${FMT[d.kind].label} · kho ${d.ver} · duyệt bởi ${d.approvedBy||'quidn'} · ${d.at.split(' ')[1]||d.at}${multi} · ${docExtra(d)}</div></div></div>
+    <div class="right"><span class="pill green">Đã duyệt</span></div></div>`;
+}
+function typeBadges(f){
+  return Object.keys(FMT).map(k=>{ const has = approvedDocs().some(d=>d.kind===k && coversFn(d,f));
+    return has ? `<span class="tyb on" title="Đã có ${FMT[k].label} được duyệt">${k==='BB'?'BB':k}</span>` : `<span class="tyb add" title="Chưa có ${FMT[k].label} – bấm để sinh" onclick="event.stopPropagation();goSinh('${f.id}','${k}')">＋${k==='BB'?'BB':k}</span>`; }).join('');
+}
+function renderLib(){
+  if(typeof DOCLIST==='undefined') return;
+  const q = document.getElementById('treeSearch').value.trim().toLowerCase();
+  const hide = document.getElementById('hideEmpty').checked;
+  const okType = d => libType==='all' || d.kind===libType;
+  const docMatch = d => okType(d) && (!q || d.title.toLowerCase().includes(q));
+  const fnMatch = f => !q || f.name.toLowerCase().includes(q);
+  const A = approvedDocs();
+  document.getElementById('libFilter').innerHTML = [['all','Tất cả'],['BRD','BRD'],['SRS','SRS'],['TC','Test case'],['BB','Biên bản nghiệm thu']]
+    .map(([k,l])=>`<button class="${libType===k?'on':''}" onclick="libType='${k}';libSel=null;renderLib()">${l} ${A.filter(d=>k==='all'||d.kind===k).length}</button>`).join('');
+  let h='';
+  KT.forEach(m=>{
+    const fns = m.children.filter(f=>f.t==='Chức năng');
+    const mDocs = docsAt(m.id).filter(docMatch);
+    const fBlocks = fns.map(f=>{ const ds = docsAt(f.id).filter(d=> docMatch(d) || (fnMatch(f) && okType(d) && q)); return {f, ds: q && fnMatch(f) ? docsAt(f.id).filter(okType) : ds}; })
+      .filter(({f,ds})=> ds.length || (!hide && libType==='all' && fnMatch(f)) || (!hide && libType!=='all' && !q));
+    if(!mDocs.length && !fBlocks.length && (hide || q)) return;
+    const total = new Set([...mDocs, ...fBlocks.flatMap(b=>b.ds)]).size;
+    const open = libOpen.has(m.id) || !!q;
+    h += `<div class="lr" style="cursor:pointer" onclick="libToggle('${m.id}')"><div class="lbl"><button class="tw"><i data-lucide="${open?'chevron-down':'chevron-right'}"></i></button><span class="tag mod">Module</span><span class="nm"><b>${esc(m.name)}</b></span><span class="cnt">${fns.length} chức năng · ${total} tài liệu</span></div><div class="right"></div></div>`;
+    if(!open) return;
+    mDocs.forEach(d=> h += docRow(d,1));
+    fBlocks.forEach(({f,ds})=>{
+      const fo = libOpen.has(f.id) || !!q || libType!=='all';
+      const nR = f.children.filter(c=>c.st==='ok').length;
+      h += `<div class="lr" style="cursor:pointer" onclick="libToggle('${f.id}')"><div class="lbl" style="padding-left:22px"><button class="tw">${ds.length?`<i data-lucide="${fo?'chevron-down':'chevron-right'}"></i>`:''}</button><span class="tag">Chức năng</span><span class="nm">${esc(f.name)}</span><span class="cnt">${nR} quy tắc · ${ds.length?ds.length+' tài liệu':'<span style="color:var(--dim)">chưa có tài liệu đã duyệt</span>'}</span></div><div class="right">${typeBadges(f)}</div></div>`;
+      if(fo) ds.forEach(d=> h += docRow(d,2));
+    });
+  });
+  document.getElementById('libTree').innerHTML = h || '<div class="empty">Không có tài liệu phù hợp bộ lọc.</div>';
+  const allFns = KT.flatMap(m=>m.children.filter(f=>f.t==='Chức năng'));
+  const withDoc = allFns.filter(f=>A.some(d=>coversFn(d,f))).length;
+  document.getElementById('kStats').textContent = `${A.length} tài liệu đã duyệt · ${withDoc}/${allFns.length} chức năng có tài liệu · ${KT.length} module`;
+  renderLibSide(allFns); lucide.createIcons();
+}
+function renderLibSide(allFns){
+  const side = document.getElementById('libSide'), d = approvedDocs().find(x=>x.id===libSel);
+  if(!d){
+    const A = approvedDocs();
+    side.innerHTML = `<h2>Tổng quan</h2><p class="desc">Chọn một tài liệu ở cây bên trái để xem nhanh. Bấm nhãn ＋ trên từng chức năng để sinh loại tài liệu còn thiếu.</p>
+      <table class="covt"><thead><tr><th>Loại</th><th style="width:22%">Tài liệu</th><th style="width:42%">Chức năng đã phủ</th></tr></thead><tbody>
+      ${Object.entries(FMT).map(([k,f])=>{ const n=A.filter(x=>x.kind===k).length, c=allFns.filter(fn=>A.some(x=>x.kind===k&&coversFn(x,fn))).length, pct=Math.round(c*100/allFns.length);
+        return `<tr style="cursor:pointer" onclick="libType='${k}';renderLib()"><td><span class="di ty-${k}" style="display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;vertical-align:-6px;margin-right:6px"><i data-lucide="${TYI[k]}" style="width:13px;height:13px"></i></span>${f.label}</td><td>${n}</td><td>${c}/${allFns.length}<div class="bar"><i style="width:${pct}%"></i></div></td></tr>`; }).join('')}</tbody></table>
+      <p class="muted" style="font-size:11.5px;margin:12px 0 0">Chỉ hiển thị tài liệu ở trạng thái <b style="color:var(--green-tx)">Đã duyệt</b>. Bản nháp và chờ duyệt nằm ở tab Sinh tài liệu.</p>`;
+    return;
+  }
+  side.innerHTML = `<div class="card-h"><div style="min-width:0"><span class="pill ty-${d.kind}" style="background:none;padding:0">${FMT[d.kind].label}</span><h2 style="margin-top:4px">${esc(d.title)}</h2>
+      <div class="muted" style="font-size:12px">Kho ${d.ver} · duyệt bởi ${d.approvedBy||'quidn'} · ${d.at}</div><div class="muted" style="font-size:12px;margin-top:3px">${docExtra(d)}</div></div>
+      <button class="collapse" onclick="libSel=null;renderLib()" title="Đóng"><i data-lucide="x"></i></button></div>
+    <div class="prev"><div class="paper">${d.html}</div></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn green sm" onclick="openDrawer([${d.id}])"><i data-lucide="maximize-2"></i>Mở đầy đủ</button>
+      <button class="btn ghost sm" onclick="toast('Xuất file (mockup)')"><i data-lucide="download"></i>Xuất</button>
+      ${d.kind==='TC'&&d.synced?`<button class="btn ghost sm" onclick="openTestcase('${d.synced.folders[0]||d.synced.suites[0]}')"><i data-lucide="external-link"></i>Mở trong Testcase</button>`:''}
+      <button class="btn ghost sm" onclick="openDrawer([${d.id}]);cloneDraft()"><i data-lucide="copy-plus"></i>Tạo bản nháp mới</button>
+    </div>`;
+}
+function libToggle(id){ libOpen.has(id)?libOpen.delete(id):libOpen.add(id); renderLib(); }
+function libExpand(v){ libOpen = new Set(v ? Object.values(KIDX).filter(n=>n.t!=='Quy tắc').map(n=>n.id) : []); renderLib(); }
+function goSinh(fnId, kind){
+  gFmts = new Set([kind]); gSel = new Set(okL(KIDX[fnId]).map(l=>l.id));
+  document.querySelector('#mainTabs [data-tab="tailieu"]').click(); renderGen(); window.scrollTo(0,0);
+  toast(`Đã chọn sẵn ${FMT[kind].label} cho “${KIDX[fnId].name}” – bấm Sinh để tạo`);
+}
+document.getElementById('hideEmpty').onchange = renderLib;
 // Gom phạm vi: cả module → tên module; cả chức năng → tên chức năng; còn lại → từng quy tắc
 function scopeItems(){
   const out = [];
@@ -1086,11 +1156,10 @@ function showHistory(){
 }
 document.querySelectorAll('#roleSeg button').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('#roleSeg button').forEach(x=>x.classList.toggle('on',x===b)); kRole=b.dataset.r;
-  document.querySelector('.tabbar .hint').textContent = kRole==='lead' ? 'QA Lead · bạn duyệt được' : 'Member · chọn mục đã duyệt để sinh tài liệu';
+  document.querySelector('.tabbar .hint').textContent = kRole==='lead' ? 'QA Lead · bạn duyệt được' : 'Member · xem tài liệu đã duyệt, sinh và sửa bản nháp';
   renderKho();
 });
 document.getElementById('treeSearch').oninput = renderKho;
-document.getElementById('showPending').onchange = renderKho;
 
 // ================= SINH TÀI LIỆU =================
 const FMT = {
@@ -1179,6 +1248,7 @@ function renderDocs(){
       <td>${d.by}<br><span class="muted" style="font-size:12px">${d.at}</span></td>
       <td><span class="link" onclick="openDrawer([${d.id}])">Mở</span></td></tr>`;
   }).join('') || '<tr><td colspan="5" class="empty">Không có tài liệu.</td></tr>';
+  renderLib();
 }
 
 // ---- Sinh nội dung (mẫu) từ các mục kho ----
@@ -1474,6 +1544,15 @@ function bbRow(f,i){
   return `<tr><td class="center">${i+1}</td><td>${esc(f.name)}</td><td class="center">${nr}</td><td class="center">${cs.length}</td><td class="center">${p}</td><td class="center">${fl}</td><td>${kl}</td></tr>`;
 }
 // Dữ liệu minh hoạ: bộ TC TTS đã duyệt được đồng bộ sẵn + kết quả Test run #1
+function seedApproved(){
+  const tts = KIDX[M+'/cau-hinh-bang-gia-text-to-speech'], stt = KIDX[M+'/cau-hinh-bang-gia-speech-to-text'], qtc = KIDX[M+'/bang-gia-quy-tac-chung'], dn = KIDX['dang-nhap-dang-ky-quen-mat-khau'];
+  DOCLIST.push(
+    newDoc('SRS',[tts],{status:'approved', approvedBy:'quidn', at:'11:05:20 22/12/2026'}),
+    newDoc('BB',[tts],{status:'approved', approvedBy:'quidn', at:'11:40:10 22/12/2026'}),
+    newDoc('BRD',[stt],{status:'approved', approvedBy:'quidn', at:'09:55:41 22/12/2026'}),
+    newDoc('BRD',[qtc, stt],{status:'approved', approvedBy:'quidn', at:'09:20:03 22/12/2026', title:'BRD - Bảng giá – Quy tắc chung & Speech to Text'}),
+    newDoc('BRD',[dn],{status:'approved', approvedBy:'quidn', at:'08:47:15 22/12/2026'}));
+}
 function seedTestcase(){
   const d = DOCLIST.find(x=>x.kind==='TC' && x.status==='approved'); if(!d) return;
   doSync(d.id, {silent:true, at:'10:30:02 22/12/2026'});
@@ -1481,7 +1560,7 @@ function seedTestcase(){
   if(cs[1]){ cs[1].title += ' (QA sửa tay)'; cs[1].manual = true; }
 }
 
-seedDocs(); seedTestcase();
+seedDocs(); seedTestcase(); seedApproved();
 renderKho(); renderTrace(); renderImport(); renderGen(); renderDocs();
 const start = location.hash.slice(1); if(start==='testcase') showView('testcase'); else if(start) document.querySelector(`#mainTabs [data-tab="${start}"]`)?.click();
 lucide.createIcons();
