@@ -1,5 +1,7 @@
 # DocStudio – Mockup UI (CodePulse)
 
+**Live (GitHub Pages):** https://dnq98.github.io/docstudio-mockup/
+
 Mockup tương tác chức năng **DocStudio** trên CodePulse: kho nghiệp vụ có phiên bản; sinh BRD, SRS, test case, script automation từ kho, có duyệt và truy vết.
 
 ## Các màn hình (tab) – mở `index.html#<tab>`
