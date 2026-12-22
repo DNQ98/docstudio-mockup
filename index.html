@@ -117,6 +117,50 @@
   .modal .box{background:var(--card);border:1px solid var(--line2);border-radius:14px;width:min(720px,92vw);max-height:80vh;overflow:auto;padding:22px}
   .toast{position:fixed;bottom:22px;right:22px;background:#1f2d4a;border:1px solid var(--line2);padding:11px 16px;border-radius:10px;display:none;z-index:10}
   .toast.on{display:block}
+  /* Module Testcase (giả lập) */
+  .tctabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:22px 0 18px;flex-wrap:wrap}
+  .tctabs button{background:none;border:0;border-bottom:2px solid transparent;padding:10px 14px;color:var(--muted);cursor:pointer;display:flex;align-items:center;gap:7px;font-size:14px}
+  .tctabs button svg{width:15px;height:15px}
+  .tctabs button.on{color:#fff;border-bottom-color:#fff;font-weight:600}
+  .tctabs .ct{font-size:11px;background:var(--amber-bg);color:var(--amber-tx);border-radius:99px;padding:0 7px}
+  .tctabs .ct:empty{display:none}
+  .tcgrid{display:grid;grid-template-columns:260px 1fr;gap:20px;align-items:start}
+  .suites{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+  .suites .sh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-weight:600}
+  .suites .sh svg{width:16px;height:16px;color:var(--muted);margin-left:10px}
+  .su{display:flex;align-items:center;gap:6px;padding:7px 8px;border-radius:7px;cursor:pointer;font-size:13.5px;color:#d5dcea}
+  .su:hover{background:#1b2640}.su.sel{background:#24314d;color:#fff}
+  .su .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .su .n{font-size:12px;color:var(--muted)}
+  .su svg{width:14px;height:14px;color:var(--muted);flex-shrink:0}
+  .su.fo{padding-left:26px;font-size:13px}
+  .ds{font-size:9.5px;font-weight:700;background:rgba(99,102,241,.25);color:#c7d2fe;border-radius:4px;padding:0 4px}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .stat b{font-size:22px;display:block}
+  .stat span{font-size:12px;color:var(--muted)}
+  .filters{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1fr 1fr auto;gap:12px;align-items:end;margin:14px 0}
+  .filters label{font-size:12px;color:var(--muted);display:block;margin-bottom:6px}
+  .srcb{font-size:11px;border-radius:6px;padding:2px 7px;background:rgba(99,102,241,.16);color:#c7d2fe;cursor:pointer;white-space:nowrap}
+  .srcb:hover{background:rgba(99,102,241,.3)}
+  .flag{font-size:11px;border-radius:6px;padding:2px 7px;white-space:nowrap}
+  .flag.man{background:rgba(245,158,11,.14);color:var(--amber-tx)}
+  .flag.re{background:rgba(239,68,68,.14);color:#ff8a8a}
+  .cov.link{cursor:pointer}.cov.link:hover{outline:1px solid var(--green-tx)}
+  .syncl{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:#a5b4fc;cursor:pointer;margin-top:6px}
+  .syncl:hover{text-decoration:underline}
+  .syncl svg{width:13px;height:13px}
+  .modal .box.wide{width:min(860px,94vw)}
+  .sp-sum{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+  .sp-sec{margin-top:14px}
+  .sp-sec h4{margin:0 0 6px;font-size:13px;color:#e6ebf4}
+  .sp-row{display:flex;gap:8px;align-items:center;font-size:12.5px;padding:6px 8px;border-bottom:1px solid var(--line);color:#d5dcea}
+  .sp-row .k{font-family:var(--mono);font-size:11px;color:var(--dim);margin-left:auto}
+  .conf{border:1px solid rgba(245,158,11,.35);border-radius:10px;padding:10px 12px;margin-bottom:8px;font-size:12.5px;color:#d5dcea}
+  .conf .cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+  .conf .cmp div{background:var(--card2);border-radius:8px;padding:8px;font-size:12px}
+  .errbox{background:rgba(239,68,68,.12);color:#fca5a5;border-radius:10px;padding:10px 12px;font-size:12.5px;margin:10px 0}
+  @media (max-width:1300px){.tcgrid{grid-template-columns:1fr}.filters{grid-template-columns:1fr 1fr 1fr}.stats{grid-template-columns:1fr 1fr}}
   /* Sinh tài liệu */
   .step{display:flex;align-items:center;gap:10px;font-weight:600;margin:6px 0 12px;font-size:13.5px}
   .step .muted{font-weight:400;font-size:12.5px}
@@ -293,8 +337,8 @@
       <div class="nav-i"><i data-lucide="square-check"></i>Review &amp; Finding</div>
       <div class="nav-i"><i data-lucide="flag"></i>Task Jira</div>
       <div class="nav-i"><i data-lucide="file-text"></i>Tài liệu dự án</div>
-      <div class="nav-i active"><i data-lucide="book"></i>DocStudio</div>
-      <div class="nav-i"><i data-lucide="clipboard-check"></i>Testcase</div>
+      <div class="nav-i active" data-view="docstudio"><i data-lucide="book"></i>DocStudio</div>
+      <div class="nav-i" data-view="testcase"><i data-lucide="clipboard-check"></i>Testcase</div>
       <div class="nav-i"><i data-lucide="table"></i>Task</div>
       <div class="nav-i"><i data-lucide="trending-up"></i>DPI hàng tháng</div>
       <div class="grp">KHÁC</div>
@@ -314,6 +358,7 @@
     </header>
 
     <main class="content">
+      <div id="view-docstudio">
       <div class="head">
         <div>
           <div class="crumb">Nghiệp vụ &amp; tài liệu</div>
@@ -585,6 +630,29 @@
         </div>
       </section>
 
+      </div>
+      <!-- ================= MODULE TESTCASE (giả lập) ================= -->
+      <div id="view-testcase" hidden>
+        <div class="head">
+          <div>
+            <h1 style="margin-top:0">Testcase</h1>
+            <p class="sub">Bộ testcase của dự án, test run và test plan, milestone, AI sinh và rà soát testcase, gợi ý testcase cần test lại theo merge request</p>
+          </div>
+          <div class="proj"><label>Dự án</label><select id="tcProj"></select></div>
+        </div>
+        <div class="tctabs" id="tcTabs">
+          <button data-t="tc" class="on"><i data-lucide="clipboard-check"></i>Testcase</button>
+          <button data-t="run"><i data-lucide="activity"></i>Test run</button>
+          <button data-t="ms"><i data-lucide="flag"></i>Milestone</button>
+          <button data-t="baseline"><i data-lucide="pin"></i>Baseline</button>
+          <button data-t="retest"><i data-lucide="history"></i>Cần test lại <span class="ct" id="retestCt"></span></button>
+          <button data-t="matrix"><i data-lucide="link"></i>Ma trận truy vết</button>
+          <button data-t="report"><i data-lucide="activity"></i>Báo cáo</button>
+          <button data-t="log"><i data-lucide="file-text"></i>Nhật ký thay đổi</button>
+          <button data-t="setup"><i data-lucide="settings"></i>Thiết lập</button>
+        </div>
+        <div id="tcBody"></div>
+      </div>
       <div class="footnote">Điểm là tín hiệu coaching, không phải căn cứ duy nhất để đánh giá hiệu suất. Mỗi người xem được toàn bộ dữ liệu về mình và có thể khiếu nại (dispute) từng finding.</div>
     </main>
   </div>
@@ -680,7 +748,7 @@ document.querySelectorAll('.collapse').forEach(b => { if(!b.closest('.modal')) b
 document.getElementById('onlyMissing').onchange = renderTrace;
 
 function openModal(t,b){ mTitle.textContent=t; mBody.innerHTML=b; modal.classList.add('on'); }
-function closeModal(){ modal.classList.remove('on'); }
+function closeModal(){ modal.classList.remove('on'); document.querySelector('#modal .box').classList.remove('wide'); }
 let tt; function toast(m){ const t=document.getElementById('toast'); t.textContent=m; t.classList.add('on'); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove('on'),2200); }
 
 // ================= IMPORT – thư viện nguồn theo chức năng =================
@@ -890,6 +958,8 @@ function review(k){
 let kVer = 1; const nextVer = () => kVer+1;
 function approve(k){
   const m = IMPORTS[k]; kVer++; m.st='in:v'+kVer; m.srcs.forEach(s=>s.st='in:v'+kVer);
+  const hit = TCASES.filter(c=>c.status!=='archived' && c.key.includes('/r-r8|')); hit.forEach(c=>c.retest=`Nghiệp vụ thay đổi: R8 · kho v${kVer}`);
+  if(hit.length){ TCLOG.unshift({at:nowTs(), txt:`Kho v${kVer}: R8 thay đổi → ${hit.length} ca cần test lại`}); renderDocs(); }
   closeModal(); renderImport(); toast(`Đã duyệt – kho lên phiên bản v${kVer}. Tài liệu liên quan được đánh dấu cần sinh lại ở tab Truy vết.`);
 }
 document.getElementById('nodeSearch').oninput = () => { renderNodeTree(); lucide.createIcons(); };
@@ -944,8 +1014,9 @@ function toggleOpen(id){ kOpen.has(id)?kOpen.delete(id):kOpen.add(id); renderKho
 function expandAll(v){ kOpen = new Set(v ? Object.values(KIDX).filter(n=>n.children.length).map(n=>n.id) : []); renderKho(); }
 
 function covBadges(n){
-  const has = (k)=> k==='BRD' ? !!n.brd : k==='TC' ? !!n.tc : false;
-  return ['BRD','SRS','TC','Auto'].map(k=>`<span class="cov ${has(k)?'on':''}" title="${k}${has(k)?': '+(k==='TC'?n.tc:n.brd):': chưa có'}">${k}</span>`).join('');
+  const tcN = (typeof TCASES!=='undefined') ? casesFor(n).length : 0;
+  const has = (k)=> k==='BRD' ? !!n.brd : k==='TC' ? (tcN>0) : false;
+  return ['BRD','SRS','TC','Auto'].map(k=> k==='TC' && tcN ? `<span class="cov on link" title="${tcN} ca trong Testcase – bấm để mở" onclick="event.stopPropagation();openTestcase('${n.id}')">TC ${tcN}</span>` : `<span class="cov ${has(k)?'on':''}" title="${k}${has(k)?': '+n.brd:': chưa có'}">${k}</span>`).join('');
 }
 function renderKho(){
   const q = document.getElementById('treeSearch').value.trim().toLowerCase();
@@ -1103,7 +1174,7 @@ function renderDocs(){
   document.getElementById('docRows').innerHTML = DOCLIST.filter(d=>docFilter==='all'||d.status===docFilter).map(d=>{
     const n = d.kind==='TC' ? ` · ${(d.html.match(/<tr data-tc/g)||[]).length} ca` : '';
     return `<tr><td><span class="pill">${FMT[d.kind].label}</span>&nbsp;&nbsp; <span class="link" onclick="openDrawer([${d.id}])">${esc(d.title)}</span>
-      <div class="muted" style="font-size:12px;margin-top:6px">${d.nodes.map(id=>esc(KIDX[id]?.code||KIDX[id]?.name||'')).join(', ')}${n}</div></td>
+      <div class="muted" style="font-size:12px;margin-top:6px">${d.nodes.map(id=>esc(KIDX[id]?.code||KIDX[id]?.name||'')).join(', ')}${n}</div>${syncLine(d)}</td>
       <td><span class="pill ${DST[d.status][1]}">${DST[d.status][0]}</span></td><td>${d.ver}</td>
       <td>${d.by}<br><span class="muted" style="font-size:12px">${d.at}</span></td>
       <td><span class="link" onclick="openDrawer([${d.id}])">Mở</span></td></tr>`;
@@ -1139,18 +1210,18 @@ function genHtml(d){
     <h2>4. API</h2><table><tr><th>Method</th><th>Path</th><th>Mô tả</th><th>Request</th><th>Response</th><th>Lỗi</th></tr><tr><td colspan="6"><span class="ph">&lt;bổ sung từ nguồn Code / Swagger&gt;</span></td></tr></table>
     <h2>5. Dữ liệu</h2><p><span class="ph">&lt;Thực thể, trường, kiểu, ràng buộc&gt;</span></p>`;
   if(d.kind==='TC'){
-    let k=0; const row=(f,title,type,steps,exp,pri,src)=>`<tr data-tc><td>TC-${String(++k).padStart(3,'0')}</td><td>${esc(f)}</td><td>${title}</td><td>${type}</td><td>${steps}</td><td>${exp}</td><td class="center">${pri}</td><td class="code">${src}</td></tr>`;
+    let k=0; const row=(fo,key,title,type,steps,exp,pri,src)=>`<tr data-tc data-key="${key}" data-fn="${fo.id}"><td>TC-${String(++k).padStart(3,'0')}</td><td>${esc(fo.name)}</td><td>${title}</td><td>${type}</td><td>${steps}</td><td>${exp}</td><td class="center">${pri}</td><td class="code">${src}</td></tr>`;
     const body = rules.map((r,i)=>
-      row(r.parent.name,'Kiểm tra: '+esc(r.name),'Functional','1. Đăng nhập '+role(r)+'<br>2. Mở màn '+esc(r.parent.name)+'<br>3. Thực hiện thao tác hợp lệ','Hệ thống tuân thủ: '+esc(r.name),'Cao',rcode(r,i)) +
-      row(r.parent.name,'Vi phạm: '+esc(r.name),'Negative','1. Mở màn '+esc(r.parent.name)+'<br>2. Nhập / thao tác vi phạm quy tắc','Hệ thống chặn và hiển thị thông báo lỗi phù hợp','Trung bình',rcode(r,i))
-    ).join('') + noRule.map(f=>row(f.name,'Kiểm tra hiển thị màn '+esc(f.name),'UI','1. Mở màn '+esc(f.name),'Màn hình hiển thị đúng bố cục, dữ liệu','Thấp','—')).join('');
+      row(r.parent,r.slug+'|Functional','Kiểm tra: '+esc(r.name),'Functional','1. Đăng nhập '+role(r)+'<br>2. Mở màn '+esc(r.parent.name)+'<br>3. Thực hiện thao tác hợp lệ','Hệ thống tuân thủ: '+esc(r.name),'Cao',rcode(r,i)) +
+      row(r.parent,r.slug+'|Negative','Vi phạm: '+esc(r.name),'Negative','1. Mở màn '+esc(r.parent.name)+'<br>2. Nhập / thao tác vi phạm quy tắc','Hệ thống chặn và hiển thị thông báo lỗi phù hợp','Trung bình',rcode(r,i))
+    ).join('') + noRule.map(f=>row(f,f.slug+'|UI','Kiểm tra hiển thị màn '+esc(f.name),'UI','1. Mở màn '+esc(f.name),'Màn hình hiển thị đúng bố cục, dữ liệu','Thấp','—')).join('');
     return head('Test case manual – '+esc(nodes.map(n=>n.name).join(', ')))+`<table id="tcTable"><tr><th>ID</th><th>Chức năng</th><th>Tiêu đề</th><th>Loại</th><th>Bước thực hiện</th><th>Kết quả mong đợi</th><th>Ưu tiên</th><th>Nguồn</th></tr>${body}</table>${noRule.length?`<p><span class="gap">${noRule.length} chức năng chưa có quy tắc trong kho – chỉ sinh được ca UI cơ bản.</span></p>`:''}`;
   }
   // Biên bản nghiệm thu
   return `<h1 style="text-align:center">BIÊN BẢN NGHIỆM THU</h1><div class="pmeta" style="text-align:center">Dự án OMICX-TESTER · Căn cứ kho nghiệp vụ v1 · Ngày ${today}</div>
     <h2>1. Thông tin chung</h2><table><tr><th style="width:30%">Hạng mục nghiệm thu</th><td>${esc(nodes.map(n=>n.name).join('; '))}</td></tr><tr><th>Căn cứ</th><td>BRD, Test case manual cùng phạm vi (kho v1)</td></tr><tr><th>Thời gian nghiệm thu</th><td><span class="ph">&lt;dd/mm/yyyy&gt;</span></td></tr><tr><th>Thành phần tham gia</th><td><span class="ph">&lt;Bên A: …; Bên B: …&gt;</span></td></tr></table>
-    <h2>2. Phạm vi &amp; kết quả</h2><table><tr><th>STT</th><th>Chức năng</th><th>Số quy tắc</th><th>Số TC</th><th>Pass</th><th>Fail</th><th>Kết luận</th></tr>${fns.map((f,i)=>{const nr=f.children.filter(c=>c.st==='ok').length;return `<tr><td class="center">${i+1}</td><td>${esc(f.name)}</td><td class="center">${nr}</td><td class="center"><span class="ph">…</span></td><td class="center"><span class="ph">…</span></td><td class="center"><span class="ph">…</span></td><td><span class="ph">Đạt / Không đạt</span></td></tr>`}).join('')}</table>
-    <p style="font-size:12px;color:#64748b">Số TC / Pass / Fail điền từ kết quả chạy test (module Testcase).</p>
+    <h2>2. Phạm vi &amp; kết quả</h2><table><tr><th>STT</th><th>Chức năng</th><th>Số quy tắc</th><th>Số TC</th><th>Pass</th><th>Fail</th><th>Kết luận</th></tr>${fns.map((f,i)=>bbRow(f,i)).join('')}</table>
+    <p style="font-size:12px;color:#64748b">Số TC / Pass / Fail lấy tự động từ Test run gần nhất của các ca đã đồng bộ sang module Testcase; chức năng chưa đồng bộ để trống.</p>
     <h2>3. Tồn tại &amp; kiến nghị</h2><ul><li><span class="ph">&lt;lỗi còn tồn tại, cam kết khắc phục&gt;</span></li></ul>
     <h2>4. Kết luận</h2><p><span class="ph">&lt;Đồng ý nghiệm thu / Nghiệm thu có điều kiện / Không nghiệm thu&gt;</span></p>
     <table style="margin-top:28px"><tr><th class="center">ĐẠI DIỆN BÊN A</th><th class="center">ĐẠI DIỆN BÊN B</th></tr><tr><td style="height:80px"></td><td></td></tr></table>`;
@@ -1182,7 +1253,7 @@ function renderDrawer(){
   if(d.status==='gen'){ body.innerHTML = `<div class="skel">${'<div></div>'.repeat(14)}</div>`; }
   else {
     const banner = d.status==='review' ? `<div class="banner warn"><i data-lucide="clock" style="width:16px;height:16px"></i>Đang chờ QA lead duyệt – chỉ xem.${lead?'':' Muốn sửa, bấm “Rút lại để sửa”.'}</div>`
-      : d.status==='approved' ? `<div class="banner info"><i data-lucide="badge-check" style="width:16px;height:16px"></i>Tài liệu đã duyệt – chỉ xem. Muốn sửa, tạo bản nháp mới từ bản này.<button class="btn ghost sm" onclick="cloneDraft()">Tạo bản nháp mới</button></div>`
+      : d.status==='approved' ? `<div class="banner info"><i data-lucide="badge-check" style="width:16px;height:16px"></i>Tài liệu đã duyệt – chỉ xem. Muốn sửa, tạo bản nháp mới từ bản này.<button class="btn ghost sm" onclick="cloneDraft()">Tạo bản nháp mới</button></div>` + (d.kind==='TC' ? (d.synced ? `<div class="banner info" style="background:rgba(99,102,241,.12);color:#c7d2fe"><i data-lucide="link" style="width:16px;height:16px"></i>Đã đồng bộ ${d.synced.n} ca sang Testcase lúc ${d.synced.at}.<button class="btn ghost sm" onclick="openTestcase('${d.synced.folders[0]||d.synced.suites[0]}')">Mở trong Testcase</button></div>` : `<div class="banner warn"><i data-lucide="link-2-off" style="width:16px;height:16px"></i>Chưa đồng bộ sang module Testcase.</div>`) : '')
       : d.status==='returned' ? `<div class="banner warn"><i data-lucide="undo-2" style="width:16px;height:16px"></i>QA lead trả lại: ${esc(d.note||'cần chỉnh sửa')}</div>` : '';
     body.innerHTML = banner + `<div class="paper" id="paper" contenteditable="${editable}" spellcheck="false">${d.html}</div>`;
     document.getElementById('paper').oninput = markDirty;
@@ -1195,13 +1266,14 @@ function renderDrawer(){
   if(editable) a += `<button class="btn ghost" onclick="saveDraft()"><i data-lucide="save"></i>Lưu nháp</button><button class="btn green" onclick="submitReview()"><i data-lucide="send"></i>Lưu &amp; gửi duyệt</button>`;
   if(d.status==='review' && lead) a += `<button class="btn ghost" onclick="returnDoc()"><i data-lucide="undo-2"></i>Trả lại</button><button class="btn green" onclick="approveDoc()"><i data-lucide="check"></i>Duyệt</button>`;
   if(d.status==='review' && !lead) a += `<button class="btn ghost" onclick="withdraw()">Rút lại để sửa</button>`;
+  if(d.kind==='TC' && d.status==='approved') a += lead ? `<button class="btn green" onclick="openSync(${d.id})"><i data-lucide="refresh-cw"></i>${d.synced?'Đồng bộ lại':'Đồng bộ sang Testcase'}</button>` : `<button class="btn green" disabled style="opacity:.45" title="Chỉ QA Lead đồng bộ sang Testcase"><i data-lucide="refresh-cw"></i>Đồng bộ sang Testcase</button>`;
   document.getElementById('dActs').innerHTML = a;
   lucide.createIcons();
 }
 function fmt(cmd,val){ document.getElementById('paper')?.focus(); document.execCommand(cmd,false,val); markDirty(); }
 function addTcRow(){
   const tb=document.querySelector('#paper #tcTable tbody')||document.querySelector('#paper #tcTable'); if(!tb) return;
-  const n=tb.querySelectorAll('tr[data-tc]').length+1, tr=document.createElement('tr'); tr.setAttribute('data-tc','');
+  const n=tb.querySelectorAll('tr[data-tc]').length+1, tr=document.createElement('tr'); tr.setAttribute('data-tc',''); tr.setAttribute('data-key','manual-'+Date.now()); tr.setAttribute('data-fn', curDoc().nodes[0]);
   tr.innerHTML=`<td>TC-${String(n).padStart(3,'0')}</td><td></td><td><span class="ph">&lt;tiêu đề&gt;</span></td><td>Functional</td><td></td><td></td><td class="center">Trung bình</td><td class="code">—</td>`;
   tb.appendChild(tr); tr.scrollIntoView({block:'center'}); markDirty();
 }
@@ -1209,15 +1281,209 @@ function captureEdits(){ const d=curDoc(), p=document.getElementById('paper'); i
 function saveDraft(){ const d=curDoc(); captureEdits(); d.status='draft'; d.savedAt=new Date().toLocaleTimeString('vi-VN',{hour12:false}); dDirty=false; renderDocs(); renderDrawer(); toast('Đã lưu bản nháp'); }
 function submitReview(){ const d=curDoc(); captureEdits(); d.status='review'; dDirty=false; renderDocs(); renderDrawer(); toast('Đã gửi QA lead duyệt'); }
 function withdraw(){ curDoc().status='draft'; renderDocs(); renderDrawer(); }
-function approveDoc(){ const d=curDoc(); d.status='approved'; d.approvedBy='quidn'; renderDocs(); renderDrawer(); toast('Đã duyệt tài liệu'); }
+function approveDoc(){ const d=curDoc(); d.status='approved'; d.approvedBy='quidn'; renderDocs(); renderDrawer(); if(d.kind==='TC'){ openSync(d.id); } else toast('Đã duyệt tài liệu'); }
 function returnDoc(){ const note=prompt('Lý do trả lại','Bổ sung luồng ngoại lệ'); if(note===null) return; const d=curDoc(); d.status='returned'; d.note=note; renderDocs(); renderDrawer(); }
 function regen(){ if(!confirm('Sinh lại từ kho sẽ thay nội dung hiện tại. Tiếp tục?')) return; const d=curDoc(); d.status='gen'; renderDrawer(); setTimeout(()=>{ d.html=genHtml(d); d.status='draft'; dDirty=false; renderDocs(); renderDrawer(); },1200); }
 function cloneDraft(){ const d=curDoc(); const c={...d, id:++dSeq, status:'draft', title:d.title+' (bản sửa)', at:nowTs(), approvedBy:null, savedAt:null}; DOCLIST.unshift(c); renderDocs(); dBatch=[c.id]; dCur=c.id; renderDrawer(); }
 document.addEventListener('keydown', e=>{ if(e.key==='Escape' && document.getElementById('drawer').classList.contains('on')) closeDrawer(); if((e.metaKey||e.ctrlKey)&&e.key==='s' && document.getElementById('drawer').classList.contains('on')){ e.preventDefault(); const d=curDoc(); if(d && (d.status==='draft'||d.status==='returned')) saveDraft(); } });
 
-seedDocs();
+// ================= LIÊN KẾT DOCSTUDIO ↔ MODULE TESTCASE =================
+// Ánh xạ: Module kho → Bộ testcase · Chức năng → Thư mục · Quy tắc → thẻ yêu cầu trên ca. Khoá ca = mã mục kho | loại ca.
+let TCASES = [], cSeq = 100, BASELINES = [], TCLOG = [];
+let tcView = {tab:'tc', suite:'all', folder:null, src:'all', q:'', type:'all', pri:'all', st:'active'};
+const rootOf = n => { let p=n; while(p && p.parent) p=p.parent; return p; };
+const txt = h => { const t=document.createElement('div'); t.innerHTML=h||''; return t.textContent.trim(); };
+const isPh = s => !s || /^<[^>]*>$/.test(s) || s==='…';
+const activeCases = () => TCASES.filter(c=>c.status!=='archived');
+function casesFor(n){
+  const A = activeCases();
+  if(n.t==='Module') return A.filter(c=>c.suite===n.id);
+  if(n.t==='Chức năng') return A.filter(c=>c.folder===n.id);
+  return A.filter(c=>c.key.startsWith(n.slug+'|'));
+}
+function parseRows(d){
+  const t=document.createElement('div'); t.innerHTML=d.html;
+  return [...t.querySelectorAll('tr[data-tc]')].map((tr,i)=>{
+    const c=tr.children; let fn=KIDX[tr.dataset.fn]; if(fn && fn.t==='Quy tắc') fn=fn.parent;
+    return {key: tr.dataset.key || ('manual-'+d.id+'-'+i), suite: rootOf(fn)?.id, folder: fn && fn.t!=='Module' ? fn.id : null,
+      title:c[2].textContent.trim(), type:c[3].textContent.trim(), steps:c[4].innerHTML.trim(), exp:c[5].innerHTML.trim(), pri:c[6].textContent.trim(), code:c[7].textContent.trim(), tcid:c[0].textContent.trim()};
+  });
+}
+const same = (c,r) => c.title===r.title && c.type===r.type && c.pri===r.pri && c.steps===r.steps && c.exp===r.exp;
+function syncPlan(d){
+  const rows = parseRows(d);
+  const missing = rows.filter(r=>isPh(r.title) || isPh(txt(r.steps)) || isPh(txt(r.exp)));
+  const folders = new Set(rows.map(r=>r.folder).filter(Boolean));
+  d.nodes.forEach(id=>{ const n=KIDX[id]; if(!n) return; if(n.t==='Chức năng') folders.add(n.id); if(n.t==='Quy tắc') folders.add(n.parent.id); if(n.t==='Module') n.children.forEach(f=>folders.add(f.id)); });
+  const keys = new Set(rows.map(r=>r.key));
+  const plan = {rows, missing, add:[], upd:[], conf:[], same:[], arch:[]};
+  rows.forEach(r=>{ const ex = TCASES.find(c=>c.key===r.key && c.status!=='archived');
+    if(!ex) plan.add.push(r); else if(same(ex,r)) plan.same.push(r); else if(ex.manual) plan.conf.push({r,ex}); else plan.upd.push({r,ex}); });
+  plan.arch = TCASES.filter(c=>c.src==='docstudio' && c.status!=='archived' && folders.has(c.folder) && !keys.has(c.key));
+  plan.folders = [...folders]; plan.suites = [...new Set(rows.map(r=>r.suite).filter(Boolean))];
+  return plan;
+}
+function openSync(docId){
+  const d = DOCLIST.find(x=>x.id===docId), p = syncPlan(d);
+  const suiteExists = s => TCASES.some(c=>c.suite===s);
+  const folderExists = f => TCASES.some(c=>c.folder===f);
+  const total = p.add.length + p.upd.length + p.conf.length + p.arch.length;
+  const list = (arr, f) => arr.slice(0,6).map(f).join('') + (arr.length>6?`<div class="sp-row muted">… và ${arr.length-6} ca khác</div>`:'');
+  let h = `<div style="color:#d5dcea">Đích: ${p.suites.map(s=>`Bộ <b style="color:#fff">${esc(KIDX[s].name)}</b> ${suiteExists(s)?'':'<span class="pill violet">tạo mới</span>'}`).join(', ')}
+    <div style="margin-top:4px">Thư mục: ${p.folders.map(f=>`${esc(KIDX[f].name)} ${folderExists(f)?'':'<span class="pill violet">tạo mới</span>'}`).join(' · ')}</div></div>
+    <div class="sp-sum"><span class="pill green">${p.add.length} ca mới</span><span class="pill blue">${p.upd.length} cập nhật</span><span class="pill amber">${p.conf.length} xung đột</span><span class="pill red">${p.arch.length} lưu trữ</span><span class="pill">${p.same.length} không đổi</span></div>`;
+  if(p.missing.length) h += `<div class="errbox"><b>${p.missing.length} ca thiếu tiêu đề / bước / kết quả mong đợi</b> – sửa trong drawer (tạo bản nháp mới) trước khi đồng bộ: ${p.missing.map(r=>r.tcid).join(', ')}</div>`;
+  if(p.conf.length) h += `<div class="sp-sec"><h4>Xung đột – ca đã được sửa tay trong Testcase</h4>${p.conf.map(({r,ex},i)=>`<div class="conf"><b>${ex.cid}</b> · ${esc(ex.title)}<div class="cmp"><div><span class="muted">Trong Testcase (sửa tay)</span><br>${esc(ex.title)}</div><div><span class="muted">Từ DocStudio</span><br>${esc(r.title)}</div></div>
+      <label class="chk"><input type="radio" name="cf${i}" value="keep" checked> Giữ bản sửa tay</label> <label class="chk" style="margin-top:4px"><input type="radio" name="cf${i}" value="take"> Lấy bản DocStudio</label></div>`).join('')}</div>`;
+  if(p.add.length) h += `<div class="sp-sec"><h4>Ca mới</h4>${list(p.add, r=>`<div class="sp-row"><span class="pill green">mới</span>${esc(r.title)}<span class="k">${r.code}</span></div>`)}</div>`;
+  if(p.upd.length) h += `<div class="sp-sec"><h4>Cập nhật (giữ nguyên mã, lịch sử Test run)</h4>${list(p.upd, ({r,ex})=>`<div class="sp-row"><span class="pill blue">${ex.cid}</span>${esc(r.title)}<span class="k">${r.code}</span></div>`)}</div>`;
+  if(p.arch.length) h += `<div class="sp-sec"><h4>Không còn trong bản mới → lưu trữ (không xoá)</h4>${list(p.arch, c=>`<div class="sp-row"><span class="pill red">${c.cid}</span>${esc(c.title)}</div>`)}</div>`;
+  h += `<label class="chk" style="margin-top:16px"><input type="checkbox" id="mkBase" checked> Tạo baseline sau khi đồng bộ</label>
+    <div style="margin-top:16px;display:flex;gap:8px"><button class="btn green" ${p.missing.length||!total?'disabled style="opacity:.45"':''} onclick="doSync(${d.id})"><i data-lucide="refresh-cw"></i>${total?`Đồng bộ ${total} thay đổi`:'Không có gì thay đổi'}</button><button class="btn ghost" onclick="closeModal()">Huỷ</button></div>`;
+  openModal(`Đồng bộ sang Testcase – ${d.title}`, h);
+  document.querySelector('#modal .box').classList.add('wide'); lucide.createIcons();
+}
+function doSync(docId, opt={}){
+  const d = DOCLIST.find(x=>x.id===docId), p = syncPlan(d), at = opt.at || nowTs();
+  const put = (c,r) => Object.assign(c,{title:r.title,type:r.type,pri:r.pri,steps:r.steps,exp:r.exp,code:r.code,suite:r.suite,folder:r.folder,docId:d.id,ver:d.ver,updated:at});
+  p.add.forEach(r=>TCASES.push(put({cid:'C'+(++cSeq), key:r.key, src:'docstudio', status:'active', run:null, manual:false, retest:null}, r)));
+  p.upd.forEach(({r,ex})=>put(ex,r));
+  p.conf.forEach(({r,ex},i)=>{ const v=document.querySelector(`input[name=cf${i}]:checked`)?.value; if(v==='take'){ put(ex,r); ex.manual=false; } else { ex.docId=d.id; } });
+  p.arch.forEach(c=>{ c.status='archived'; c.updated=at; });
+  const n = TCASES.filter(c=>c.docId===d.id && c.status!=='archived').length;
+  d.synced = {n, at, suites:p.suites, folders:p.folders}; d.needRegen=false;
+  if(opt.baseline!==false && (opt.silent || document.getElementById('mkBase')?.checked)) BASELINES.unshift({name:`DocStudio – ${p.folders.map(f=>KIDX[f].name).join(', ')}`, ver:d.ver, n, at, by:'quidn'});
+  TCLOG.unshift({at, txt:`Đồng bộ từ DocStudio “${d.title}”: +${p.add.length} mới, ${p.upd.length} cập nhật, ${p.conf.length} xung đột, ${p.arch.length} lưu trữ`});
+  if(opt.silent) return;
+  closeModal(); renderDocs(); renderDrawer(); renderKho(); renderTrace(); renderTc();
+  toast(`Đã đồng bộ ${n} ca sang Testcase`);
+}
+function syncLine(d){
+  if(d.kind!=='TC') return '';
+  const re = TCASES.some(c=>c.docId===d.id && c.retest && c.status!=='archived');
+  if(d.synced){ const s=d.synced; return `<div><span class="syncl" onclick="event.stopPropagation();openTestcase('${s.folders[0]||s.suites[0]}')"><i data-lucide="external-link"></i>Testcase: ${s.n} ca · Bộ ${esc(KIDX[s.suites[0]]?.name||'')}${s.folders.length?' / '+esc(KIDX[s.folders[0]].name)+(s.folders.length>1?' +'+(s.folders.length-1):''):''} · ${s.at}</span>${re?' <span class="flag re">Nghiệp vụ đổi – cần sinh lại</span>':''}</div>`; }
+  return d.status==='approved' ? '<div class="muted" style="font-size:12px;margin-top:6px">Chưa đồng bộ sang Testcase</div>' : '';
+}
+function openTestcase(nodeId){
+  const n = KIDX[nodeId]; tcView = {...tcView, tab:'tc', suite:'all', folder:null, q:''};
+  if(n){ if(n.t==='Module') tcView.suite=n.id; else if(n.t==='Chức năng'){ tcView.suite=rootOf(n).id; tcView.folder=n.id; } else { tcView.suite=rootOf(n).id; tcView.folder=n.parent.id; tcView.q=n.code||''; } }
+  closeDrawerForce(); showView('testcase');
+}
+function closeDrawerForce(){ dDirty=false; document.getElementById('drawer').classList.remove('on'); document.getElementById('dMask').classList.remove('on'); }
+function openSourceDoc(cid){ const c=TCASES.find(x=>x.cid===cid); closeModal(); showView('docstudio'); document.querySelector('#mainTabs [data-tab="tailieu"]').click(); openDrawer([c.docId]); }
+
+// ---- Chuyển màn DocStudio ↔ Testcase ----
+function showView(v){
+  document.getElementById('view-docstudio').hidden = v!=='docstudio';
+  document.getElementById('view-testcase').hidden = v!=='testcase';
+  document.querySelectorAll('nav .nav-i[data-view]').forEach(x=>x.classList.toggle('active', x.dataset.view===v));
+  if(v==='testcase'){ history.replaceState(null,'','#testcase'); renderTc(); }
+  else history.replaceState(null,'','#'+(document.querySelector('#mainTabs button.on')?.dataset.tab||'kho'));
+  window.scrollTo(0,0);
+}
+document.querySelectorAll('nav .nav-i[data-view]').forEach(x=>x.onclick=()=>showView(x.dataset.view));
+document.querySelectorAll('#tcTabs button').forEach(b=>b.onclick=()=>{ tcView.tab=b.dataset.t; renderTc(); });
+
+// ---- Render module Testcase ----
+function renderTc(){
+  document.querySelectorAll('#tcTabs button').forEach(b=>b.classList.toggle('on', b.dataset.t===tcView.tab));
+  const A = activeCases();
+  document.getElementById('tcProj').innerHTML = `<option>OMICX-TESTER (${A.length})</option>`;
+  const rc = A.filter(c=>c.retest).length; document.getElementById('retestCt').textContent = rc||'';
+  const body = document.getElementById('tcBody');
+  if(tcView.tab==='tc') body.innerHTML = tcMain();
+  else if(tcView.tab==='retest') body.innerHTML = tcRetest();
+  else if(tcView.tab==='baseline') body.innerHTML = `<div class="card"><h2 style="margin-bottom:12px">Baseline</h2><table><thead><tr><th>Tên</th><th>Kho</th><th>Số ca</th><th>Tạo lúc</th></tr></thead><tbody>${BASELINES.map(b=>`<tr><td>${esc(b.name)} <span class="ds">DS</span></td><td>${b.ver}</td><td>${b.n}</td><td>${b.by}<br><span class="muted" style="font-size:12px">${b.at}</span></td></tr>`).join('')||'<tr><td colspan="4" class="empty">Chưa có baseline.</td></tr>'}</tbody></table><p class="muted" style="font-size:12px;margin:12px 0 0">Mỗi lần đồng bộ từ DocStudio có thể tạo baseline để so sánh về sau.</p></div>`;
+  else if(tcView.tab==='matrix') body.innerHTML = tcMatrix();
+  else if(tcView.tab==='log') body.innerHTML = `<div class="card"><h2 style="margin-bottom:12px">Nhật ký thay đổi</h2>${TCLOG.map(l=>`<div class="sp-row"><span class="muted" style="width:150px;flex-shrink:0">${l.at}</span>${esc(l.txt)}</div>`).join('')||'<div class="empty">Chưa có.</div>'}</div>`;
+  else body.innerHTML = `<div class="card empty">Mockup chỉ dựng các tab liên quan tới DocStudio: Testcase, Baseline, Cần test lại, Ma trận truy vết, Nhật ký thay đổi.</div>`;
+  const q=document.getElementById('tcQ'); if(q){ q.oninput=()=>{ tcView.q=q.value; renderTc(); const n=document.getElementById('tcQ'); n.focus(); n.setSelectionRange(n.value.length,n.value.length); }; }
+  document.querySelectorAll('[data-f]').forEach(s=>s.onchange=()=>{ tcView[s.dataset.f]=s.value; renderTc(); });
+  lucide.createIcons();
+}
+function tcMain(){
+  const all = TCASES.filter(c=> tcView.st==='archived' ? c.status==='archived' : c.status!=='archived');
+  const suites = [...new Set(TCASES.map(c=>c.suite))];
+  const cnt = f => activeCases().filter(f).length;
+  let side = `<div class="su ${tcView.suite==='all'?'sel':''}" onclick="tcView.suite='all';tcView.folder=null;renderTc()"><span class="nm">Tất cả</span><span class="n">${activeCases().length}</span></div>`;
+  suites.forEach(s=>{
+    side += `<div class="su ${tcView.suite===s&&!tcView.folder?'sel':''}" onclick="tcView.suite='${s}';tcView.folder=null;renderTc()"><i data-lucide="folder"></i><span class="nm" title="${esc(KIDX[s].name)}">${esc(KIDX[s].name)}</span><span class="ds" title="Đồng bộ từ DocStudio">DS</span><span class="n">${cnt(c=>c.suite===s)}</span></div>`;
+    [...new Set(TCASES.filter(c=>c.suite===s&&c.folder).map(c=>c.folder))].forEach(f=>{
+      side += `<div class="su fo ${tcView.folder===f?'sel':''}" onclick="tcView.suite='${s}';tcView.folder='${f}';renderTc()"><i data-lucide="folder-open"></i><span class="nm" title="${esc(KIDX[f].name)}">${esc(KIDX[f].name)}</span><span class="n">${cnt(c=>c.folder===f)}</span></div>`;
+    });
+  });
+  side += `<div class="su"><span class="nm">Luồng truy cập</span><span class="n">0</span></div>`;
+  const q = tcView.q.trim().toLowerCase();
+  const list = all.filter(c=>(tcView.suite==='all'||c.suite===tcView.suite) && (!tcView.folder||c.folder===tcView.folder) && (tcView.src==='all'||c.src===tcView.src)
+    && (tcView.type==='all'||c.type===tcView.type) && (tcView.pri==='all'||c.pri===tcView.pri) && (!q || (c.cid+' '+c.title+' '+c.code+' '+txt(c.steps)).toLowerCase().includes(q)));
+  const miss = activeCases().filter(c=>isPh(txt(c.steps))||isPh(txt(c.exp))).length;
+  const title = tcView.folder ? `${esc(KIDX[tcView.suite].name)} / ${esc(KIDX[tcView.folder].name)}` : tcView.suite!=='all' ? esc(KIDX[tcView.suite].name) : 'Tất cả testcase';
+  const opt = (f, arr) => arr.map(([v,l])=>`<option value="${v}" ${tcView[f]===v?'selected':''}>${l}</option>`).join('');
+  const runPill = r => r==='Pass' ? '<span class="pill green">Pass</span>' : r==='Fail' ? '<span class="pill red">Fail</span>' : '<span class="muted">Chưa chạy</span>';
+  return `<div class="tcgrid">
+    <div class="suites"><div class="sh">Bộ testcase <span><i data-lucide="upload"></i><i data-lucide="plus"></i></span></div>${side}
+      <div class="sep" style="border-top:1px solid var(--line);margin:10px 0"></div>
+      <label class="chk"><input type="checkbox" ${tcView.st==='archived'?'checked':''} onchange="tcView.st=this.checked?'archived':'active';renderTc()"> Ca đã lưu trữ</label></div>
+    <div style="min-width:0">
+      <div class="stats">
+        <div class="stat"><b>${activeCases().length}</b><span>testcase đang dùng · ${activeCases().filter(c=>c.src==='docstudio').length} đã duyệt từ DocStudio</span></div>
+        <div class="stat"><b>0</b><span>đã tự động (0)</span></div>
+        <div class="stat"><b>${miss}</b><span>thiếu bước / kết quả mong đợi</span></div>
+        <div class="stat"><b>${activeCases().filter(c=>c.retest).length}</b><span>cần test lại do nghiệp vụ đổi</span></div>
+      </div>
+      <div class="card-h" style="align-items:center"><h2 style="margin:0">${title}</h2><button class="btn ghost sm" onclick="toast('Xuất (mockup)')"><i data-lucide="download"></i>Xuất</button></div>
+      <div class="filters">
+        <div><label>Tìm</label><input class="input" id="tcQ" placeholder="C123, tiêu đề, bước, R8…" value="${esc(tcView.q)}"></div>
+        <div><label>Type</label><select data-f="type">${opt('type',[['all','Mọi type'],['Functional','Functional'],['Negative','Negative'],['UI','UI']])}</select></div>
+        <div><label>Ưu tiên</label><select data-f="pri">${opt('pri',[['all','Mọi mức'],['Cao','Cao'],['Trung bình','Trung bình'],['Thấp','Thấp']])}</select></div>
+        <div><label>Trạng thái</label><select disabled><option>${tcView.st==='archived'?'Lưu trữ':'Còn dùng'}</option></select></div>
+        <div><label>Cách chạy</label><select disabled><option>Manual</option></select></div>
+        <div><label>Nguồn</label><select data-f="src">${opt('src',[['all','Mọi nguồn'],['docstudio','DocStudio'],['manual','Tạo tay']])}</select></div>
+        <div></div>
+      </div>
+      <div class="card" style="padding:6px 14px"><table><thead><tr><th style="width:7%">ID</th><th>Tiêu đề</th><th style="width:10%">Type</th><th style="width:10%">Ưu tiên</th><th style="width:11%">Lần chạy</th><th style="width:22%">Nguồn</th></tr></thead><tbody>
+      ${list.map(c=>`<tr style="cursor:pointer" onclick="caseDetail('${c.cid}')"><td style="font-weight:600">${c.cid}</td><td>${esc(c.title)}<div class="muted" style="font-size:11.5px;margin-top:3px">${esc(KIDX[c.suite]?.name||'')}${c.folder?' / '+esc(KIDX[c.folder].name):''}</div></td><td>${c.type}</td><td>${c.pri}</td><td>${runPill(c.run)}</td>
+        <td><span class="srcb" onclick="event.stopPropagation();openSourceDoc('${c.cid}')" title="Mở tài liệu nguồn trong DocStudio">DocStudio · ${esc(c.code)} · kho ${c.ver}</span> ${c.manual?'<span class="flag man">sửa tay</span>':''} ${c.retest?'<span class="flag re">cần test lại</span>':''}</td></tr>`).join('') || `<tr><td colspan="6" class="empty"><i data-lucide="clipboard-check" style="width:26px;height:26px"></i><br>Chưa có testcase nào. Sinh và duyệt Test case manual trong DocStudio rồi bấm “Đồng bộ sang Testcase”.</td></tr>`}
+      </tbody></table></div>
+    </div></div>`;
+}
+function caseDetail(cid){
+  const c = TCASES.find(x=>x.cid===cid);
+  openModal(`${c.cid} · ${c.title}`, `<div class="muted" style="margin-bottom:10px">${esc(KIDX[c.suite].name)}${c.folder?' / '+esc(KIDX[c.folder].name):''} · ${c.type} · Ưu tiên ${c.pri}</div>
+    <div style="color:#d5dcea"><b>Bước thực hiện</b><div style="margin:4px 0 10px">${c.steps}</div><b>Kết quả mong đợi</b><div style="margin-top:4px">${c.exp}</div></div>
+    <div style="margin-top:14px;font-size:12.5px">Nguồn: <span class="srcb" onclick="openSourceDoc('${c.cid}')">DocStudio · ${esc(c.code)} · kho ${c.ver}</span> · mục kho <span class="mono">${esc(c.key.split('|')[0])}</span><br>Cập nhật: ${c.updated}${c.manual?' · <span class="flag man">đã sửa tay trong Testcase</span>':''}${c.retest?`<br><span class="flag re">${esc(c.retest)}</span>`:''}</div>
+    ${c.manual?'':`<div style="margin-top:14px"><button class="btn ghost sm" onclick="markManual('${c.cid}')">Sửa tay ca này (mô phỏng)</button></div>`}`);
+}
+function markManual(cid){ const c=TCASES.find(x=>x.cid===cid); c.title += ' (QA sửa tay)'; c.manual=true; closeModal(); renderTc(); toast('Đã sửa tay – lần đồng bộ sau sẽ báo xung đột thay vì ghi đè'); }
+function tcRetest(){
+  const L = activeCases().filter(c=>c.retest);
+  return `<div class="card"><h2 style="margin-bottom:4px">Cần test lại</h2><p class="desc">Gợi ý theo merge request và theo <b style="color:#fff">nghiệp vụ thay đổi trong DocStudio</b> (khi kho lên phiên bản mới có quy tắc đổi).</p>
+    <table><thead><tr><th>ID</th><th>Tiêu đề</th><th>Lý do</th><th></th></tr></thead><tbody>${L.map(c=>`<tr><td style="font-weight:600">${c.cid}</td><td>${esc(c.title)}</td><td><span class="flag re">${esc(c.retest)}</span></td><td><span class="link" onclick="TCASES.find(x=>x.cid==='${c.cid}').retest=null;renderTc();renderDocs()">Đã test lại</span></td></tr>`).join('')||'<tr><td colspan="4" class="empty">Chưa có ca cần test lại. Thử duyệt lần import #2 ở tab Import (có thay đổi R8) để thấy ca được gợi ý.</td></tr>'}</tbody></table></div>`;
+}
+function tcMatrix(){
+  const rules = Object.values(KIDX).filter(n=>n.t==='Quy tắc' && n.st==='ok');
+  return `<div class="card"><h2 style="margin-bottom:4px">Ma trận truy vết</h2><p class="desc">Yêu cầu = mục kho nghiệp vụ DocStudio (bên cạnh issue Jira).</p><table><thead><tr><th>Yêu cầu (kho)</th><th style="width:10%">Số ca</th><th style="width:10%">Pass</th><th style="width:10%">Fail</th><th style="width:14%">Chưa chạy</th></tr></thead><tbody>
+    ${rules.map(r=>{const cs=casesFor(r); return `<tr><td><span class="kind" style="font-size:12px;color:var(--muted)">${esc(r.parent.name)} ·</span> ${label(r)}</td><td>${cs.length||'<span class="dash">—</span>'}</td><td>${cs.filter(c=>c.run==='Pass').length||'—'}</td><td>${cs.filter(c=>c.run==='Fail').length||'—'}</td><td>${cs.filter(c=>!c.run).length||'—'}</td></tr>`}).join('')}</tbody></table></div>`;
+}
+// Biên bản nghiệm thu lấy Số TC / Pass / Fail từ Test run của các ca đã đồng bộ
+function bbRow(f,i){
+  const nr=f.children.filter(c=>c.st==='ok').length, cs=TCASES.filter(c=>c.folder===f.id && c.status!=='archived');
+  if(!cs.length) return `<tr><td class="center">${i+1}</td><td>${esc(f.name)}</td><td class="center">${nr}</td><td class="center" colspan="3"><span class="ph">chưa đồng bộ test case</span></td><td><span class="ph">Đạt / Không đạt</span></td></tr>`;
+  const p=cs.filter(c=>c.run==='Pass').length, fl=cs.filter(c=>c.run==='Fail').length;
+  const kl = fl ? 'Không đạt' : p===cs.length ? 'Đạt' : 'Chưa chạy đủ';
+  return `<tr><td class="center">${i+1}</td><td>${esc(f.name)}</td><td class="center">${nr}</td><td class="center">${cs.length}</td><td class="center">${p}</td><td class="center">${fl}</td><td>${kl}</td></tr>`;
+}
+// Dữ liệu minh hoạ: bộ TC TTS đã duyệt được đồng bộ sẵn + kết quả Test run #1
+function seedTestcase(){
+  const d = DOCLIST.find(x=>x.kind==='TC' && x.status==='approved'); if(!d) return;
+  doSync(d.id, {silent:true, at:'10:30:02 22/12/2026'});
+  const cs = TCASES.filter(c=>c.docId===d.id); ['Pass','Pass','Pass','Fail'].forEach((r,i)=>{ if(cs[i]) cs[i].run=r; });
+  if(cs[1]){ cs[1].title += ' (QA sửa tay)'; cs[1].manual = true; }
+}
+
+seedDocs(); seedTestcase();
 renderKho(); renderTrace(); renderImport(); renderGen(); renderDocs();
-const start = location.hash.slice(1); if(start) document.querySelector(`#mainTabs [data-tab="${start}"]`)?.click();
+const start = location.hash.slice(1); if(start==='testcase') showView('testcase'); else if(start) document.querySelector(`#mainTabs [data-tab="${start}"]`)?.click();
 lucide.createIcons();
 </script>
 </body>
