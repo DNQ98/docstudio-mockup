@@ -38,3 +38,13 @@ Một file `index.html` duy nhất, không cần build. Dữ liệu mẫu lấy 
 - **Sinh trong DocStudio:** bảng hiển thị ID · Section (`05 - Cấu hình Bảng giá – Text to Speech`) · References (R8/AC) · Title · Preconditions · Priority (Critical/High/Medium/Low) · Steps (Step) · Steps (Expected Result) · Type (Functional/Other/Security).
 - **Xuất .xlsx (SheetJS, thật):** đủ 18 cột, mỗi bước 1 dòng; Suite = `Master`, Suite ID = `S397` (hằng `TC_SUITE`). Có ở drawer và nút Xuất của module Testcase (xuất danh sách đang lọc).
 - **Import:** đọc thật .xlsx/.csv theo mẫu, nhận cả 2 kiểu ghi bước (gộp 1 ô hoặc tách mỗi bước 1 dòng); Section `01 - Đăng nhập` tự khớp chức năng; ca trùng theo ID gốc hoặc Title. File mẫu tải về: `Mau_test_case_OMICX.xlsx`.
+
+### 2 dạng test case OMICX
+| Dạng | Cách ghi | Mẫu chuẩn |
+|---|---|---|
+| **Test case (Text)** | Mỗi ca 1 dòng; bước gộp ở `Steps`, kết quả ở `Expected Result` | `Mau_test_case_text_OMICX.xlsx` |
+| **Test case (Steps)** | `Steps`/`Expected Result` trống; mỗi bước 1 dòng ở `Steps (Step)` / `Steps (Expected Result)` | `Mau_test_case_steps_OMICX.xlsx` |
+- **Sinh tài liệu:** chọn Test case manual → chọn dạng Text / Steps (kèm link tải mẫu). Tài liệu đặt tên `Test case (Text|Steps) - …`.
+- **Import:** bước 1 bắt buộc chọn dạng (2 thẻ có minh hoạ + Tải mẫu chuẩn); ghép cột theo dạng; tự nhận diện dạng thực tế của file và cảnh báo nếu chọn nhầm (nút chuyển dạng).
+- **Xuất:** drawer xuất theo dạng của tài liệu; module Testcase hỏi xuất dạng Text hay Steps (tự chuyển: Steps → Text gộp bước; Text → Steps tách bước, kết quả ở bước cuối).
+- Mẫu chuẩn tải về giữ nguyên nội dung 2 file mẫu OMICX.
