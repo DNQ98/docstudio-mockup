@@ -117,6 +117,52 @@
   .modal .box{background:var(--card);border:1px solid var(--line2);border-radius:14px;width:min(720px,92vw);max-height:80vh;overflow:auto;padding:22px}
   .toast{position:fixed;bottom:22px;right:22px;background:#1f2d4a;border:1px solid var(--line2);padding:11px 16px;border-radius:10px;display:none;z-index:10}
   .toast.on{display:block}
+  /* Import – thư viện nguồn */
+  .imp{display:grid;grid-template-columns:320px 1fr;gap:16px}
+  .btn.sm{padding:6px 10px;font-size:12.5px;white-space:nowrap}
+  .ntree .nd{display:flex;align-items:center;gap:6px;padding:7px 8px;border-radius:8px;cursor:pointer;color:#d5dcea;font-size:13px}
+  .ntree .nd:hover{background:#1b2640}
+  .ntree .nd.sel{background:#24314d;color:#fff}
+  .ntree .nd svg{width:15px;height:15px;flex-shrink:0;color:var(--muted)}
+  .ntree .nd .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ntree .nd .ct{font-size:11.5px;color:var(--muted);background:#1b2640;border-radius:99px;padding:1px 7px}
+  .ntree .nd .ct.new{background:var(--amber-bg);color:var(--amber-tx)}
+  .ntree .kids{margin-left:14px;border-left:1px solid var(--line);padding-left:6px}
+  .ntree .sep{border-top:1px solid var(--line);margin:8px 0}
+  .ntree .tw{background:none;border:0;padding:0;cursor:pointer;display:grid;place-items:center}
+  .addform{background:var(--card2);border:1px solid var(--line2);border-radius:12px;padding:16px;margin:16px 0 4px}
+  .types{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+  .types button{background:var(--card);border:1px solid var(--line2);border-radius:10px;padding:10px 8px;cursor:pointer;text-align:left;color:#d5dcea}
+  .types button svg{width:16px;height:16px;display:block;margin-bottom:6px;color:var(--muted)}
+  .types button small{display:block;color:var(--muted);font-size:11px;margin-top:2px;line-height:1.35}
+  .types button.on{border-color:#6366f1;background:rgba(99,102,241,.12)}
+  .types button.on svg{color:#a5b4fc}
+  .dropzone{border:1.5px dashed var(--line2);border-radius:10px;padding:18px;text-align:center;color:var(--muted);font-size:12.5px;cursor:pointer}
+  .dropzone.drag{border-color:#6366f1;background:rgba(99,102,241,.08)}
+  .dropzone b{color:#d5dcea}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 10px}
+  .chips button{background:none;border:1px solid var(--line2);border-radius:99px;padding:4px 11px;font-size:12px;color:var(--muted);cursor:pointer}
+  .chips button.on{background:#e6ebf4;color:#0f1729;border-color:#e6ebf4;font-weight:600}
+  .src{display:grid;grid-template-columns:34px 1fr auto auto;gap:12px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--line)}
+  .src .ti{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:#1f2b47}
+  .src .ti svg{width:17px;height:17px}
+  .src .nm{font-weight:500;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .src .mt{font-size:12px;color:var(--muted);margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .src .acts{display:flex;gap:4px}
+  .src .acts button{background:none;border:0;color:var(--muted);cursor:pointer;padding:4px;border-radius:6px}
+  .src .acts button:hover{background:#1f2b47;color:#fff}
+  .src .acts svg{width:15px;height:15px}
+  .src.inh{opacity:.72}
+  .grp-h{font-size:11.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:18px 0 2px;display:flex;align-items:center;gap:8px}
+  .sugg{margin-top:6px;font-size:12px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;color:#c4b5fd}
+  .sugg button{font-size:11.5px;border-radius:6px;padding:2px 8px;cursor:pointer;border:1px solid var(--line2);background:var(--card);color:#d5dcea}
+  .sugg button.ok{background:rgba(99,102,241,.25);border-color:#6366f1;color:#fff}
+  .pill.blue{background:rgba(59,130,246,.16);color:#7fb0ff}
+  .pill.red{background:rgba(239,68,68,.16);color:#ff8a8a}
+  .pill.violet{background:rgba(139,92,246,.18);color:#c4b5fd}
+  .empty{padding:28px;text-align:center;color:var(--muted);font-size:13px}
+  .diff li{margin:6px 0}
+  @media (max-width:1300px){.imp{grid-template-columns:1fr}.types{grid-template-columns:repeat(3,1fr)}}
   @media (max-width:1100px){.repo-grid{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.app{grid-template-columns:1fr}aside{display:none}}
 </style>
 </head>
@@ -208,38 +254,59 @@
 
       <!-- ============ IMPORT ============ -->
       <section class="panel" id="p-import">
-        <div class="card">
-          <div class="card-h">
-            <div><h2>Import nghiệp vụ mới</h2><p class="desc">Tối đa 5 nguồn (file docx, pdf, xlsx, md, txt; link; văn bản dán) và 5 ảnh chụp màn hình.</p></div>
-            <button class="collapse"><i data-lucide="chevron-up"></i></button>
-          </div>
-          <div class="card-b">
-            <div class="field drop" id="drop">
-              <label>File hoặc ảnh chụp (có thể kéo thả, hoặc dán ảnh bằng Ctrl+V vào khung này)</label>
-              <label class="file" style="cursor:pointer;margin:0">
-                <span class="pick">Chọn tệp</span><span id="fileName">Không có tệp nào được chọn</span>
-                <input type="file" multiple hidden id="fileInput" accept=".docx,.pdf,.xlsx,.md,.txt,image/*">
-              </label>
+        <div class="imp">
+          <!-- Cây chức năng -->
+          <div class="card ntree">
+            <div class="card-h" style="margin-bottom:12px">
+              <div><h2>Nguồn theo chức năng</h2><p class="desc" style="margin:0">Mỗi nguồn gắn vào một module hoặc chức năng.</p></div>
+              <button class="btn ghost sm" onclick="addModule()" title="Thêm module"><i data-lucide="folder-plus"></i>Module</button>
             </div>
-            <div class="field"><label>Link (mỗi dòng một link: wiki, GitLab, trang công khai)</label><textarea rows="2"></textarea></div>
-            <div class="field"><label>Văn bản dán (biên bản họp, mô tả nghiệp vụ…)</label><textarea rows="4" style="min-height:96px"></textarea></div>
-            <div class="field"><label>Ghi chú cho AI (tuỳ chọn)</label><input class="input" placeholder="Vd. chỉ lấy module Thanh toán"></div>
-            <button class="btn green dim" onclick="toast('Đã gửi import #2 – AI đang đọc nguồn…')">Bắt đầu import</button>
+            <input class="input" id="nodeSearch" placeholder="Tìm module / chức năng" style="margin-bottom:10px">
+            <div id="nodeTree"></div>
+          </div>
+
+          <!-- Nguồn của nút đang chọn -->
+          <div class="card" style="align-self:start;min-width:0">
+            <div class="card-h">
+              <div style="min-width:0">
+                <div class="mono" id="srcPath"></div>
+                <h2 id="srcTitle" style="margin-top:4px"></h2>
+                <p class="desc" id="srcDesc" style="margin-bottom:0"></p>
+              </div>
+              <div style="display:flex;gap:8px;flex-shrink:0">
+                <button class="btn ghost" onclick="toggleForm()"><i data-lucide="plus"></i>Thêm nguồn</button>
+                <button class="btn green" id="pushBtn" onclick="pushToKho()"><i data-lucide="database"></i>Đưa vào kho</button>
+              </div>
+            </div>
+
+            <!-- Form thêm nguồn -->
+            <div id="addForm" class="addform" hidden>
+              <div class="field"><label>Loại nguồn</label>
+                <div class="types" id="srcTypes"></div>
+              </div>
+              <div id="srcInputs"></div>
+              <div class="grid2" style="gap:14px">
+                <div class="field"><label>Gắn vào chức năng</label><select id="srcNode"></select>
+                  <label class="chk" style="margin-top:8px"><input type="checkbox" id="aiSuggest"> Chưa rõ thuộc chức năng nào – để AI đề xuất (đưa vào “Chưa phân loại”)</label>
+                </div>
+                <div class="field"><label>Ghi chú cho AI (tuỳ chọn)</label><input class="input" id="srcNote" placeholder="Vd. chỉ lấy phần Bảng giá TTS, bỏ qua mục Thanh toán"></div>
+              </div>
+              <div style="display:flex;gap:8px">
+                <button class="btn green" onclick="saveSource()">Lưu nguồn</button>
+                <button class="btn ghost" onclick="toggleForm(false)">Huỷ</button>
+              </div>
+            </div>
+
+            <div class="chips" id="srcFilter"></div>
+            <div id="srcList"></div>
           </div>
         </div>
+
         <div class="card">
-          <h2 style="margin-bottom:14px">Các lần import</h2>
+          <div class="card-h"><h2 style="margin-bottom:14px">Các lần import</h2><span class="hint">Mỗi lần “Đưa vào kho” tạo một lần import; duyệt xong sinh phiên bản kho mới.</span></div>
           <table>
-            <thead><tr><th style="width:9%">#</th><th style="width:19%">Trạng thái</th><th>Nội dung</th><th style="width:20%">Mục</th><th style="width:18%">Người gửi</th></tr></thead>
-            <tbody>
-              <tr>
-                <td style="padding-left:18px;font-weight:600">#1</td>
-                <td><span class="pill green">Đã vào kho</span> <span class="muted">→ v1</span></td>
-                <td style="font-size:12.5px;line-height:1.6">Đã đọc 5 BRD của OMICX: Thiết lập tài khoản, Đăng nhập/Đăng ký/Quên mật khẩu, Mua Credit &amp; Quản lý đơn hàng, Admin Quản lý bảng giá, Hồ sơ &amp; Bảo mật. Kho hiện có đang trống nên mọi mục đều gắn nhãn mới (new).</td>
-                <td>157 mục · 0 mâu thuẫn</td>
-                <td>quidn<br><span class="muted" style="font-size:12px">10:03:46 22/12/2026</span></td>
-              </tr>
-            </tbody>
+            <thead><tr><th style="width:6%">#</th><th style="width:16%">Trạng thái</th><th style="width:22%">Phạm vi</th><th>Kết quả</th><th style="width:15%">Người gửi</th><th style="width:9%"></th></tr></thead>
+            <tbody id="impRows"></tbody>
           </table>
         </div>
       </section>
@@ -480,12 +547,6 @@ document.querySelectorAll('.collapse').forEach(b => { if(!b.closest('.modal')) b
 // ---- Interactions ----
 document.getElementById('treeSearch').oninput = e => renderTree(e.target.value);
 document.getElementById('onlyMissing').onchange = renderTrace;
-const fi = document.getElementById('fileInput');
-fi.onchange = () => document.getElementById('fileName').textContent = fi.files.length ? [...fi.files].map(f=>f.name).join(', ') : 'Không có tệp nào được chọn';
-const drop = document.getElementById('drop');
-['dragover','dragenter'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('drag')}));
-['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('drag')}));
-drop.addEventListener('drop', e => { document.getElementById('fileName').textContent = [...e.dataTransfer.files].map(f=>f.name).join(', '); });
 
 function generate(){
   const now = new Date(), ts = now.toLocaleTimeString('vi-VN',{hour12:false})+' '+now.toLocaleDateString('vi-VN');
@@ -505,7 +566,218 @@ function openModal(t,b){ mTitle.textContent=t; mBody.innerHTML=b; modal.classLis
 function closeModal(){ modal.classList.remove('on'); }
 let tt; function toast(m){ const t=document.getElementById('toast'); t.textContent=m; t.classList.add('on'); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove('on'),2200); }
 
-renderTree(); renderTrace(); renderScope();
+// ================= IMPORT – thư viện nguồn theo chức năng =================
+const TYPES = {
+  doc:   {label:'Tài liệu thô',    icon:'file-text',       hint:'docx, pdf, xlsx, md, txt, văn bản dán', color:'#93c5fd'},
+  mockup:{label:'UI mockup',       icon:'layout-template', hint:'Figma, ảnh thiết kế, file HTML',         color:'#c4b5fd'},
+  ui:    {label:'Trang UI',        icon:'monitor',         hint:'Link màn hình thật (dev/staging)',        color:'#5ee08a'},
+  code:  {label:'Code',            icon:'code-xml',        hint:'Repo, nhánh, thư mục/file',               color:'#f5a524'},
+  web:   {label:'Trang công khai', icon:'globe',           hint:'Tài liệu hướng dẫn, trang sản phẩm',      color:'#67e8f9'},
+  shot:  {label:'Ảnh chụp',        icon:'image',           hint:'Ảnh màn hình, dán Ctrl+V',               color:'#f9a8d4'},
+};
+const ST = { new:['Chưa vào kho','amber'], proc:['Đang xử lý','blue'], wait:['Chờ duyệt','violet'], err:['Không đọc được','red'] };
+const stPill = s => s.startsWith('in:') ? `<span class="pill green">Đã vào kho · ${s.slice(3)}</span>` : `<span class="pill ${ST[s][1]}">${ST[s][0]}</span>`;
+
+// Cây: 2 nút đặc biệt + module/chức năng (lấy từ kho) + 4 module còn lại của import #1
+const NODES = [
+  {id:'__inbox',   name:'Chưa phân loại', icon:'inbox', special:true},
+  {id:'__project', name:'Chung toàn dự án', icon:'folder-kanban', special:true},
+  ...DATA.filter(d=>d.t!=='Quy tắc').map(d=>({id:d.slug, name:d.name, parent:d.t==='Module'?null:M, kind:d.t})),
+  {id:'thiet-lap-tai-khoan', name:'Thiết lập tài khoản', parent:null, kind:'Module'},
+  {id:'dang-nhap-dang-ky-quen-mat-khau', name:'Đăng nhập/Đăng ký/Quên mật khẩu', parent:null, kind:'Module'},
+  {id:'mua-credit-quan-ly-don-hang', name:'Mua Credit & Quản lý đơn hàng', parent:null, kind:'Module'},
+  {id:'ho-so-bao-mat', name:'Hồ sơ & Bảo mật', parent:null, kind:'Module'},
+];
+const TTS = M+'/cau-hinh-bang-gia-text-to-speech', STT = M+'/cau-hinh-bang-gia-speech-to-text';
+let SOURCES = [
+  {node:'__project', type:'doc',    name:'Thuật ngữ & vai trò OMICX.md',            meta:'12 KB · dùng chung cho mọi chức năng', st:'in:v1', by:'quidn', at:'10:01 22/12'},
+  {node:M, type:'doc',    name:'BRD_Admin_QuanLyBangGia.docx',           meta:'1,2 MB · 24 trang', st:'in:v1', by:'quidn', at:'10:02 22/12'},
+  {node:M, type:'mockup', name:'Figma – Admin / Bảng giá',               meta:'figma.com/design/… · 6 frame', st:'new', by:'quidn', at:'11:05 22/12'},
+  {node:M, type:'code',   name:'omicx-web-client',                       meta:'nhánh develop · src/pages/admin/pricing/', st:'new', by:'quidn', at:'11:06 22/12'},
+  {node:TTS, type:'ui',   name:'Màn Cấu hình Bảng giá – Text to Speech', meta:'Staging · /admin/pricing/tts · đăng nhập bằng tài khoản test của dự án', st:'new', by:'quidn', at:'11:08 22/12'},
+  {node:TTS, type:'shot', name:'tts-form-them-don-gia.png',              meta:'1440×900 · “Form thêm đơn giá theo giọng đọc”', st:'new', by:'quidn', at:'11:09 22/12'},
+  {node:TTS, type:'shot', name:'tts-loi-trung-ten.png',                  meta:'1440×900 · “Thông báo trùng tên bảng giá”', st:'in:v1', by:'quidn', at:'10:04 22/12'},
+  {node:STT, type:'web',  name:'Hướng dẫn tính phí Speech to Text',      meta:'trang công khai · theo dõi thay đổi: bật', st:'err', by:'quidn', at:'11:10 22/12'},
+  {node:'__inbox', type:'doc', name:'Bien-ban-hop-sprint-12.txt',        meta:'4 KB · văn bản dán', st:'new', by:'quidn', at:'11:12 22/12', suggest:STT},
+  {node:'thiet-lap-tai-khoan', type:'doc', name:'BRD_ThietLapTaiKhoan.docx', meta:'BRD gốc', st:'in:v1', by:'quidn', at:'10:02 22/12'},
+  {node:'dang-nhap-dang-ky-quen-mat-khau', type:'doc', name:'BRD_DangNhap_DangKy_QuenMatKhau.docx', meta:'BRD gốc', st:'in:v1', by:'quidn', at:'10:02 22/12'},
+  {node:'mua-credit-quan-ly-don-hang', type:'doc', name:'BRD_MuaCredit_QuanLyDonHang.docx', meta:'BRD gốc', st:'in:v1', by:'quidn', at:'10:02 22/12'},
+  {node:'ho-so-bao-mat', type:'doc', name:'BRD_HoSo_BaoMat.docx', meta:'BRD gốc', st:'in:v1', by:'quidn', at:'10:02 22/12'},
+];
+let IMPORTS = [{no:1, st:'in:v1', scope:'Toàn dự án (5 BRD)', res:'157 mục · 0 mâu thuẫn', by:'quidn', at:'10:03:46 22/12/2026'}];
+let selNode = TTS, srcFilter = 'all', formType = 'doc', openMods = new Set([M]);
+
+const node = id => NODES.find(n=>n.id===id);
+const kids = id => NODES.filter(n=>n.parent===id);
+const scopeIds = id => [id, ...kids(id).map(k=>k.id)];
+const ownSrc = id => SOURCES.filter(s=>s.node===id);
+const newCount = ids => SOURCES.filter(s=>ids.includes(s.node) && s.st==='new').length;
+const totalCount = ids => SOURCES.filter(s=>ids.includes(s.node)).length;
+
+function renderNodeTree(){
+  const q = document.getElementById('nodeSearch').value.trim().toLowerCase();
+  const hit = n => !q || n.name.toLowerCase().includes(q);
+  const row = (n, ids) => {
+    const tot = totalCount(ids), nw = newCount(ids), isMod = n.kind==='Module', open = openMods.has(n.id) || q;
+    const tw = isMod && kids(n.id).length ? `<button class="tw" onclick="event.stopPropagation();toggleMod('${n.id}')"><i data-lucide="${open?'chevron-down':'chevron-right'}"></i></button>` : (isMod?'<span style="width:15px"></span>':'');
+    return `<div class="nd ${selNode===n.id?'sel':''}" onclick="selectNode('${n.id}')">${tw}<i data-lucide="${n.icon || (isMod?'folder':'file')}"></i><span class="nm" title="${esc(n.name)}">${esc(n.name)}</span>${nw?`<span class="ct new" title="Chưa vào kho">${nw} mới</span>`:''}<span class="ct">${tot}</span></div>`;
+  };
+  let h = NODES.filter(n=>n.special).map(n=>row(n,[n.id])).join('') + '<div class="sep"></div>';
+  NODES.filter(n=>n.kind==='Module').forEach(m=>{
+    const ks = kids(m.id).filter(hit);
+    if(!hit(m) && !ks.length) return;
+    h += row(m, scopeIds(m.id));
+    if(ks.length && (openMods.has(m.id) || q)) h += `<div class="kids">${ks.map(k=>row(k,[k.id])).join('')}</div>`;
+  });
+  document.getElementById('nodeTree').innerHTML = h;
+}
+function toggleMod(id){ openMods.has(id)?openMods.delete(id):openMods.add(id); renderNodeTree(); lucide.createIcons(); }
+function selectNode(id){ selNode=id; const n=node(id); if(n.parent) openMods.add(n.parent); renderImport(); }
+
+function srcRow(s, inherited){
+  const T = TYPES[s.type], i = SOURCES.indexOf(s);
+  const sug = s.suggest ? `<div class="sugg"><i data-lucide="sparkles" style="width:13px;height:13px"></i>AI đề xuất: <b>${esc(node(s.suggest).name)}</b><button class="ok" onclick="assign(${i},'${s.suggest}')">Chấp nhận</button><button onclick="pickOther(${i})">Chọn khác</button></div>` : '';
+  const where = inherited ? ` · <span style="color:#a5b4fc">${inherited}</span>` : '';
+  return `<div class="src ${inherited && inherited.startsWith('kế thừa')?'inh':''}">
+    <div class="ti"><i data-lucide="${T.icon}" style="color:${T.color}"></i></div>
+    <div style="min-width:0"><div class="nm">${esc(s.name)}</div><div class="mt">${T.label} · ${esc(s.meta)} · ${s.by} ${s.at}${where}</div>${sug}</div>
+    ${stPill(s.st)}
+    <div class="acts"><button title="Xem" onclick="viewSrc(${i})"><i data-lucide="eye"></i></button><button title="Thay bản mới" onclick="toast('Tải bản mới cho “${esc(s.name)}” – bản cũ được giữ trong lịch sử')"><i data-lucide="refresh-cw"></i></button><button title="Chuyển chức năng" onclick="pickOther(${i})"><i data-lucide="folder-input"></i></button><button title="Xoá" onclick="delSrc(${i})"><i data-lucide="trash-2"></i></button></div>
+  </div>`;
+}
+function renderImport(){
+  const n = node(selNode), isMod = n.kind==='Module';
+  const parent = n.parent ? node(n.parent) : null;
+  document.getElementById('srcPath').textContent = n.special ? 'OMICX-TESTER' : 'OMICX-TESTER / ' + (parent? parent.name+' / ' : '') ;
+  document.getElementById('srcTitle').textContent = n.name;
+  const ids = isMod ? scopeIds(n.id) : [n.id];
+  const nw = newCount(ids);
+  document.getElementById('srcDesc').innerHTML = n.id==='__inbox'
+    ? 'Nguồn chưa rõ thuộc chức năng nào. AI đọc và đề xuất nơi gắn; bạn chấp nhận hoặc chọn lại trước khi đưa vào kho.'
+    : n.id==='__project' ? 'Nguồn dùng chung cho mọi chức năng: thuật ngữ, vai trò, quy ước, tổng quan hệ thống.'
+    : `${totalCount(ids)} nguồn · ${nw} chưa vào kho. ` + (isMod ? 'Nguồn gắn ở cấp module được dùng cho mọi chức năng con.' : 'Khi sinh tài liệu cho chức năng này, AI dùng nguồn của chức năng + module cha + chung toàn dự án.');
+  const pb = document.getElementById('pushBtn');
+  const inbox = n.id==='__inbox';
+  pb.innerHTML = `<i data-lucide="database"></i>Đưa vào kho${nw&&!inbox?` (${nw})`:''}`; pb.title = inbox ? 'Gắn nguồn vào chức năng trước khi đưa vào kho' : ''; pb.disabled = !nw || n.id==='__inbox'; pb.style.opacity = pb.disabled ? .45 : 1;
+
+  // nhóm nguồn
+  const groups = [];
+  groups.push(['Nguồn của ' + (isMod?'module':'mục') + ' này', ownSrc(n.id).map(s=>[s,''])]);
+  if(isMod) groups.push(['Trong các chức năng con', SOURCES.filter(s=>kids(n.id).some(k=>k.id===s.node)).map(s=>[s,'tại '+node(s.node).name])]);
+  if(parent) groups.push(['Kế thừa', ownSrc(parent.id).map(s=>[s,'kế thừa từ module']) .concat(ownSrc('__project').map(s=>[s,'kế thừa – chung toàn dự án']))]);
+  else if(isMod) groups.push(['Kế thừa', ownSrc('__project').map(s=>[s,'kế thừa – chung toàn dự án'])]);
+
+  const all = groups.flatMap(g=>g[1]);
+  const cnt = t => all.filter(([s])=>t==='all'||s.type===t).length;
+  document.getElementById('srcFilter').innerHTML = ['all',...Object.keys(TYPES)].map(t=>`<button class="${srcFilter===t?'on':''}" onclick="srcFilter='${t}';renderImport()">${t==='all'?'Tất cả':TYPES[t].label} ${cnt(t)}</button>`).join('');
+  let h = '';
+  groups.forEach(([title, items])=>{
+    const f = items.filter(([s])=>srcFilter==='all'||s.type===srcFilter);
+    if(!f.length) return;
+    h += `<div class="grp-h">${title} <span class="ct" style="font-weight:500">${f.length}</span></div>` + f.map(([s,w])=>srcRow(s,w)).join('');
+  });
+  document.getElementById('srcList').innerHTML = h || `<div class="empty"><i data-lucide="folder-open" style="width:28px;height:28px"></i><br>Chưa có nguồn nào. Bấm <b>Thêm nguồn</b> để nạp tài liệu, mockup, link UI, code hoặc ảnh chụp cho chức năng này.</div>`;
+  document.getElementById('srcNode').innerHTML = NODES.filter(x=>x.id!=='__inbox').map(x=>`<option value="${x.id}" ${x.id===selNode?'selected':''}>${x.parent?'— ':''}${esc(x.name)}</option>`).join('');
+  renderNodeTree(); renderImports(); lucide.createIcons();
+}
+
+// ---- Form thêm nguồn ----
+function typeInputs(t){
+  const drop = (acc, txt) => `<div class="field"><label class="dropzone" id="dz"><input type="file" multiple hidden accept="${acc}" onchange="dzFiles(this.files)"><i data-lucide="upload-cloud" style="width:22px;height:22px"></i><br><b>Kéo thả</b> hoặc bấm để chọn · ${txt}<div id="dzList" style="margin-top:6px;color:#d5dcea"></div></label></div>`;
+  return {
+    doc:   drop('.docx,.pdf,.xlsx,.md,.txt','docx, pdf, xlsx, md, txt (tối đa 20 MB/file)') + `<div class="field"><label>Hoặc dán văn bản (biên bản họp, mô tả nghiệp vụ…)</label><textarea rows="3"></textarea></div>`,
+    mockup:`<div class="field"><label>Link Figma / mockup HTML</label><input class="input" placeholder="https://www.figma.com/design/…?node-id=…"></div>` + drop('image/*,.html,.pdf','ảnh thiết kế, file HTML, PDF xuất từ Figma'),
+    ui:    `<div class="grid2" style="gap:14px"><div class="field"><label>Đường dẫn màn hình</label><input class="input" placeholder="https://staging…/admin/pricing/tts"></div><div class="field"><label>Môi trường</label><select><option>Staging</option><option>Dev</option><option>Production (chỉ xem)</option></select></div></div><div class="field"><label>Tài khoản truy cập</label><select><option>Tài khoản test của dự án (lưu trong Cấu hình)</option><option>Không cần đăng nhập</option></select></div>`,
+    code:  `<div class="grid2" style="gap:14px"><div class="field"><label>Repo</label><select><option>omicx-web-client</option><option>omicx-api</option><option>+ Nhập URL repo khác…</option></select></div><div class="field"><label>Nhánh</label><input class="input" value="develop"></div></div><div class="field"><label>Thư mục / file (mỗi dòng một đường dẫn)</label><textarea rows="2" placeholder="src/pages/admin/pricing/&#10;src/api/pricing.ts"></textarea></div>`,
+    web:   `<div class="field"><label>Link (mỗi dòng một link)</label><textarea rows="3" placeholder="https://…/huong-dan/bang-gia"></textarea></div><label class="chk" style="margin-bottom:14px"><input type="checkbox" checked> Theo dõi thay đổi – báo khi trang cập nhật để import lại</label>`,
+    shot:  drop('image/*','tối đa 10 ảnh; có thể dán Ctrl+V') + `<div class="field"><label>Mô tả ảnh (giúp AI hiểu ngữ cảnh)</label><input class="input" placeholder="Vd. Form thêm đơn giá khi chọn giọng đọc nữ miền Bắc"></div>`,
+  }[t];
+}
+function renderForm(){
+  document.getElementById('srcTypes').innerHTML = Object.entries(TYPES).map(([k,T])=>`<button class="${formType===k?'on':''}" onclick="formType='${k}';renderForm()"><i data-lucide="${T.icon}"></i>${T.label}<small>${T.hint}</small></button>`).join('');
+  document.getElementById('srcInputs').innerHTML = typeInputs(formType);
+  const dz = document.getElementById('dz');
+  if(dz){
+    ['dragover','dragenter'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.add('drag')}));
+    ['dragleave','drop'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove('drag')}));
+    dz.addEventListener('drop', e=>dzFiles(e.dataTransfer.files));
+  }
+  lucide.createIcons();
+}
+let pendingFiles = [];
+function dzFiles(fs){ pendingFiles = [...fs].map(f=>f.name); document.getElementById('dzList').textContent = pendingFiles.join(', '); }
+document.addEventListener('paste', e=>{
+  const f = [...(e.clipboardData?.files||[])]; if(!f.length || document.getElementById('addForm').hidden) return;
+  pendingFiles = f.map((x,i)=>x.name||('anh-dan-'+(i+1)+'.png')); const l=document.getElementById('dzList'); if(l) l.textContent = pendingFiles.join(', ');
+});
+function toggleForm(force){
+  const f = document.getElementById('addForm'); f.hidden = force===undefined ? !f.hidden : !force;
+  if(!f.hidden){ document.getElementById('srcNode').value = selNode==='__inbox' ? '__project' : selNode; renderForm(); }
+}
+function saveSource(){
+  const ai = document.getElementById('aiSuggest').checked;
+  const target = ai ? '__inbox' : document.getElementById('srcNode').value;
+  const firstInput = [...document.querySelectorAll('#srcInputs input.input, #srcInputs textarea')].map(x=>x.value.trim()).find(Boolean);
+  const names = pendingFiles.length ? pendingFiles : [firstInput || ('Nguồn ' + TYPES[formType].label.toLowerCase() + ' mới')];
+  const now = new Date(), at = now.toTimeString().slice(0,5)+' '+now.getDate()+'/'+(now.getMonth()+1);
+  names.forEach(nm => SOURCES.push({node:target, type:formType, name:nm.slice(0,80), meta: document.getElementById('srcNote').value || 'vừa thêm', st:'new', by:'quidn', at, suggest: ai ? TTS : undefined}));
+  pendingFiles = []; document.getElementById('aiSuggest').checked = false; document.getElementById('srcNote').value='';
+  toggleForm(false); selNode = target; renderImport();
+  toast(`Đã lưu ${names.length} nguồn vào “${node(target).name}”`);
+}
+
+// ---- Hành động trên nguồn ----
+function assign(i, to){ const s=SOURCES[i]; s.node=to; delete s.suggest; renderImport(); toast(`Đã gắn “${s.name}” vào ${node(to).name}`); }
+function pickOther(i){
+  const s = SOURCES[i];
+  openModal('Chuyển nguồn sang chức năng khác', `<div style="color:#d5dcea;margin-bottom:10px">${esc(s.name)}</div><select id="mvSel">${NODES.filter(x=>x.id!=='__inbox').map(x=>`<option value="${x.id}">${x.parent?'— ':''}${esc(x.name)}</option>`).join('')}</select><div style="margin-top:14px"><button class="btn green" onclick="assign(${i}, document.getElementById('mvSel').value);closeModal()">Chuyển</button></div>`);
+}
+function delSrc(i){ const s=SOURCES[i]; if(s.st.startsWith('in:')){ toast('Nguồn đã vào kho: chỉ ẩn khỏi danh sách, mục nghiệp vụ trong kho giữ nguyên đến lần import sau'); } SOURCES.splice(i,1); renderImport(); }
+function viewSrc(i){
+  const s=SOURCES[i], T=TYPES[s.type];
+  openModal(s.name, `Loại: <b style="color:#fff">${T.label}</b><br>Gắn vào: <b style="color:#fff">${esc(node(s.node).name)}</b><br>Chi tiết: ${esc(s.meta)}<br>Người nạp: ${s.by} · ${s.at}<br>Trạng thái: ${stPill(s.st)}<br><br><span class="muted">Lịch sử bản: v1 (hiện tại). Bấm “Thay bản mới” để tải bản cập nhật – AI sẽ so khác biệt khi đưa vào kho.</span>`);
+}
+function addModule(){
+  const name = prompt('Tên module mới'); if(!name) return;
+  const id = name.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/[^a-z0-9]+/g,'-');
+  NODES.push({id, name, parent:null, kind:'Module'}); selNode=id; renderImport();
+}
+
+// ---- Đưa vào kho → lần import → duyệt ----
+function pushToKho(){
+  const n = node(selNode), ids = n.kind==='Module' ? scopeIds(n.id) : [n.id];
+  const list = SOURCES.filter(s=>ids.includes(s.node) && s.st==='new'); if(!list.length) return;
+  list.forEach(s=>s.st='proc');
+  const imp = {no:IMPORTS.length+1, st:'proc', scope:n.name, res:`Đang đọc ${list.length} nguồn…`, by:'quidn', at:new Date().toLocaleTimeString('vi-VN',{hour12:false})+' '+new Date().toLocaleDateString('vi-VN'), srcs:list};
+  IMPORTS.unshift(imp); renderImport(); toast(`Lần import #${imp.no}: AI đang đọc ${list.length} nguồn`);
+  setTimeout(()=>{ imp.st='wait'; imp.res=`${list.length+2} mục mới · 1 thay đổi · 0 mâu thuẫn`; list.forEach(s=>s.st='wait'); renderImport(); }, 1800);
+}
+function renderImports(){
+  document.getElementById('impRows').innerHTML = IMPORTS.map((m,k)=>`<tr>
+    <td style="font-weight:600">#${m.no}</td><td>${m.st.startsWith('in:')?`<span class="pill green">Đã vào kho</span> <span class="muted">→ ${m.st.slice(3)}</span>`:stPill(m.st)}</td>
+    <td>${esc(m.scope)}</td><td>${m.res}</td><td>${m.by}<br><span class="muted" style="font-size:12px">${m.at}</span></td>
+    <td>${m.st==='wait'?`<span class="link" onclick="review(${k})">Xem &amp; duyệt</span>`:''}</td></tr>`).join('');
+}
+function review(k){
+  const m = IMPORTS[k];
+  openModal(`Duyệt lần import #${m.no} – ${m.scope}`, `<div style="color:#d5dcea">AI so nguồn mới với kho v1:</div>
+   <ul class="diff" style="color:#d5dcea">
+    <li><span class="pill violet">Mới</span> Quy tắc: Giới hạn số giọng đọc trên một bảng giá</li>
+    <li><span class="pill violet">Mới</span> Quy tắc: Bắt buộc nhập đơn giá &gt; 0 khi bật giọng đọc</li>
+    <li><span class="pill violet">Mới</span> Màn hình: Form thêm đơn giá TTS (từ ảnh chụp + trang UI)</li>
+    <li><span class="pill amber">Thay đổi</span> R8 · Tính phí Text to Speech – thêm làm tròn theo 1.000 ký tự</li>
+   </ul>
+   <div class="muted">Nguồn: ${m.srcs.map(s=>esc(s.name)).join(', ')}</div>
+   <div style="margin-top:16px;display:flex;gap:8px"><button class="btn green" onclick="approve(${k})">Duyệt vào kho → v${nextVer()}</button><button class="btn ghost" onclick="closeModal()">Để sau</button></div>`);
+}
+let kVer = 1; const nextVer = () => kVer+1;
+function approve(k){
+  const m = IMPORTS[k]; kVer++; m.st='in:v'+kVer; m.srcs.forEach(s=>s.st='in:v'+kVer);
+  closeModal(); renderImport(); toast(`Đã duyệt – kho lên phiên bản v${kVer}. Tài liệu liên quan được đánh dấu cần sinh lại ở tab Truy vết.`);
+}
+document.getElementById('nodeSearch').oninput = () => { renderNodeTree(); lucide.createIcons(); };
+
+renderTree(); renderTrace(); renderScope(); renderImport();
 const start = location.hash.slice(1); if(start) document.querySelector(`#mainTabs [data-tab="${start}"]`)?.click();
 lucide.createIcons();
 </script>

@@ -8,7 +8,7 @@ Mockup tương tác chức năng **DocStudio** trên CodePulse: kho nghiệp v�
 | Tab | Anchor | Nội dung |
 |---|---|---|
 | Kho nghiệp vụ | `#kho` | Cây Module → Chức năng → Quy tắc (Rx/AC) của phiên bản hiện hành, tìm mục, lịch sử phiên bản |
-| Import | `#import` | Import nghiệp vụ mới (file/ảnh, link, văn bản dán, ghi chú cho AI), danh sách các lần import |
+| Import | `#import` | Thư viện nguồn theo cây Module → Chức năng (+ Chưa phân loại, Chung toàn dự án). 6 loại nguồn: Tài liệu thô, UI mockup, Trang UI, Code, Trang công khai, Ảnh chụp. Nguồn kế thừa từ module/dự án, AI đề xuất nơi gắn, Đưa vào kho → lần import → duyệt → kho phiên bản mới |
 | Tài liệu | `#tailieu` | Sinh BRD / SRS / Test case / Script automation theo phạm vi; danh sách tài liệu (Nháp / Đã duyệt) |
 | Truy vết | `#truyvet` | Ma trận Mục nghiệp vụ × BRD / SRS / Test case / Automation, lọc quy tắc chưa có test case |
 | Cấu hình | `#cauhinh` | Repo automation (repo, framework, command .claude, nhánh MR), Mẫu BRD, Mẫu SRS |
