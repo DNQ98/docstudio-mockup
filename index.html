@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CodePulse · DocStudio – Mockup</title>
 <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 <style>
   :root{
     --bg:#0f1729; --panel:#141e33; --card:#16213a; --card2:#1a2742; --line:#24314d; --line2:#2c3a58;
@@ -117,6 +118,7 @@
   .modal .box{background:var(--card);border:1px solid var(--line2);border-radius:14px;width:min(720px,92vw);max-height:80vh;overflow:auto;padding:22px}
   .toast{position:fixed;bottom:22px;right:22px;background:#1f2d4a;border:1px solid var(--line2);padding:11px 16px;border-radius:10px;display:none;z-index:10}
   .toast.on{display:block}
+  #tcTable td:first-child{white-space:nowrap}
   /* Import test case */
   .impsteps{display:flex;align-items:center;gap:8px;margin:0 0 16px;font-size:12.5px;color:var(--muted)}
   .impsteps span{display:flex;align-items:center;gap:6px}
@@ -712,7 +714,7 @@
     <span class="vsep"></span>
     <button id="addRowBtn" onclick="addTcRow()" title="Thêm ca kiểm thử"><i data-lucide="list-plus"></i>Thêm ca</button>
     <button onclick="regen()" title="Sinh lại từ kho"><i data-lucide="sparkles"></i>Sinh lại</button>
-    <button onclick="toast('Xuất file (mockup): BRD/SRS/Biên bản → .docx, Test case → .xlsx/.csv')"><i data-lucide="download"></i>Xuất</button>
+    <button onclick="exportDoc()" title="Test case → .xlsx theo mẫu OMICX; BRD/SRS/Biên bản → .docx"><i data-lucide="download"></i>Xuất</button>
     <span style="flex:1"></span>
     <span id="dSaved" class="dsaved"></span>
   </div>
@@ -1179,7 +1181,7 @@ document.getElementById('treeSearch').oninput = renderKho;
 const FMT = {
   BRD:{label:'BRD', icon:'file-text', hint:'Tài liệu yêu cầu nghiệp vụ theo Mẫu BRD dự án · .docx'},
   SRS:{label:'SRS', icon:'file-code-2', hint:'Đặc tả yêu cầu phần mềm theo Mẫu SRS · .docx'},
-  TC: {label:'Test case manual', icon:'list-checks', hint:'Ca kiểm thử thủ công bám AC / Rx · .xlsx, .csv'},
+  TC: {label:'Test case manual', icon:'list-checks', hint:'Theo mẫu test case OMICX (TestRail) · .xlsx'},
   BB: {label:'Biên bản nghiệm thu', icon:'stamp', hint:'Phạm vi, kết quả và kết luận nghiệm thu · .docx'},
 };
 const DST = {gen:['Đang sinh…','blue'], draft:['Nháp','amber'], review:['Chờ duyệt','violet'], approved:['Đã duyệt','green'], returned:['Trả lại','red']};
@@ -1294,12 +1296,16 @@ function genHtml(d){
     <h2>4. API</h2><table><tr><th>Method</th><th>Path</th><th>Mô tả</th><th>Request</th><th>Response</th><th>Lỗi</th></tr><tr><td colspan="6"><span class="ph">&lt;bổ sung từ nguồn Code / Swagger&gt;</span></td></tr></table>
     <h2>5. Dữ liệu</h2><p><span class="ph">&lt;Thực thể, trường, kiểu, ràng buộc&gt;</span></p>`;
   if(d.kind==='TC'){
-    let k=0; const row=(fo,key,title,type,steps,exp,pri,src)=>`<tr data-tc data-key="${key}" data-fn="${fo.id}"><td>TC-${String(++k).padStart(3,'0')}</td><td>${esc(fo.name)}</td><td>${title}</td><td>${type}</td><td>${steps}</td><td>${exp}</td><td class="center">${pri}</td><td class="code">${src}</td></tr>`;
-    const body = rules.map((r,i)=>
-      row(r.parent,r.slug+'|Functional','Kiểm tra: '+esc(r.name),'Functional','1. Đăng nhập '+role(r)+'<br>2. Mở màn '+esc(r.parent.name)+'<br>3. Thực hiện thao tác hợp lệ','Hệ thống tuân thủ: '+esc(r.name),'Cao',rcode(r,i)) +
-      row(r.parent,r.slug+'|Negative','Vi phạm: '+esc(r.name),'Negative','1. Mở màn '+esc(r.parent.name)+'<br>2. Nhập / thao tác vi phạm quy tắc','Hệ thống chặn và hiển thị thông báo lỗi phù hợp','Trung bình',rcode(r,i))
-    ).join('') + noRule.map(f=>row(f,f.slug+'|UI','Kiểm tra hiển thị màn '+esc(f.name),'UI','1. Mở màn '+esc(f.name),'Màn hình hiển thị đúng bố cục, dữ liệu','Thấp','—')).join('');
-    return head('Test case manual – '+esc(nodes.map(n=>n.name).join(', ')))+`<table id="tcTable"><tr><th>ID</th><th>Chức năng</th><th>Tiêu đề</th><th>Loại</th><th>Bước thực hiện</th><th>Kết quả mong đợi</th><th>Ưu tiên</th><th>Nguồn</th></tr>${body}</table>${noRule.length?`<p><span class="gap">${noRule.length} chức năng chưa có quy tắc trong kho – chỉ sinh được ca UI cơ bản.</span></p>`:''}`;
+    // Theo mẫu test case OMICX (TestRail): ID · Section · References · Title · Preconditions · Priority · Steps (Step) · Steps (Expected Result) · Type
+    const sec = f => { const m=modOf(f); const i=m.children.filter(x=>x.t==='Chức năng').indexOf(f); return String(i+1).padStart(2,'0')+' - '+f.name; };
+    let k=0; const row=(fo,key,ref,title,pre,pri,steps,exp,type)=>`<tr data-tc data-key="${key}" data-fn="${fo.id}"><td>TC-${String(++k).padStart(3,'0')}</td><td>${esc(sec(fo))}</td><td class="code">${ref}</td><td>${title}</td><td>${pre}</td><td class="center">${pri}</td><td>${steps}</td><td>${exp}</td><td>${type}</td></tr>`;
+    const body = rules.map((r,i)=>{ const scr=esc(r.parent.name);
+      return row(r.parent,r.slug+'|Functional',rcode(r,i),'Kiểm tra: '+esc(r.name),`Tài khoản ${role(r)} trạng thái Hoạt động, có quyền truy cập màn ${scr}.`,'High',
+        `1. Đăng nhập bằng tài khoản ${role(r)}<br>2. Mở màn ${scr}<br>3. Thực hiện thao tác hợp lệ theo quy tắc`,`1. Đăng nhập thành công.<br>2. Màn ${scr} hiển thị đầy đủ.<br>3. Hệ thống tuân thủ: ${esc(r.name)}.`,'Functional') +
+      row(r.parent,r.slug+'|Negative',rcode(r,i),'Vi phạm: '+esc(r.name),`Đang ở màn ${scr}.`,'Medium',
+        `1. Nhập / thao tác vi phạm quy tắc<br>2. Bấm Lưu`,`1. Giá trị hiển thị trong ô nhập.<br>2. Hệ thống chặn, không lưu và hiển thị thông báo lỗi phù hợp.`,'Other'); }
+    ).join('') + noRule.map(f=>row(f,f.slug+'|UI','—','Kiểm tra hiển thị màn '+esc(f.name),'Đã đăng nhập hệ thống.','Low','1. Mở màn '+esc(f.name),'1. Màn hình hiển thị đúng bố cục, dữ liệu.','Other')).join('');
+    return head('Test case manual – '+esc(nodes.map(n=>n.name).join(', ')))+`<table id="tcTable"><colgroup><col style="width:6%"><col style="width:11%"><col style="width:8%"><col style="width:14%"><col style="width:13%"><col style="width:7%"><col style="width:16%"><col style="width:17%"><col style="width:8%"></colgroup><tr><th>ID</th><th>Section</th><th>References</th><th>Title</th><th>Preconditions</th><th>Priority</th><th>Steps (Step)</th><th>Steps (Expected Result)</th><th>Type</th></tr>${body}</table>${noRule.length?`<p><span class="gap">${noRule.length} chức năng chưa có quy tắc trong kho – chỉ sinh được ca UI cơ bản.</span></p>`:''}<p style="font-size:11.5px;color:#64748b">Theo mẫu test case OMICX. Xuất .xlsx đủ 18 cột (thêm Attachments, Created/Updated By/On, Steps, Expected Result, Suite, Suite ID), mỗi bước 1 dòng. Priority: Critical / High / Medium / Low · Type: Functional / Other / Security.</p>`;
   }
   // Biên bản nghiệm thu
   return `<h1 style="text-align:center">BIÊN BẢN NGHIỆM THU</h1><div class="pmeta" style="text-align:center">Dự án OMICX-TESTER · Căn cứ kho nghiệp vụ v1 · Ngày ${today}</div>
@@ -1358,7 +1364,7 @@ function fmt(cmd,val){ document.getElementById('paper')?.focus(); document.execC
 function addTcRow(){
   const tb=document.querySelector('#paper #tcTable tbody')||document.querySelector('#paper #tcTable'); if(!tb) return;
   const n=tb.querySelectorAll('tr[data-tc]').length+1, tr=document.createElement('tr'); tr.setAttribute('data-tc',''); tr.setAttribute('data-key','manual-'+Date.now()); tr.setAttribute('data-fn', curDoc().nodes[0]);
-  tr.innerHTML=`<td>TC-${String(n).padStart(3,'0')}</td><td></td><td><span class="ph">&lt;tiêu đề&gt;</span></td><td>Functional</td><td></td><td></td><td class="center">Trung bình</td><td class="code">—</td>`;
+  tr.innerHTML=`<td>TC-${String(n).padStart(3,'0')}</td><td>${esc(secOf(KIDX[curDoc().nodes[0]]?.t==='Chức năng'?KIDX[curDoc().nodes[0]]:null))}</td><td class="code">—</td><td><span class="ph">&lt;title&gt;</span></td><td></td><td class="center">Medium</td><td></td><td></td><td>Functional</td>`;
   tb.appendChild(tr); tr.scrollIntoView({block:'center'}); markDirty();
 }
 function captureEdits(){ const d=curDoc(), p=document.getElementById('paper'); if(p) d.html=p.innerHTML; d.title=document.getElementById('dTitle').value; }
@@ -1373,7 +1379,7 @@ document.addEventListener('keydown', e=>{ if(e.key==='Escape' && document.getEle
 
 // ================= LIÊN KẾT DOCSTUDIO ↔ MODULE TESTCASE =================
 // Ánh xạ: Module kho → Bộ testcase · Chức năng → Thư mục · Quy tắc → thẻ yêu cầu trên ca. Khoá ca = mã mục kho | loại ca.
-let TCASES = [], cSeq = 100, BASELINES = [], TCLOG = [];
+let TCASES = [], tcLast = [], cSeq = 100, BASELINES = [], TCLOG = [];
 let tcView = {tab:'tc', suite:'all', folder:null, src:'all', q:'', type:'all', pri:'all', st:'active'};
 const rootOf = n => { let p=n; while(p && p.parent) p=p.parent; return p; };
 const txt = h => { const t=document.createElement('div'); t.innerHTML=h||''; return t.textContent.trim(); };
@@ -1390,10 +1396,10 @@ function parseRows(d){
   return [...t.querySelectorAll('tr[data-tc]')].map((tr,i)=>{
     const c=tr.children; let fn=KIDX[tr.dataset.fn]; if(fn && fn.t==='Quy tắc') fn=fn.parent;
     return {key: tr.dataset.key || ('manual-'+d.id+'-'+i), suite: rootOf(fn)?.id, folder: fn && fn.t!=='Module' ? fn.id : null,
-      title:c[2].textContent.trim(), type:c[3].textContent.trim(), steps:c[4].innerHTML.trim(), exp:c[5].innerHTML.trim(), pri:c[6].textContent.trim(), code:c[7].textContent.trim(), tcid:c[0].textContent.trim()};
+      tcid:c[0].textContent.trim(), section:c[1].textContent.trim(), code:c[2].textContent.trim(), title:c[3].textContent.trim(), pre:c[4].textContent.trim(), pri:c[5].textContent.trim(), steps:c[6].innerHTML.trim(), exp:c[7].innerHTML.trim(), type:c[8].textContent.trim()};
   });
 }
-const same = (c,r) => c.title===r.title && c.type===r.type && c.pri===r.pri && c.steps===r.steps && c.exp===r.exp;
+const same = (c,r) => c.title===r.title && (c.pre||'')===(r.pre||'') && c.type===r.type && c.pri===r.pri && c.steps===r.steps && c.exp===r.exp;
 function syncPlan(d){
   const rows = parseRows(d);
   const missing = rows.filter(r=>isPh(r.title) || isPh(txt(r.steps)) || isPh(txt(r.exp)));
@@ -1429,7 +1435,7 @@ function openSync(docId){
 }
 function doSync(docId, opt={}){
   const d = DOCLIST.find(x=>x.id===docId), p = syncPlan(d), at = opt.at || nowTs();
-  const put = (c,r) => Object.assign(c,{title:r.title,type:r.type,pri:r.pri,steps:r.steps,exp:r.exp,code:r.code,suite:r.suite,folder:r.folder,docId:d.id,ver:d.ver,updated:at});
+  const put = (c,r) => Object.assign(c,{title:r.title,pre:r.pre,section:r.section,type:r.type,pri:r.pri,steps:r.steps,exp:r.exp,code:r.code,suite:r.suite,folder:r.folder,docId:d.id,ver:d.ver,updated:at});
   p.add.forEach(r=>TCASES.push(put({cid:'C'+(++cSeq), key:r.key, src:'docstudio', status:'active', run:null, manual:false, retest:null}, r)));
   p.upd.forEach(({r,ex})=>put(ex,r));
   p.conf.forEach(({r,ex},i)=>{ const v=document.querySelector(`input[name=cf${i}]:checked`)?.value; if(v==='take'){ put(ex,r); ex.manual=false; } else { ex.docId=d.id; } });
@@ -1500,6 +1506,7 @@ function tcMain(){
   const q = tcView.q.trim().toLowerCase();
   const list = all.filter(c=>(tcView.suite==='all'||c.suite===tcView.suite) && (!tcView.folder||c.folder===tcView.folder) && (tcView.src==='all'||c.src===tcView.src)
     && (tcView.type==='all'||c.type===tcView.type) && (tcView.pri==='all'||c.pri===tcView.pri) && (!q || (c.cid+' '+c.title+' '+c.code+' '+txt(c.steps)).toLowerCase().includes(q)));
+  tcLast = list;
   const miss = activeCases().filter(c=>isPh(txt(c.steps))||isPh(txt(c.exp))).length;
   const title = tcView.folder ? `${esc(KIDX[tcView.suite].name)} / ${esc(KIDX[tcView.folder].name)}` : tcView.suite!=='all' ? esc(KIDX[tcView.suite].name) : 'Tất cả testcase';
   const opt = (f, arr) => arr.map(([v,l])=>`<option value="${v}" ${tcView[f]===v?'selected':''}>${l}</option>`).join('');
@@ -1515,28 +1522,30 @@ function tcMain(){
         <div class="stat"><b>${miss}</b><span>thiếu bước / kết quả mong đợi</span></div>
         <div class="stat"><b>${activeCases().filter(c=>c.retest).length}</b><span>cần test lại do nghiệp vụ đổi</span></div>
       </div>
-      <div class="card-h" style="align-items:center"><h2 style="margin:0">${title}</h2><div style="display:flex;gap:8px">${tcView.folder?`<button class="btn ghost sm" onclick="openImport('${tcView.folder}')"><i data-lucide="upload"></i>Import vào chức năng này</button>`:`<button class="btn ghost sm" onclick="openImport()"><i data-lucide="upload"></i>Import test case</button>`}<button class="btn ghost sm" onclick="toast('Xuất (mockup)')"><i data-lucide="download"></i>Xuất</button></div></div>
+      <div class="card-h" style="align-items:center"><h2 style="margin:0">${title}</h2><div style="display:flex;gap:8px">${tcView.folder?`<button class="btn ghost sm" onclick="openImport('${tcView.folder}')"><i data-lucide="upload"></i>Import vào chức năng này</button>`:`<button class="btn ghost sm" onclick="openImport()"><i data-lucide="upload"></i>Import test case</button>`}<button class="btn ghost sm" onclick="exportTc(tcLast,'Testcase_OMICX.xlsx')" title="Xuất danh sách đang lọc theo mẫu OMICX"><i data-lucide="download"></i>Xuất</button></div></div>
       <div class="filters">
         <div><label>Tìm</label><input class="input" id="tcQ" placeholder="C123, tiêu đề, bước, R8…" value="${esc(tcView.q)}"></div>
-        <div><label>Type</label><select data-f="type">${opt('type',[['all','Mọi type'],['Functional','Functional'],['Negative','Negative'],['UI','UI']])}</select></div>
-        <div><label>Ưu tiên</label><select data-f="pri">${opt('pri',[['all','Mọi mức'],['Cao','Cao'],['Trung bình','Trung bình'],['Thấp','Thấp']])}</select></div>
+        <div><label>Type</label><select data-f="type">${opt('type',[['all','Mọi type'],...[...new Set(['Functional','Other','Security',...TCASES.map(c=>c.type)])].map(t=>[t,t])])}</select></div>
+        <div><label>Ưu tiên</label><select data-f="pri">${opt('pri',[['all','Mọi mức'],['Critical','Critical'],['High','High'],['Medium','Medium'],['Low','Low']])}</select></div>
         <div><label>Trạng thái</label><select disabled><option>${tcView.st==='archived'?'Lưu trữ':'Còn dùng'}</option></select></div>
         <div><label>Cách chạy</label><select disabled><option>Manual</option></select></div>
         <div><label>Nguồn</label><select data-f="src">${opt('src',[['all','Mọi nguồn'],['docstudio','DocStudio'],['import','Import'],['manual','Tạo tay']])}</select></div>
         <div></div>
       </div>
-      <div class="card" style="padding:6px 14px"><table><thead><tr><th style="width:7%">ID</th><th>Tiêu đề</th><th style="width:10%">Type</th><th style="width:10%">Ưu tiên</th><th style="width:11%">Lần chạy</th><th style="width:22%">Nguồn</th></tr></thead><tbody>
-      ${list.map(c=>`<tr style="cursor:pointer" onclick="caseDetail('${c.cid}')"><td style="font-weight:600">${c.cid}</td><td>${esc(c.title)}<div class="muted" style="font-size:11.5px;margin-top:3px">${esc(KIDX[c.suite]?.name||'')}${c.folder?' / '+esc(KIDX[c.folder].name):''}</div></td><td>${c.type}</td><td>${c.pri}</td><td>${runPill(c.run)}</td>
+      <div class="card" style="padding:6px 14px"><table><thead><tr><th style="width:7%">ID</th><th>Title</th><th style="width:10%">Type</th><th style="width:10%">Priority</th><th style="width:11%">Lần chạy</th><th style="width:22%">Nguồn</th></tr></thead><tbody>
+      ${list.map(c=>`<tr style="cursor:pointer" onclick="caseDetail('${c.cid}')"><td style="font-weight:600">${c.cid}</td><td>${esc(c.title)}<div class="muted" style="font-size:11.5px;margin-top:3px">${esc(KIDX[c.suite]?.name||'')} / ${esc(c.section||KIDX[c.folder]?.name||'')}</div></td><td>${c.type}</td><td>${c.pri}</td><td>${runPill(c.run)}</td>
         <td>${srcBadge(c)} ${c.manual?'<span class="flag man">sửa tay</span>':''} ${c.retest?'<span class="flag re">cần test lại</span>':''}</td></tr>`).join('') || `<tr><td colspan="6" class="empty"><i data-lucide="clipboard-check" style="width:26px;height:26px"></i><br>Chưa có testcase nào. Sinh và duyệt Test case manual trong DocStudio rồi bấm “Đồng bộ sang Testcase”.</td></tr>`}
       </tbody></table></div>
     </div></div>`;
 }
 function caseDetail(cid){
-  const c = TCASES.find(x=>x.cid===cid);
-  openModal(`${c.cid} · ${c.title}`, `<div class="muted" style="margin-bottom:10px">${esc(KIDX[c.suite].name)}${c.folder?' / '+esc(KIDX[c.folder].name):''} · ${c.type} · Ưu tiên ${c.pri}</div>
-    <div style="color:#d5dcea"><b>Bước thực hiện</b><div style="margin:4px 0 10px">${c.steps}</div><b>Kết quả mong đợi</b><div style="margin-top:4px">${c.exp}</div></div>
-    <div style="margin-top:14px;font-size:12.5px">Nguồn: ${srcBadge(c)} · mục kho <span class="mono">${esc(c.key.split('|')[0])}</span><br>Cập nhật: ${c.updated}${c.manual?' · <span class="flag man">đã sửa tay trong Testcase</span>':''}${c.retest?`<br><span class="flag re">${esc(c.retest)}</span>`:''}</div>
-    ${c.manual?'':`<div style="margin-top:14px"><button class="btn ghost sm" onclick="markManual('${c.cid}')">Sửa tay ca này (mô phỏng)</button></div>`}`);
+  const c = TCASES.find(x=>x.cid===cid); const S=lines(c.steps), E=lines(c.exp);
+  openModal(`${c.cid} · ${c.title}`, `<div class="muted" style="margin-bottom:12px">Section <b style="color:#fff">${esc(c.section||KIDX[c.folder]?.name||'')}</b> · Bộ ${esc(KIDX[c.suite].name)} · Type ${c.type} · Priority ${c.pri}${c.code&&c.code!=='—'?' · References '+esc(c.code):''}${c.ext&&c.ext!==c.cid?' · ID gốc '+esc(c.ext):''}</div>
+    <div style="color:#d5dcea"><b>Preconditions</b><div style="margin:4px 0 12px">${esc(c.pre||'—')}</div>
+    <table><thead><tr><th style="width:46%">Steps (Step)</th><th>Steps (Expected Result)</th></tr></thead><tbody>${Array.from({length:Math.max(S.length,E.length)},(_,i)=>`<tr><td>${esc(S[i]||'')}</td><td>${esc(E[i]||'')}</td></tr>`).join('')}</tbody></table></div>
+    <div style="margin-top:14px;font-size:12.5px">Nguồn: ${srcBadge(c)}${c.src==='docstudio'?' · mục kho <span class="mono">'+esc(c.key.split('|')[0])+'</span>':''}<br>Cập nhật: ${c.updated}${c.manual?' · <span class="flag man">đã sửa tay trong Testcase</span>':''}${c.retest?`<br><span class="flag re">${esc(c.retest)}</span>`:''}</div>
+    ${c.manual||c.src!=='docstudio'?'':`<div style="margin-top:14px"><button class="btn ghost sm" onclick="markManual('${c.cid}')">Sửa tay ca này (mô phỏng)</button></div>`}`);
+  document.querySelector('#modal .box').classList.add('wide');
 }
 function markManual(cid){ const c=TCASES.find(x=>x.cid===cid); c.title += ' (QA sửa tay)'; c.manual=true; closeModal(); renderTc(); toast('Đã sửa tay – lần đồng bộ sau sẽ báo xung đột thay vì ghi đè'); }
 function tcRetest(){
@@ -1550,32 +1559,68 @@ function tcMatrix(){
     ${rules.map(r=>{const cs=casesFor(r); return `<tr><td><span class="kind" style="font-size:12px;color:var(--muted)">${esc(r.parent.name)} ·</span> ${label(r)}</td><td>${cs.length||'<span class="dash">—</span>'}</td><td>${cs.filter(c=>c.run==='Pass').length||'—'}</td><td>${cs.filter(c=>c.run==='Fail').length||'—'}</td><td>${cs.filter(c=>!c.run).length||'—'}</td></tr>`}).join('')}</tbody></table></div>`;
 }
 // ================= MODULE TESTCASE – IMPORT BỘ TEST CASE / TEST SUITE THEO CHỨC NĂNG =================
+// Theo mẫu test case OMICX (TestRail, 18 cột). Đọc được 2 kiểu ghi bước: gộp trong 1 ô (Steps / Expected Result)
+// hoặc tách mỗi bước 1 dòng (Steps (Step) / Steps (Expected Result), các dòng sau để trống ID & Title).
 const IMP_FIELDS = [
-  ['title','Tiêu đề',true,['tieu de','title','ten ca','test case']],
-  ['steps','Bước thực hiện',true,['buoc','steps','step']],
-  ['exp','Kết quả mong đợi',true,['ket qua','expected','mong doi']],
-  ['fn','Chức năng',false,['chuc nang','function','feature','module']],
-  ['rule','Quy tắc / Yêu cầu',false,['quy tac','yeu cau','rule','requirement','ac']],
-  ['type','Loại (Type)',false,['loai','type']],
-  ['pri','Ưu tiên',false,['uu tien','priority']],
-  ['ext','ID gốc',false,['id goc','id','ma']],
+  ['ext','ID',false,['id','id goc','ma ca']],
+  ['fn','Section (chức năng)',false,['section','chuc nang','function','feature']],
+  ['rule','References (quy tắc)',false,['references','reference','quy tac','yeu cau','requirement']],
+  ['title','Title',true,['title','tieu de','ten ca']],
+  ['pre','Preconditions',false,['preconditions','precondition','dieu kien tien quyet','tien dieu kien']],
+  ['pri','Priority',false,['priority','uu tien']],
+  ['steps','Steps (Step)',true,['steps step','buoc thuc hien','buoc']],
+  ['exp','Steps (Expected Result)',true,['steps expected result','ket qua mong doi','ket qua']],
+  ['stepsTxt','Steps – gộp (dự phòng)',false,['steps']],
+  ['expTxt','Expected Result – gộp (dự phòng)',false,['expected result','expected']],
+  ['type','Type',false,['type','loai']],
 ];
-const SAMPLE_CSV = `ID gốc,Chức năng,Quy tắc,Tiêu đề,Loại,Bước thực hiện,Kết quả mong đợi,Ưu tiên
-STT-01,Cấu hình Bảng giá – Speech to Text,R7,Tính phí Speech to Text theo số giây làm tròn,Functional,"1. Mở màn Cấu hình Bảng giá – Speech to Text
-2. Nhập đơn giá theo giây và lưu","Phí được tính theo số giây, làm tròn lên",Cao
-STT-02,Cấu hình Bảng giá – Speech to Text,R7,Không cho nhập đơn giá âm,Negative,"1. Mở màn cấu hình
-2. Nhập đơn giá -100 và lưu",Hiển thị lỗi và không lưu,Trung bình
-STT-03,Cấu hình Bảng giá – Speech to Text,,Hiển thị danh sách đơn giá Speech to Text,UI,1. Mở màn cấu hình,Bảng đơn giá hiển thị đúng cột,Thấp
-STT-04,Cấu hình Bảng giá - Speech to Text,AC,Lưu cấu hình Speech to Text thành công,Functional,"1. Nhập đủ thông tin
-2. Bấm Lưu",,Cao
-TTS-09,Cấu hình Bảng giá – Text to Speech,R8,Kiểm tra: Tính phí Text to Speech,Functional,"1. Đăng nhập Admin
-2. Mở màn Cấu hình Bảng giá – Text to Speech
-3. Cấu hình đơn giá theo 1.000 ký tự",Phí tính đúng và làm tròn theo 1.000 ký tự,Cao
-DS-01,Danh sách bảng giá,R14,Tạo bảng giá riêng cho Tenant,Functional,"1. Mở Danh sách bảng giá
-2. Tạo bảng giá gán cho Tenant A",Tenant A áp dụng bảng giá riêng,Cao
-BC-01,Báo cáo doanh thu,,Xuất báo cáo doanh thu theo tháng,Functional,"1. Mở Báo cáo doanh thu
-2. Chọn tháng và xuất",File Excel đúng số liệu,Trung bình
-DN-05,Đăng nhập,,Đăng nhập sai mật khẩu 5 lần bị khoá,Negative,"1. Nhập sai mật khẩu 5 lần",Tài khoản bị khoá tạm thời,Cao`;
+const TC_HEAD = ['ID','Section','References','Attachments','Title','Preconditions','Created By','Created On','Priority','Steps','Expected Result','Steps (Step)','Steps (Expected Result)','Suite','Suite ID','Type','Updated By','Updated On'];
+const TC_SUITE = {name:'Master', id:'S397'};   // Suite theo mẫu OMICX – cấu hình theo dự án
+const tsVN = (d=new Date()) => { const p=n=>String(n).padStart(2,'0'); let h=d.getHours(); const ap=h<12?'SA':'CH'; h=h%12||12; return `${p(d.getDate())}/${p(d.getMonth()+1)}/${d.getFullYear()} ${p(h)}:${p(d.getMinutes())} ${ap}`; };
+// Một ca → các dòng theo mẫu OMICX, tách mỗi bước 1 dòng
+function tcAoa(cases){
+  const out=[TC_HEAD], now=tsVN();
+  cases.forEach(c=>{
+    const S=lines(c.steps), E=lines(c.exp), n=Math.max(S.length,E.length,1);
+    for(let i=0;i<n;i++){
+      const r=new Array(18).fill('');
+      if(i===0) Object.assign(r,{0:c.cid||'',1:c.section||'',2:c.code&&c.code!=='—'?c.code:'',4:c.title,5:c.pre||'',6:'quidn',7:now,8:c.pri,13:TC_SUITE.name,14:TC_SUITE.id,15:c.type,16:'quidn',17:now});
+      r[11]=S[i]||''; r[12]=E[i]||''; out.push(r);
+    }
+  });
+  return out;
+}
+const lines = h => { const t=document.createElement('div'); t.innerHTML=(h||'').replace(/<br\s*\/?>/gi,'\n'); return t.textContent.split('\n').map(s=>s.trim()).filter(Boolean); };
+function exportTc(cases, file){
+  if(!cases.length){ toast('Không có ca nào để xuất'); return; }
+  const aoa=tcAoa(cases);
+  if(!window.XLSX){ toast('Chưa tải được thư viện xlsx'); return; }
+  const ws=XLSX.utils.aoa_to_sheet(aoa); ws['!cols']=TC_HEAD.map((h,i)=>({wch:[10,24,12,10,48,40,14,18,10,30,30,48,48,10,9,11,14,18][i]}));
+  const wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,ws,'Sheet1'); XLSX.writeFile(wb,file);
+  toast(`Đã xuất ${cases.length} ca theo mẫu OMICX`);
+}
+function exportDoc(){
+  const d=curDoc(); if(!d || d.kind!=='TC'){ toast('Xuất file (mockup): BRD/SRS/Biên bản → .docx'); return; }
+  if(document.getElementById('paper')) captureEdits();
+  const cases=parseRows(d).map(r=>({...r, cid:TCASES.find(c=>c.key===r.key&&c.status!=='archived')?.cid||''}));
+  exportTc(cases, (d.title||'test-case').replace(/[\\/:*?"<>|]+/g,'-')+'.xlsx');
+}
+const tcBlankRow = r => { const o=new Array(18).fill(''); Object.assign(o,r); return o; };
+// Dữ liệu mẫu theo đúng mẫu OMICX: cả kiểu gộp và kiểu tách dòng, nhiều Section
+const SAMPLE_ROWS = [TC_HEAD,
+  tcBlankRow({0:'C110844',1:'01 - Đăng nhập',4:'Đăng nhập thành công bằng Email và mật khẩu đúng (Tài khoản chỉ có 1 Tenant)',5:'Tài khoản trạng thái Hoạt động, chỉ thuộc 1 Tenant đang Hoạt động.',6:'Tester VIHAT',7:'13/07/2026 12:04 SA',8:'Critical',9:"1. Nhập Email hợp lệ vào ô 'Số điện thoại hoặc Email'\n2. Nhập mật khẩu đúng vào ô 'Mật khẩu'\n3. Bấm nút 'Đăng nhập'",10:'Đăng nhập thành công, chuyển thẳng vào Workspace của Tenant.',11:"1. Nhập Email hợp lệ vào ô 'Số điện thoại hoặc Email'\n2. Nhập mật khẩu đúng vào ô 'Mật khẩu'\n3. Bấm nút 'Đăng nhập'",12:'1. Email hiển thị đúng trong ô nhập.\n2. Mật khẩu hiển thị dạng ẩn.\n3. Đăng nhập thành công, chuyển thẳng vào Workspace của Tenant.',13:'Master',14:'S397',15:'Functional',16:'Tester VIHAT',17:'13/07/2026 12:04 SA'}),
+  tcBlankRow({0:'C110859',1:'01 - Đăng nhập',4:'Chặn đăng nhập khi chỉ bỏ trống ô Mật khẩu',5:'Đang ở màn hình đăng nhập.',6:'Tester VIHAT',7:'22/12/2026 04:11 CH',8:'High',11:"1. Nhập Email hợp lệ vào ô 'Số điện thoại hoặc Email'",12:'Email hiển thị đúng trong ô nhập, không có thông báo lỗi.',13:'Master',14:'S397',15:'Other',16:'Tester VIHAT',17:'22/12/2026 04:11 CH'}),
+  tcBlankRow({11:"2. Để trống ô 'Mật khẩu'",12:'Ô Mật khẩu trống.'}),
+  tcBlankRow({11:"3. Bấm nút 'Đăng nhập'",12:'Không gửi yêu cầu lên API. Lỗi bắt buộc nhập chỉ hiển thị dưới ô Mật khẩu.'}),
+  tcBlankRow({0:'C110868',1:'01 - Đăng nhập',4:'Chặn chèn mã SQL Injection/XSS vào ô Số điện thoại hoặc Email',5:'Đang ở màn hình đăng nhập.',8:'Critical',11:"1. Nhập chuỗi ' OR 1=1 -- vào ô định danh và bấm 'Đăng nhập'",12:'Đăng nhập thất bại, không lộ lỗi cơ sở dữ liệu.',13:'Master',14:'S397',15:'Security'}),
+  tcBlankRow({11:"2. Nhập chuỗi <script>alert(1)<\/script> vào ô định danh và bấm 'Đăng nhập'",12:'Script không được thực thi, giao diện hiển thị bình thường.'}),
+  tcBlankRow({1:'02 - Cấu hình Bảng giá – Speech to Text',2:'R7',4:'Tính phí Speech to Text theo số giây làm tròn',5:'Tài khoản Admin đang Hoạt động.',8:'High',11:'1. Mở màn Cấu hình Bảng giá – Speech to Text',12:'Màn hình hiển thị bảng đơn giá.',13:'Master',14:'S397',15:'Functional'}),
+  tcBlankRow({11:'2. Nhập đơn giá theo giây và bấm Lưu',12:'Lưu thành công; phí tính theo số giây, làm tròn lên.'}),
+  tcBlankRow({1:'02 - Cấu hình Bảng giá – Speech to Text',2:'R7',4:'Không cho nhập đơn giá âm',5:'Đang ở màn cấu hình Speech to Text.',8:'Medium',11:'1. Nhập đơn giá -100\n2. Bấm Lưu',12:'1. Giá trị hiển thị trong ô.\n2. Báo lỗi, không lưu.',13:'Master',14:'S397',15:'Other'}),
+  tcBlankRow({1:'02 - Cấu hình Bảng giá - Speech to Text',4:'Lưu cấu hình Speech to Text thành công',8:'High',11:'1. Nhập đủ thông tin\n2. Bấm Lưu',13:'Master',14:'S397',15:'Functional'}),
+  tcBlankRow({0:'C103',1:'03 - Cấu hình Bảng giá – Text to Speech',2:'R8',4:'Kiểm tra: Tính phí Text to Speech',5:'Tài khoản Admin đang Hoạt động.',8:'High',11:'1. Đăng nhập Admin\n2. Mở màn Cấu hình Bảng giá – Text to Speech\n3. Cấu hình đơn giá theo 1.000 ký tự',12:'1. Đăng nhập thành công.\n2. Màn hình hiển thị.\n3. Phí tính đúng, làm tròn theo 1.000 ký tự.',13:'Master',14:'S397',15:'Functional'}),
+  tcBlankRow({1:'09 - Báo cáo doanh thu',4:'Xuất báo cáo doanh thu theo tháng',8:'Medium',11:'1. Chọn tháng và bấm Xuất',12:'File Excel đúng số liệu.',13:'Master',14:'S397',15:'Functional'}),
+];
 const norm = s => (s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/[^a-z0-9]+/g,' ').trim();
 function parseCSV(t){
   const rows=[]; let row=[], cur='', q=false;
@@ -1585,45 +1630,59 @@ function parseCSV(t){
     else if(ch==='\n'||ch==='\r'){ if(ch==='\r'&&t[i+1]==='\n') i++; row.push(cur); rows.push(row); row=[]; cur=''; }
     else cur+=ch; }
   if(cur||row.length){ row.push(cur); rows.push(row); }
-  return rows.filter(r=>r.some(c=>c.trim()));
+  return rows;
 }
 const allFns = () => Object.values(KIDX).filter(n=>n.t==='Chức năng');
-function matchFn(v){ const n=norm(v); if(!n) return null; return allFns().find(f=>norm(f.name)===n) || allFns().find(f=>norm(f.name).includes(n)||n.includes(norm(f.name))) || null; }
+const stripSec = v => (v||'').replace(/^\s*\d+\s*[-–.]\s*/,'');
+function matchFn(v){ const n=norm(stripSec(v)); if(!n) return null; return allFns().find(f=>norm(f.name)===n) || allFns().find(f=>norm(f.name).includes(n)||n.includes(norm(f.name))) || null; }
 function matchRule(fn, v){ if(!fn||!v) return null; const n=norm(v); const rs=fn.children.filter(c=>c.st==='ok');
   return rs.find(r=>r.code && norm(r.code)===n) || rs.find(r=>!r.code && norm(r.name).startsWith(n)) || null; }
+const secOf = f => { if(!f) return ''; const m=rootOf(f); const i=m.children.filter(x=>x.t==='Chức năng').indexOf(f); return String(i+1).padStart(2,'0')+' - '+f.name; };
 let IMP = null;
 function openImport(fnId){
   IMP = {step:1, file:'', headers:[], data:[], map:{}, mode: fnId?'one':'col', target: fnId || (tcView.folder||''), dup:'update', rows:[]};
   renderImp();
 }
-function loadImp(text, file){
-  const r = parseCSV(text); if(r.length<2){ toast('File không có dữ liệu'); return; }
-  IMP.file=file; IMP.headers=r[0].map(h=>h.trim()); IMP.data=r.slice(1);
-  IMP.map={}; IMP_FIELDS.forEach(([k,,,keys])=>{ const i=IMP.headers.findIndex(h=>keys.some(x=>norm(h)===x||norm(h).startsWith(x))); if(i>-1) IMP.map[k]=i; });
+function loadImp(src, file){
+  const r = (typeof src==='string' ? parseCSV(src) : src).map(x=>x.map(c=>c==null?'':String(c)));
+  const hi = r.findIndex(x=>x.some(c=>c.trim()));
+  if(hi<0 || r.length<hi+2){ toast('File không có dữ liệu'); return; }
+  IMP.file=file; IMP.headers=r[hi].map(h=>h.trim()); IMP.data=r.slice(hi+1).filter(x=>x.some(c=>c.trim()));
+  IMP.map={}; const used=new Set(), H=IMP.headers.map(norm);
+  [true,false].forEach(exact=> IMP_FIELDS.forEach(([k,,,keys])=>{ if(IMP.map[k]!==undefined) return;
+    for(const x of keys){ const i=H.findIndex((h,j)=>!used.has(j) && (exact ? h===x : h.startsWith(x))); if(i>-1){ IMP.map[k]=i; used.add(i); break; } } }));
   if(IMP.map.fn===undefined && IMP.mode==='col') IMP.mode='one';
   IMP.step=2; renderImp();
 }
 function impFile(inp){
-  const f=inp.files[0]; if(!f) return;
-  if(/\.csv$/i.test(f.name)){ const rd=new FileReader(); rd.onload=()=>loadImp(rd.result, f.name); rd.readAsText(f,'utf-8'); }
-  else { toast('Mockup chỉ đọc thật file .csv – dùng dữ liệu mẫu cho .xlsx'); loadImp(SAMPLE_CSV, f.name); }
+  const f=inp.files[0]; if(!f) return; const rd=new FileReader();
+  if(/\.csv$/i.test(f.name)){ rd.onload=()=>loadImp(rd.result.replace(/^﻿/,''), f.name); rd.readAsText(f,'utf-8'); }
+  else if(window.XLSX){ rd.onload=()=>{ const wb=XLSX.read(rd.result,{type:'array'}); loadImp(XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:'',raw:false}), f.name); }; rd.readAsArrayBuffer(f); }
+  else { toast('Chưa tải được thư viện xlsx – dùng dữ liệu mẫu'); loadImp(SAMPLE_ROWS, f.name); }
 }
 function downloadTemplate(){
-  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['﻿'+SAMPLE_CSV],{type:'text/csv'})); a.download='mau-import-testcase.csv'; a.click();
+  if(!window.XLSX){ toast('Chưa tải được thư viện xlsx'); return; }
+  const ws=XLSX.utils.aoa_to_sheet(SAMPLE_ROWS), wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,ws,'Sheet1'); XLSX.writeFile(wb,'Mau_test_case_OMICX.xlsx');
 }
 function buildImpRows(){
-  const g=(r,k)=> IMP.map[k]!==undefined ? (r[IMP.map[k]]||'').trim() : '';
-  IMP.rows = IMP.data.map((r,i)=>{
-    const fn = IMP.mode==='one' ? KIDX[IMP.target] : matchFn(g(r,'fn'));
-    const rule = matchRule(fn, g(r,'rule'));
-    const row = {i, ext:g(r,'ext'), fnText:g(r,'fn'), fn:fn?.id||'', rule:rule?.id||'', ruleText:g(r,'rule'), title:g(r,'title'), steps:g(r,'steps'), exp:g(r,'exp'), type:g(r,'type')||'Functional', pri:g(r,'pri')||'Trung bình', skip:false};
-    return row;
+  const g=(r,k)=> IMP.map[k]!==undefined ? String(r[IMP.map[k]]??'').trim() : '';
+  const out=[];
+  IMP.data.forEach(r=>{
+    const title=g(r,'title'), ext=g(r,'ext'), st=g(r,'steps'), ex=g(r,'exp');
+    if(!title && !ext){ if(out.length && (st||ex)){ const p=out[out.length-1]; p.S.push(st); p.E.push(ex); } return; } // dòng bước tiếp theo
+    out.push({ext, fnText:g(r,'fn'), ruleText:g(r,'rule'), title, pre:g(r,'pre'), type:g(r,'type')||'Functional', pri:g(r,'pri')||'Medium', S:[st], E:[ex], st2:g(r,'stepsTxt'), ex2:g(r,'expTxt'), skip:false});
+  });
+  IMP.rows = out.map((o,i)=>{
+    const fn = IMP.mode==='one' ? KIDX[IMP.target] : matchFn(o.fnText);
+    const rule = matchRule(fn, o.ruleText);
+    const S=o.S.filter(Boolean), E=o.E.filter(Boolean);
+    return {...o, i, fn:fn?.id||'', rule:rule?.id||'', steps: S.join('\n')||o.st2, exp: E.join('\n')||o.ex2, rowsStep: o.S.length>1, nStep: Math.max((S.join('\n')||o.st2).split('\n').filter(x=>x.trim()).length, 1)};
   });
 }
 function impStatus(r){
   if(!r.fn) return ['nofn','Không khớp chức năng','red'];
-  if(!r.title || !r.steps || !r.exp) return ['err','Thiếu '+[!r.title&&'tiêu đề',!r.steps&&'bước',!r.exp&&'kết quả'].filter(Boolean).join(', '),'red'];
-  const ex = activeCases().find(c=>c.folder===r.fn && norm(c.title.replace(' (QA sửa tay)',''))===norm(r.title));
+  if(!r.title || !r.steps || !r.exp) return ['err','Thiếu '+[!r.title&&'Title',!r.steps&&'Steps',!r.exp&&'Expected Result'].filter(Boolean).join(', '),'red'];
+  const ex = TCASES.find(c=>c.status!=='archived' && r.ext && (c.cid===r.ext || c.ext===r.ext)) || activeCases().find(c=>c.folder===r.fn && norm(c.title.replace(' (QA sửa tay)',''))===norm(r.title));
   if(ex) return IMP.dup==='skip' ? ['same',`Trùng ${ex.cid} – bỏ qua`,''] : IMP.dup==='new' ? ['new','Mới (dù trùng '+ex.cid+')','green'] : ['upd',`Trùng ${ex.cid} – cập nhật`,'blue', ex];
   return ['new','Mới','green'];
 }
@@ -1633,20 +1692,20 @@ function renderImp(){
   const fnOpts = sel => `<option value="">— Chọn chức năng —</option>` + KT.map(m=>`<optgroup label="${esc(m.name)}">${m.children.filter(f=>f.t==='Chức năng').map(f=>`<option value="${f.id}" ${sel===f.id?'selected':''}>${esc(f.name)}</option>`).join('')}</optgroup>`).join('');
   let h = head;
   if(IMP.step===1){
-    h += `<p class="muted" style="font-size:12.5px;margin-top:0">Import một bộ test case / test suite cho nhiều chức năng (file có cột <b style="color:#fff">Chức năng</b>), hoặc import vào đúng một chức năng.</p>
-      <label class="dropzone" style="display:block"><input type="file" hidden accept=".csv,.xlsx,.xls" onchange="impFile(this)"><i data-lucide="upload-cloud" style="width:24px;height:24px"></i><br><b>Chọn file</b> .xlsx / .csv hoặc kéo thả vào đây</label>
-      <div class="field" style="margin-top:14px"><label>Hoặc link Google Sheet</label><div style="display:flex;gap:8px"><input class="input" id="impLink" placeholder="https://docs.google.com/spreadsheets/d/…"><button class="btn ghost" onclick="loadImp(SAMPLE_CSV,'Google Sheet')">Tải</button></div></div>
-      <div style="display:flex;gap:14px;align-items:center;font-size:12.5px"><span class="link" onclick="downloadTemplate()"><i data-lucide="download" style="width:13px;height:13px;vertical-align:-2px"></i> Tải file mẫu (.csv)</span><span class="muted">·</span><span class="link" onclick="loadImp(SAMPLE_CSV,'mau-import-testcase.csv')">Dùng dữ liệu mẫu</span></div>
-      <p class="muted" style="font-size:11.5px;margin:14px 0 0">Cột gợi ý: ID gốc, Chức năng, Quy tắc, Tiêu đề, Loại, Bước thực hiện, Kết quả mong đợi, Ưu tiên.</p>`;
+    h += `<p class="muted" style="font-size:12.5px;margin-top:0">Import theo <b style="color:#fff">mẫu test case OMICX</b> (18 cột: ID, Section, References, Title, Preconditions, Priority, Steps (Step), Steps (Expected Result), Suite, Type…). Cả bộ / test suite nhiều <b style="color:#fff">Section</b> (chức năng), hoặc import vào đúng một chức năng.</p>
+      <label class="dropzone" style="display:block"><input type="file" hidden accept=".xlsx,.xls,.csv" onchange="impFile(this)"><i data-lucide="upload-cloud" style="width:24px;height:24px"></i><br><b>Chọn file</b> .xlsx / .csv hoặc kéo thả vào đây</label>
+      <div class="field" style="margin-top:14px"><label>Hoặc link Google Sheet</label><div style="display:flex;gap:8px"><input class="input" id="impLink" placeholder="https://docs.google.com/spreadsheets/d/…"><button class="btn ghost" onclick="loadImp(SAMPLE_ROWS,'Google Sheet')">Tải</button></div></div>
+      <div style="display:flex;gap:14px;align-items:center;font-size:12.5px"><span class="link" onclick="downloadTemplate()"><i data-lucide="download" style="width:13px;height:13px;vertical-align:-2px"></i> Tải file mẫu OMICX (.xlsx)</span><span class="muted">·</span><span class="link" onclick="loadImp(SAMPLE_ROWS,'Mau_test_case_OMICX.xlsx')">Dùng dữ liệu mẫu</span></div>
+      <p class="muted" style="font-size:11.5px;margin:14px 0 0">Bước ghi theo 2 kiểu đều được: gộp trong 1 ô, hoặc tách mỗi bước 1 dòng (các dòng sau để trống ID và Title). Section dạng “01 - Đăng nhập” tự khớp với chức năng trong kho.</p>`;
   } else if(IMP.step===2){
     h += `<div class="muted" style="font-size:12.5px;margin-bottom:10px">File: <b style="color:#fff">${esc(IMP.file)}</b> · ${IMP.data.length} dòng · ${IMP.headers.length} cột</div>
       <div style="font-weight:600;margin-bottom:8px">Import vào đâu?</div>
-      <label class="radio"><input type="radio" name="im" ${IMP.mode==='col'?'checked':''} ${IMP.map.fn===undefined?'disabled':''} onchange="IMP.mode='col';renderImp()"><span>Cả bộ / test suite theo cột “Chức năng”<small>Mỗi dòng vào thư mục của chức năng ghi trong file; bộ testcase theo module của chức năng${IMP.map.fn===undefined?' · <b style="color:#ff8a8a">file chưa có cột Chức năng</b>':''}</small></span></label>
-      <label class="radio"><input type="radio" name="im" ${IMP.mode==='one'?'checked':''} onchange="IMP.mode='one';renderImp()"><span>Tất cả vào một chức năng<small>Bỏ qua cột Chức năng trong file</small></span></label>
+      <label class="radio"><input type="radio" name="im" ${IMP.mode==='col'?'checked':''} ${IMP.map.fn===undefined?'disabled':''} onchange="IMP.mode='col';renderImp()"><span>Cả bộ / test suite theo cột “Section”<small>Mỗi ca vào thư mục của chức năng ghi ở Section; bộ testcase theo module của chức năng${IMP.map.fn===undefined?' · <b style="color:#ff8a8a">file chưa có cột Section</b>':''}</small></span></label>
+      <label class="radio"><input type="radio" name="im" ${IMP.mode==='one'?'checked':''} onchange="IMP.mode='one';renderImp()"><span>Tất cả vào một chức năng<small>Bỏ qua cột Section trong file</small></span></label>
       ${IMP.mode==='one'?`<div class="field" style="margin:6px 0 0 28px"><select onchange="IMP.target=this.value">${fnOpts(IMP.target)}</select></div>`:''}
-      <div style="font-weight:600;margin:16px 0 8px">Ghép cột</div>
+      <div style="font-weight:600;margin:16px 0 8px">Ghép cột <span class="muted" style="font-weight:400;font-size:12px">· tự nhận theo mẫu OMICX; cột Suite, Created/Updated By/On được bỏ qua (CodePulse tự ghi)</span></div>
       <div class="mapgrid">${IMP_FIELDS.filter(([k])=>!(k==='fn'&&IMP.mode==='one')).map(([k,l,req])=>`<label>${l}${req?' <span style="color:#ff8a8a">*</span>':''}</label><select onchange="IMP.map['${k}']=this.value===''?undefined:+this.value">${`<option value="">— Không dùng —</option>`+IMP.headers.map((x,i)=>`<option value="${i}" ${IMP.map[k]===i?'selected':''}>${esc(x)}</option>`).join('')}</select>`).join('')}</div>
-      <div style="font-weight:600;margin:16px 0 8px">Ca trùng tiêu đề trong cùng chức năng</div>
+      <div style="font-weight:600;margin:16px 0 8px">Ca trùng (cùng ID, hoặc cùng Title trong cùng chức năng)</div>
       <select onchange="IMP.dup=this.value" style="max-width:320px"><option value="update" ${IMP.dup==='update'?'selected':''}>Cập nhật ca đang có (giữ mã, lịch sử chạy)</option><option value="skip" ${IMP.dup==='skip'?'selected':''}>Bỏ qua</option><option value="new" ${IMP.dup==='new'?'selected':''}>Vẫn tạo ca mới</option></select>
       <div style="display:flex;gap:8px;margin-top:18px"><button class="btn ghost" onclick="IMP.step=1;renderImp()">Quay lại</button><button class="btn green" onclick="impToPreview()">Xem trước</button></div>`;
   } else {
@@ -1655,15 +1714,16 @@ function renderImp(){
     const ok = st.filter(x=>!x.r.skip && (x.s[0]==='new'||x.s[0]==='upd')).length;
     const bad = st.filter(x=>!x.r.skip && (x.s[0]==='err'||x.s[0]==='nofn')).length;
     const fnsHit = [...new Set(st.filter(x=>!x.r.skip&&x.r.fn&&(x.s[0]==='new'||x.s[0]==='upd')).map(x=>x.r.fn))];
-    h += `<div class="sp-sum"><span class="pill green">${c('new')} ca mới</span><span class="pill blue">${c('upd')} cập nhật</span><span class="pill">${c('same')} bỏ qua</span><span class="pill red">${bad} lỗi / không khớp</span><span class="muted" style="font-size:12px;align-self:center">→ ${fnsHit.length} chức năng: ${fnsHit.map(f=>esc(KIDX[f].name)).join(', ')}</span></div>
-      <div class="imptable"><table><thead><tr><th style="width:4%"></th><th style="width:26%">Tiêu đề</th><th style="width:27%">Chức năng đích</th><th style="width:16%">Quy tắc</th><th>Trạng thái</th></tr></thead><tbody>
-      ${st.map(({r,s})=>{ const fn=KIDX[r.fn]; return `<tr style="${r.skip?'opacity:.4':''}"><td><input type="checkbox" ${r.skip?'':'checked'} onchange="IMP.rows[${r.i}].skip=!this.checked;renderImp()" title="Import dòng này"></td>
-        <td><div style="color:#fff">${esc(r.title||'(trống)')}</div><div class="muted" style="font-size:11px">${esc(r.ext)} · ${esc(r.type)} · ${esc(r.pri)}</div></td>
-        <td>${IMP.mode==='col'?`<select style="padding:5px 8px;font-size:12px" onchange="IMP.rows[${r.i}].fn=this.value;IMP.rows[${r.i}].rule='';renderImp()">${fnOpts(r.fn)}</select>${!r.fn&&r.fnText?`<div class="muted" style="font-size:11px;margin-top:3px">Trong file: “${esc(r.fnText)}”</div>`:''}`:esc(fn?.name||'')}</td>
+    h += `<div class="sp-sum"><span class="pill">${IMP.rows.length} ca từ ${IMP.data.length} dòng</span><span class="pill green">${c('new')} ca mới</span><span class="pill blue">${c('upd')} cập nhật</span><span class="pill">${c('same')} bỏ qua</span><span class="pill red">${bad} lỗi / không khớp</span></div>
+      <div class="muted" style="font-size:12px;margin:-4px 0 10px">→ ${fnsHit.length} chức năng: ${fnsHit.map(f=>esc(KIDX[f].name)).join(', ')||'—'}</div>
+      <div class="imptable"><table><thead><tr><th style="width:4%"></th><th style="width:30%">Title</th><th style="width:26%">Chức năng đích (Section)</th><th style="width:14%">References</th><th>Trạng thái</th></tr></thead><tbody>
+      ${st.map(({r,s})=>{ const fn=KIDX[r.fn]; return `<tr style="${r.skip?'opacity:.4':''}"><td><input type="checkbox" ${r.skip?'':'checked'} onchange="IMP.rows[${r.i}].skip=!this.checked;renderImp()" title="Import ca này"></td>
+        <td><div style="color:#fff">${esc(r.title||'(trống)')}</div><div class="muted" style="font-size:11px">${esc(r.ext||'—')} · ${esc(r.type)} · ${esc(r.pri)} · ${r.nStep} bước${r.rowsStep?' (tách dòng)':''}</div></td>
+        <td>${IMP.mode==='col'?`<select style="padding:5px 8px;font-size:12px" onchange="IMP.rows[${r.i}].fn=this.value;IMP.rows[${r.i}].rule='';renderImp()">${fnOpts(r.fn)}</select>${r.fnText?`<div class="muted" style="font-size:11px;margin-top:3px">Section: “${esc(r.fnText)}”</div>`:''}`:esc(fn?.name||'')}</td>
         <td>${fn?`<select style="padding:5px 8px;font-size:12px" onchange="IMP.rows[${r.i}].rule=this.value"><option value="">—</option>${fn.children.filter(x=>x.st==='ok').map(x=>`<option value="${x.id}" ${r.rule===x.id?'selected':''}>${esc(x.code||x.name.slice(0,18))}</option>`).join('')}</select>`:'<span class="dash">—</span>'}</td>
         <td><span class="pill ${s[2]}">${s[1]}</span></td></tr>`; }).join('')}
       </tbody></table></div>
-      ${bad?`<div class="errbox">${bad} dòng lỗi / không khớp chức năng: sửa chức năng đích ở cột trên, hoặc bỏ tích để không import.</div>`:''}
+      ${bad?`<div class="errbox">${bad} ca lỗi / không khớp chức năng: sửa chức năng đích ở cột trên, hoặc bỏ tích để không import.</div>`:''}
       <label class="chk" style="margin-top:12px"><input type="checkbox" id="impBase"> Tạo baseline sau khi import</label>
       <div style="display:flex;gap:8px;margin-top:14px"><button class="btn ghost" onclick="IMP.step=2;renderImp()">Quay lại</button><button class="btn green" ${!ok||bad?'disabled style="opacity:.45"':''} onclick="doImport()"><i data-lucide="upload"></i>Import ${ok} ca</button></div>`;
   }
@@ -1671,7 +1731,10 @@ function renderImp(){
   document.querySelector('#modal .box').classList.add('wide'); lucide.createIcons();
 }
 function impToPreview(){
-  const miss = IMP_FIELDS.filter(([k,,req])=>req && IMP.map[k]===undefined).map(f=>f[1]);
+  const m=IMP.map, miss=[];
+  if(m.title===undefined) miss.push('Title');
+  if(m.steps===undefined && m.stepsTxt===undefined) miss.push('Steps');
+  if(m.exp===undefined && m.expTxt===undefined) miss.push('Expected Result');
   if(miss.length){ toast('Chưa ghép cột bắt buộc: '+miss.join(', ')); return; }
   if(IMP.mode==='one' && !IMP.target){ toast('Chọn chức năng đích'); return; }
   buildImpRows(); IMP.step=3; renderImp();
@@ -1680,12 +1743,13 @@ function doImport(){
   const at=nowTs(); let add=0, upd=0; const fns=new Set();
   const html = s => esc(s).replace(/\n/g,'<br>');
   IMP.rows.forEach(r=>{ if(r.skip) return; const s=impStatus(r); const fn=KIDX[r.fn], rule=KIDX[r.rule];
-    if(s[0]==='upd'){ const ex=s[3]; Object.assign(ex,{title:r.title,steps:html(r.steps),exp:html(r.exp),type:r.type,pri:r.pri,updated:at}); if(ex.src==='docstudio') ex.manual=true; upd++; fns.add(fn.id); }
-    else if(s[0]==='new'){ TCASES.push({cid:'C'+(++cSeq), key:(rule?rule.slug:'imp')+'|imp-'+Date.now()+'-'+r.i, src:'import', file:IMP.file, suite:rootOf(fn).id, folder:fn.id, title:r.title, steps:html(r.steps), exp:html(r.exp), type:r.type, pri:r.pri, code: rule?(rule.code||'AC'):'—', ver:'—', status:'active', run:null, manual:false, retest:null, updated:at}); add++; fns.add(fn.id); }
+    const v = {ext:r.ext, title:r.title, pre:r.pre, steps:html(r.steps), exp:html(r.exp), type:r.type, pri:r.pri, section:secOf(fn), updated:at};
+    if(s[0]==='upd'){ const ex=s[3]; Object.assign(ex,v); if(ex.src==='docstudio') ex.manual=true; upd++; fns.add(ex.folder||fn.id); }
+    else if(s[0]==='new'){ TCASES.push({cid:'C'+(++cSeq), key:(rule?rule.slug:'imp')+'|imp-'+Date.now()+'-'+r.i, src:'import', file:IMP.file, suite:rootOf(fn).id, folder:fn.id, code: rule?(rule.code||'AC'):'—', ver:'—', status:'active', run:null, manual:false, retest:null, ...v}); add++; fns.add(fn.id); }
   });
   if(document.getElementById('impBase')?.checked) BASELINES.unshift({name:`Import – ${IMP.file}`, ver:'—', n:add+upd, at, by:'quidn'});
   TCLOG.unshift({at, txt:`Import “${IMP.file}”: +${add} mới, ${upd} cập nhật vào ${fns.size} chức năng`});
-  const f=[...fns]; tcView={...tcView, tab:'tc', src:'all', q:'', suite: f.length===1?rootOf(KIDX[f[0]]).id:'all', folder: f.length===1?f[0]:null};
+  const f=[...fns]; tcView={...tcView, tab:'tc', src:'all', q:'', type:'all', pri:'all', suite: f.length===1?rootOf(KIDX[f[0]]).id:'all', folder: f.length===1?f[0]:null};
   closeModal(); renderTc(); renderDocs();
   toast(`Đã import ${add} ca mới, cập nhật ${upd} ca vào ${fns.size} chức năng`);
 }

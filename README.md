@@ -32,3 +32,9 @@ Một file `index.html` duy nhất, không cần build. Dữ liệu mẫu lấy 
 - B2 Import vào đâu: **cả bộ / test suite theo cột Chức năng** (mỗi dòng vào thư mục chức năng tương ứng, bộ = module) hoặc **tất cả vào một chức năng**. Ghép cột tự nhận diện (Tiêu đề, Bước, Kết quả bắt buộc; Chức năng, Quy tắc, Loại, Ưu tiên, ID gốc). Xử lý ca trùng tiêu đề: cập nhật / bỏ qua / tạo mới.
 - B3 Xem trước: từng dòng có chức năng đích (sửa được), quy tắc gắn (tự khớp R7/R8/AC), trạng thái Mới / Trùng → cập nhật / Thiếu bước-kết quả / Không khớp chức năng; bỏ tích dòng không import; chặn khi còn dòng lỗi.
 - Ca import có nhãn nguồn `Import · tên file · R7`, lọc Nguồn = Import; gắn quy tắc thì được tính vào Ma trận truy vết và nhãn TC ở DocStudio. Import cập nhật ca từ DocStudio sẽ gắn cờ “sửa tay”.
+
+## Mẫu test case OMICX (TestRail, 18 cột)
+`ID, Section, References, Attachments, Title, Preconditions, Created By, Created On, Priority, Steps, Expected Result, Steps (Step), Steps (Expected Result), Suite, Suite ID, Type, Updated By, Updated On`
+- **Sinh trong DocStudio:** bảng hiển thị ID · Section (`05 - Cấu hình Bảng giá – Text to Speech`) · References (R8/AC) · Title · Preconditions · Priority (Critical/High/Medium/Low) · Steps (Step) · Steps (Expected Result) · Type (Functional/Other/Security).
+- **Xuất .xlsx (SheetJS, thật):** đủ 18 cột, mỗi bước 1 dòng; Suite = `Master`, Suite ID = `S397` (hằng `TC_SUITE`). Có ở drawer và nút Xuất của module Testcase (xuất danh sách đang lọc).
+- **Import:** đọc thật .xlsx/.csv theo mẫu, nhận cả 2 kiểu ghi bước (gộp 1 ô hoặc tách mỗi bước 1 dòng); Section `01 - Đăng nhập` tự khớp chức năng; ca trùng theo ID gốc hoặc Title. File mẫu tải về: `Mau_test_case_OMICX.xlsx`.
