@@ -48,3 +48,11 @@ Một file `index.html` duy nhất, không cần build. Dữ liệu mẫu lấy 
 - **Import:** bước 1 bắt buộc chọn dạng (2 thẻ có minh hoạ + Tải mẫu chuẩn); ghép cột theo dạng; tự nhận diện dạng thực tế của file và cảnh báo nếu chọn nhầm (nút chuyển dạng).
 - **Xuất:** drawer xuất theo dạng của tài liệu; module Testcase hỏi xuất dạng Text hay Steps (tự chuyển: Steps → Text gộp bước; Text → Steps tách bước, kết quả ở bước cuối).
 - Mẫu chuẩn tải về giữ nguyên nội dung 2 file mẫu OMICX.
+
+## Quản lý theo dự án & chia nhỏ (tab Import)
+- **Dự án:** ô "Dự án" ở đầu trang chuyển dự án / tạo dự án / quản lý dự án. Mỗi dự án có cây nghiệp vụ, nguồn, các lần import và phiên bản kho riêng; QA Lead của dự án duyệt. Dữ liệu minh hoạ: OMICX-TESTER (đầy đủ), OMICRM-CORE (kho v3), OMICX-MOBILE (dự án trống).
+- **Thanh dự án** trong tab Import: số module, chức năng, nguồn, nguồn chưa vào kho, lần chờ duyệt; nút Quản lý dự án.
+- **Tạo dự án:** tên, mã, mô tả, QA Lead, thành viên; khởi tạo cây trống hoặc sao chép cấu trúc module/chức năng từ dự án khác; tuỳ chọn liên kết nguồn "Chung toàn dự án".
+- **Chia nhỏ tài liệu:** nguồn bao nhiều chức năng (vd. `BRD-TaiKhoan-DangNhap-DangKy-QuenMatKhau.docx` trong Chưa phân loại) → AI đề xuất chia thành từng phần theo tiêu đề, mỗi phần gắn một chức năng (có sẵn / tạo mới / Chung toàn dự án). File gốc giữ ở cấp module với trạng thái "Đã chia nhỏ". Nút kéo (✂) trên mọi tài liệu / mockup.
+- **Chia gói import:** mỗi lần đưa vào kho được chia thành gói theo module; QA Lead duyệt hoặc trả lại từng gói, gói trả lại không chặn các gói khác. Nút "Đưa tất cả nguồn mới vào kho".
+- Kho / Sinh tài liệu / Truy vết vẫn dùng dữ liệu OMICX-TESTER khi chọn dự án khác (có ghi chú trên trang).
