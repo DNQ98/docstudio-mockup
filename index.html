@@ -2218,8 +2218,8 @@ function trDetail(c){
     <div class="tr-db" id="trDet">
       <div class="tr-h4 nl" style="margin-top:2px">Test Labels <i data-lucide="pencil" class="lk" style="width:13px;height:13px" onclick="trBulk('label','${c.cid}')"></i></div>
       <div>${trLabels(c)} <span class="lk" style="text-decoration:underline" onclick="trBulk('label','${c.cid}')">Add Label</span></div>
-      <div class="tr-fb">${f('Type', ed?trSel('trType',c.type,{list:TC_TYPES}):c.type)}${f('Priority', ed?trSel('trPri',c.pri,{list:PRIS}):c.pri)}${f('Estimate', c.est||'None')}${f('AI Automated Test','None')}
-        ${f('References', ref)}${f('Automation Type','None')}${f('Template', c.tpl==='text'?'Text':'Steps')}
+      <div class="tr-fb">${f('Type', ed?trSel('trType',c.type,{list:TC_TYPES}):c.type)}${f('Priority', ed?trSel('trPri',c.pri,{list:PRIS}):c.pri)}${f('Estimate', c.est||'None')}
+        ${f('References', ref)}${f('Template', c.tpl==='text'?'Text':'Steps')}
         ${f('Section', esc(secName(c)), 2)}${f('Assigned To', esc(c.assignee||'None'))}${f('Bộ testcase', esc(KIDX[c.suite]?.name||'—'))}</div>
       <div class="tr-h4">Preconditions</div><div class="tr-tx" data-f="pre" contenteditable="${ed}">${esc(c.pre||'')||(ed?'':'—')}</div>
       ${trStepsHtml(c.tpl||'steps', c.steps, c.exp, ed)}
@@ -2323,8 +2323,8 @@ function trDocDetail(d, r, ed){
     <div class="tr-db" id="trDocBody">
       <div class="tr-h4 nl" style="margin-top:2px">Test Labels</div>
       <div><span class="tr-lb ds">DocStudio${r.code&&r.code!=='—'?' · '+esc(r.code):''}</span>${sc?.retest?'<span class="tr-lb re">Cần test lại</span>':''}${sc?.manual?'<span class="tr-lb man">Sửa tay</span>':''}</div>
-      <div class="tr-fb">${f('Type', ed?trSel('tdType',r.type,{list:TC_TYPES,on}):esc(r.type))}${f('Priority', ed?trSel('tdPri',r.pri,{list:PRIS,on}):esc(r.pri))}${f('Estimate','None')}${f('AI Automated Test','None')}
-        ${f('References', r.code&&r.code!=='—'?esc(r.code):'None')}${f('Automation Type','None')}${f('Template', d.tpl==='text'?'Text':'Steps')}
+      <div class="tr-fb">${f('Type', ed?trSel('tdType',r.type,{list:TC_TYPES,on}):esc(r.type))}${f('Priority', ed?trSel('tdPri',r.pri,{list:PRIS,on}):esc(r.pri))}${f('Estimate','None')}
+        ${f('References', r.code&&r.code!=='—'?esc(r.code):'None')}${f('Template', d.tpl==='text'?'Text':'Steps')}
         ${f('Section', esc(r.section||'—'), 2)}${f('Testcase', sc?`<span class="lk" onclick="openTestcase('${sc.folder||sc.suite}');caseDetail('${sc.cid}')">${sc.cid}</span>`:'Chưa đồng bộ', 2)}</div>
       <div class="tr-h4">Preconditions</div><div class="tr-tx" data-f="pre" contenteditable="${ed}" oninput="${on}">${esc(r.pre||'')||(ed?'':'—')}</div>
       ${trStepsHtml(d.tpl||'steps', r.steps, r.exp, ed, on)}
