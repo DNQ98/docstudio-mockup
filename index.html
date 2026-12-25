@@ -391,6 +391,97 @@
   .diff li{margin:6px 0}
   @media (max-width:1300px){.imp{grid-template-columns:1fr}.types{grid-template-columns:repeat(3,1fr)}}
   @media (max-width:1100px){.repo-grid{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.app{grid-template-columns:1fr}aside{display:none}}
+  /* ===== Giao diện test case kiểu TestRail (module Testcase + test case sinh trong DocStudio) ===== */
+  .tr{--tb:#fff;--tp:#eef1f5;--tl:#e3e7ec;--th:#f4f6f9;--tt:#1f2a37;--tm:#6b7480;--tk:#2f6fb7;--tn:#2e4a6b;
+      background:var(--tp);color:var(--tt);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:grid;grid-template-columns:230px minmax(0,1fr) 430px;height:calc(100vh - 210px);min-height:640px;font-size:13.5px}
+  .tr.notree{grid-template-columns:minmax(0,1fr) 430px}.tr.notree .tr-side{display:none}
+  .tr.doc{grid-template-columns:minmax(0,1fr) 440px;height:100%;min-height:0;border-radius:8px}
+  .tr a,.tr .lk{color:var(--tk);cursor:pointer;text-decoration:none}
+  .tr svg{width:15px;height:15px}
+  .tr-side{background:var(--tb);border-right:1px solid var(--tl);overflow:auto;padding:14px 14px 18px}
+  .tr-sh{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:14px;padding:4px 4px 10px;border-bottom:1px solid var(--tl)}
+  .tr-sh span{display:flex;gap:10px;color:var(--tm)}.tr-sh svg{cursor:pointer}
+  .tr-sub{color:var(--tk);font-size:13px;padding:10px 4px 6px;cursor:pointer;display:flex;align-items:center;gap:4px}
+  .tr-node{display:flex;align-items:center;gap:6px;padding:5px 6px;border-radius:6px;cursor:pointer;white-space:nowrap;color:var(--tt)}
+  .tr-node:hover{background:var(--th)}.tr-node.sel{background:#e3eefb;color:#1d5fa8;font-weight:600}
+  .tr-node .car{width:12px;color:var(--tm);font-size:10px;text-align:center}
+  .tr-node .nm{overflow:hidden;text-overflow:ellipsis;flex:1}.tr-node .n{font-size:12px;color:var(--tm)}
+  .tr-node.l1{padding-left:22px}.tr-node.l2{padding-left:40px}
+  .tr-foot{margin-top:16px;padding-top:12px;border-top:1px solid var(--tl);font-size:12.5px;color:var(--tm);line-height:1.6}
+  .tr-foot label{display:flex;gap:6px;align-items:center;margin-top:8px;color:var(--tt);cursor:pointer}
+  .tr-mid{display:flex;flex-direction:column;min-width:0;min-height:0}
+  .tr-bar0{display:flex;align-items:center;gap:0;background:var(--tb);border-bottom:1px solid var(--tl);padding:0 8px;min-height:42px;flex-wrap:wrap}
+  .tr-bar0 .grp{display:flex;align-items:center;flex-wrap:wrap}
+  .tr-bar0 .it{display:flex;align-items:center;gap:5px;padding:6px 9px;border-right:1px solid var(--tl);cursor:pointer;white-space:nowrap;color:var(--tt);background:none;border-top:0;border-bottom:0;border-left:0;font-size:13px}
+  .tr-bar0 .it:last-child{border-right:0}.tr-bar0 .it:hover{background:var(--th)}
+  .tr-bar0 .it u{color:var(--tk);text-decoration:none;border-bottom:1px dashed var(--tk)}
+  .tr-bar0 .it:disabled{opacity:.45;cursor:not-allowed}
+  .tr-bar0 .beta{background:#e0347a;color:#fff;font-size:10px;font-weight:700;border-radius:99px;padding:1px 6px}
+  .tr-bar0 input{border:1px solid var(--tl);border-radius:6px;padding:5px 9px;width:170px;color:var(--tt);background:#fff;margin-left:8px;font-size:13px}
+  .tr-list{flex:1;overflow:auto;padding:6px 14px 24px}
+  .tr-sec{margin-top:18px}
+  .tr-sech{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14.5px;padding:0 2px 8px}
+  .tr-ct{background:#4f86c6;color:#fff;font-size:11px;font-weight:700;border-radius:99px;padding:1px 7px}
+  .tr-pb{display:inline-flex;width:56px;height:8px;border-radius:4px;overflow:hidden;background:#c9ced6}
+  .tr-pb i{display:block;height:100%}
+  .tr-sub2{font-size:12px;color:var(--tm);font-weight:400}
+  table.tr-t{width:100%;border-collapse:collapse;background:var(--tb);border:1px solid var(--tl);table-layout:fixed}
+  .tr-t th{background:var(--th);text-align:left;font-weight:500;padding:8px 10px;border-bottom:1px solid var(--tl);color:var(--tt);font-size:13px}
+  .tr-t td{padding:8px 10px;border-bottom:1px solid var(--tl);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--tt)}
+  .tr-t td.lb{white-space:normal;line-height:1.9}
+  .tr-t tr.r{cursor:pointer}.tr-t tr.r:hover td{background:#f7f9fc}
+  .tr-t tr.r td.ti{color:var(--tk)}
+  .tr-t tr.r.sel td{background:#fff;font-weight:700}.tr-t tr.r.sel td.ti{color:var(--tt)}
+  .tr-t td.ch,.tr-t th.ch{width:34px;padding-right:0}.tr-t td.go,.tr-t th.go{width:34px;text-align:center;color:var(--tm)}
+  .tr-t input[type=checkbox]{width:14px;height:14px;accent-color:#2f6fb7;margin:0;vertical-align:middle}
+  .tr-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:0}
+  .tr-lb{display:inline-block;font-size:11px;border-radius:4px;padding:1px 6px;margin-right:4px;background:#e8edf3;color:#3b4a5c}
+  .tr-lb.ds{background:#e9e6fb;color:#5b46c7}.tr-lb.re{background:#fde7e7;color:#c0392b}.tr-lb.man{background:#fff1dc;color:#b26a00}
+  .tr-empty{padding:60px 20px;text-align:center;color:var(--tm)}
+  .tr-det{background:var(--tb);border-left:1px solid var(--tl);display:flex;flex-direction:column;min-height:0}
+  .tr-dh{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--tl)}
+  .tr-dh .sd{width:22px;height:22px;border-radius:50%;flex-shrink:0}
+  .tr-id{background:#4b2a7b;color:#fff;font-weight:700;font-size:12px;border-radius:99px;padding:3px 9px;flex-shrink:0}
+  .tr-dt{flex:1;min-width:0;font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;outline:none}
+  .tr-dt[contenteditable=true]{white-space:normal;border-bottom:1px dashed #9aa9bb}
+  .tr-btn{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--tl);background:#fff;color:var(--tt);border-radius:4px;padding:5px 9px;cursor:pointer;font-size:12.5px;white-space:nowrap}
+  .tr-btn:hover{background:var(--th)}
+  .tr-btn.dk{background:var(--tn);border-color:var(--tn);color:#fff}.tr-btn.dk:hover{background:#243d59}
+  .tr-x{background:none;border:0;color:var(--tm);cursor:pointer;font-size:18px;line-height:1;padding:2px 4px}
+  .tr-db{flex:1;overflow:auto;padding:14px 16px 18px}
+  .tr-h4{display:flex;align-items:center;gap:10px;font-weight:700;margin:18px 0 10px}
+  .tr-h4::after{content:"";flex:1;border-top:1px solid #cdd8e5}
+  .tr-h4.nl::after{display:none}
+  .tr-fb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px;border:1px solid var(--tl);background:#fbfcfd;padding:12px;margin-top:14px}
+  .tr-fb b{display:block;font-size:13px}.tr-fb span{font-size:13px;color:#384656}
+  .tr-fb select{font-size:12.5px;border:1px solid var(--tl);border-radius:4px;padding:2px 4px;background:#fff;color:var(--tt)}
+  .tr-up{display:inline-block;background:#d9dde3;border-radius:99px;padding:0 8px;font-size:12px;color:#384656;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom}
+  .tr-tx{padding:0 4px 0 20px;line-height:1.6;white-space:pre-wrap;outline:none;min-height:22px}
+  .tr-tx[contenteditable=true],.tr-st td[contenteditable=true]{background:#fffbea;border:1px dashed #e3cf7a;border-radius:4px;padding:4px 8px}
+  table.tr-st{width:100%;border-collapse:collapse;margin-left:0}
+  .tr-st th{text-align:left;font-size:12px;color:var(--tm);font-weight:600;padding:4px 6px;border-bottom:1px solid var(--tl)}
+  .tr-st td{vertical-align:top;padding:6px;border-bottom:1px solid #eef1f4;line-height:1.5;outline:none}
+  .tr-st td.no{width:26px;color:var(--tm);font-weight:600}
+  .tr-tabs{display:flex;gap:14px;white-space:nowrap;border-bottom:1px solid var(--tl);margin-top:22px}
+  .tr-tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:8px 2px;font-size:12px;letter-spacing:.05em;font-weight:600;color:#465466;cursor:pointer}
+  .tr-tabs button.on{border-bottom-color:var(--tn);color:var(--tt)}
+  .tr-cmt{width:100%;min-height:110px;border:1px solid var(--tl);border-radius:2px;margin-top:14px;padding:8px;color:var(--tt);background:#fff;resize:vertical}
+  .tr-res{display:grid;grid-template-columns:140px 1fr;border:1px solid var(--tl);margin-top:12px;font-size:13px}
+  .tr-res>div{padding:10px}.tr-res>div:first-child{border-right:1px solid var(--tl);line-height:1.7}
+  .tr-res i{font-style:italic}
+  .tr-stb{display:inline-block;color:#fff;font-weight:600;border-radius:99px;padding:2px 9px;font-size:12.5px}
+  .tr-df{display:flex;align-items:center;gap:6px;padding:12px 14px;border-top:1px solid var(--tl);flex-wrap:wrap}
+  .tr-menu{position:relative;display:inline-flex}
+  .tr-menu .mn{position:absolute;bottom:110%;left:0;background:#fff;border:1px solid var(--tl);border-radius:6px;box-shadow:0 6px 20px rgba(0,0,0,.15);display:none;min-width:170px;z-index:5}
+  .tr-menu .mn.on{display:block}.tr-menu .mn div{padding:8px 12px;cursor:pointer;display:flex;gap:8px;align-items:center}.tr-menu .mn div:hover{background:var(--th)}
+  .tr-note{font-size:12px;color:var(--tm);background:#f4f6f9;border:1px dashed var(--tl);border-radius:6px;padding:10px 12px;margin-top:14px;line-height:1.55}
+  .tr-vsw{display:inline-flex;border:1px solid var(--line2);border-radius:8px;overflow:hidden;margin-bottom:12px}
+  .tr-vsw button{background:none;border:0;color:var(--muted);padding:6px 12px;cursor:pointer;font-size:12.5px;display:flex;gap:6px;align-items:center}
+  .tr-vsw button.on{background:#e6ebf4;color:#0f1729;font-weight:600}
+  .tr-vsw svg{width:14px;height:14px}
+  .drawer.wide{width:min(1440px,96vw)}
+  .dbody.trb{display:flex;flex-direction:column;padding:16px 18px}
+  .dbody.trb .tr{flex:1}
 </style>
 </head>
 <body>
@@ -733,11 +824,11 @@
     </div>
   </div>
   <div class="dtool" id="dTool">
-    <button onclick="fmt('bold')" title="Đậm"><i data-lucide="bold"></i></button>
-    <button onclick="fmt('italic')" title="Nghiêng"><i data-lucide="italic"></i></button>
-    <button onclick="fmt('formatBlock','H2')" title="Tiêu đề"><i data-lucide="heading-2"></i></button>
-    <button onclick="fmt('insertUnorderedList')" title="Danh sách"><i data-lucide="list"></i></button>
-    <span class="vsep"></span>
+    <button class="fmtb" onclick="fmt('bold')" title="Đậm"><i data-lucide="bold"></i></button>
+    <button class="fmtb" onclick="fmt('italic')" title="Nghiêng"><i data-lucide="italic"></i></button>
+    <button class="fmtb" onclick="fmt('formatBlock','H2')" title="Tiêu đề"><i data-lucide="heading-2"></i></button>
+    <button class="fmtb" onclick="fmt('insertUnorderedList')" title="Danh sách"><i data-lucide="list"></i></button>
+    <span class="vsep fmtb"></span>
     <button id="addRowBtn" onclick="addTcRow()" title="Thêm ca kiểm thử"><i data-lucide="list-plus"></i>Thêm ca</button>
     <button onclick="regen()" title="Sinh lại từ kho"><i data-lucide="sparkles"></i>Sinh lại</button>
     <button onclick="exportDoc()" title="Test case → .xlsx theo mẫu OMICX; BRD/SRS/Biên bản → .docx"><i data-lucide="download"></i>Xuất</button>
@@ -1589,14 +1680,20 @@ function renderDrawer(){
   document.getElementById('dTabs').innerHTML = dBatch.length>1 ? dBatch.map(id=>{const x=DOCLIST.find(y=>y.id===id); return `<button class="${id===dCur?'on':''}" onclick="switchDoc(${id})" title="${esc(x.title)}">${FMT[x.kind].label} · ${esc(x.title.split(' - ').slice(1).join(' - '))}</button>`}).join('') : '';
   const t=document.getElementById('dTitle'); t.value=d.title; t.readOnly=!editable;
   document.getElementById('dMeta').innerHTML = `<span class="pill">${FMT[d.kind].label}</span><span class="pill ${DST[d.status][1]}">${DST[d.status][0]}</span><span>Kho ${d.ver}</span><span>·</span><span>${d.by} ${d.at}</span>${d.approvedBy?`<span>· duyệt bởi ${d.approvedBy}</span>`:''}`;
-  const body=document.getElementById('dBody');
+  const body=document.getElementById('dBody'); body.className='dbody';
+  document.getElementById('drawer').classList.toggle('wide', d.kind==='TC');
+  document.querySelectorAll('#dTool .fmtb').forEach(b=>b.style.display = d.kind==='TC'&&dTcView==='list' ? 'none' : '');
   if(d.status==='gen'){ body.innerHTML = `<div class="skel">${'<div></div>'.repeat(14)}</div>`; }
   else {
     const banner = d.status==='review' ? `<div class="banner warn"><i data-lucide="clock" style="width:16px;height:16px"></i>Đang chờ QA lead duyệt – chỉ xem.${lead?'':' Muốn sửa, bấm “Rút lại để sửa”.'}</div>`
       : d.status==='approved' ? `<div class="banner info"><i data-lucide="badge-check" style="width:16px;height:16px"></i>Tài liệu đã duyệt – chỉ xem. Muốn sửa, tạo bản nháp mới từ bản này.<button class="btn ghost sm" onclick="cloneDraft()">Tạo bản nháp mới</button></div>` + (d.kind==='TC' ? (d.synced ? `<div class="banner info" style="background:rgba(99,102,241,.12);color:#c7d2fe"><i data-lucide="link" style="width:16px;height:16px"></i>Đã đồng bộ ${d.synced.n} ca sang Testcase lúc ${d.synced.at}.<button class="btn ghost sm" onclick="openTestcase('${d.synced.folders[0]||d.synced.suites[0]}')">Mở trong Testcase</button></div>` : `<div class="banner warn"><i data-lucide="link-2-off" style="width:16px;height:16px"></i>Chưa đồng bộ sang module Testcase.</div>`) : '')
       : d.status==='returned' ? `<div class="banner warn"><i data-lucide="undo-2" style="width:16px;height:16px"></i>QA lead trả lại: ${esc(d.note||'cần chỉnh sửa')}</div>` : '';
-    body.innerHTML = banner + `<div class="paper" id="paper" contenteditable="${editable}" spellcheck="false">${d.html}</div>`;
-    document.getElementById('paper').oninput = markDirty;
+    if(d.kind==='TC'){
+      body.className='dbody trb';
+      const sw = `<div><div class="tr-vsw"><button class="${dTcView==='list'?'on':''}" onclick="setTcView('list')"><i data-lucide="list-checks"></i>Danh sách test case</button><button class="${dTcView==='table'?'on':''}" onclick="setTcView('table')"><i data-lucide="table"></i>Bảng theo mẫu xuất Excel</button></div></div>`;
+      body.innerHTML = banner + sw + (dTcView==='list' ? trDocHtml(d, editable) : `<div style="overflow:auto;flex:1"><div class="paper" id="paper" contenteditable="${editable}" spellcheck="false" style="max-width:none">${tcDomFor(d).innerHTML}</div></div>`);
+    } else body.innerHTML = banner + `<div class="paper" id="paper" contenteditable="${editable}" spellcheck="false">${d.html}</div>`;
+    const pp=document.getElementById('paper'); if(pp) pp.oninput = markDirty;
   }
   document.querySelectorAll('#dTool button').forEach(b=>b.disabled = !editable || d.status==='gen');
   document.getElementById('addRowBtn').style.display = d.kind==='TC' ? '' : 'none';
@@ -1612,12 +1709,19 @@ function renderDrawer(){
 }
 function fmt(cmd,val){ document.getElementById('paper')?.focus(); document.execCommand(cmd,false,val); markDirty(); }
 function addTcRow(){
+  if(curDoc().kind==='TC' && dTcView==='list'){
+    const d=curDoc(), dom=tcDomFor(d), tb=dom.querySelector('#tcTable tbody')||dom.querySelector('#tcTable'); if(!tb) return;
+    const n=tb.querySelectorAll('tr[data-tc]').length+1, key='manual-'+Date.now(), fn=KIDX[d.nodes[0]], tr=document.createElement('tr');
+    tr.setAttribute('data-tc',''); tr.setAttribute('data-key',key); tr.setAttribute('data-fn', d.nodes[0]);
+    tr.innerHTML=`<td>TC-${String(n).padStart(3,'0')}</td><td>${esc(secOf(fn?.t==='Chức năng'?fn:null))}</td><td class="code">—</td><td></td><td></td><td class="center">Medium</td><td></td><td></td><td>Functional</td>`;
+    tb.appendChild(tr); dSel=key; markDirty(); renderDrawer(); document.getElementById('trDocTitle')?.focus(); return;
+  }
   const tb=document.querySelector('#paper #tcTable tbody')||document.querySelector('#paper #tcTable'); if(!tb) return;
   const n=tb.querySelectorAll('tr[data-tc]').length+1, tr=document.createElement('tr'); tr.setAttribute('data-tc',''); tr.setAttribute('data-key','manual-'+Date.now()); tr.setAttribute('data-fn', curDoc().nodes[0]);
   tr.innerHTML=`<td>TC-${String(n).padStart(3,'0')}</td><td>${esc(secOf(KIDX[curDoc().nodes[0]]?.t==='Chức năng'?KIDX[curDoc().nodes[0]]:null))}</td><td class="code">—</td><td><span class="ph">&lt;title&gt;</span></td><td></td><td class="center">Medium</td><td></td><td></td><td>Functional</td>`;
   tb.appendChild(tr); tr.scrollIntoView({block:'center'}); markDirty();
 }
-function captureEdits(){ const d=curDoc(), p=document.getElementById('paper'); if(p) d.html=p.innerHTML; d.title=document.getElementById('dTitle').value; }
+function captureEdits(){ const d=curDoc(), p=document.getElementById('paper'); if(d.kind==='TC' && dTcDom && dTcDoc===d.id){ tcSyncPaper(); d.html=dTcDom.innerHTML; } else if(p) d.html=p.innerHTML; d.title=document.getElementById('dTitle').value; }
 function saveDraft(){ const d=curDoc(); captureEdits(); d.status='draft'; d.savedAt=new Date().toLocaleTimeString('vi-VN',{hour12:false}); dDirty=false; renderDocs(); renderDrawer(); toast('Đã lưu bản nháp'); }
 function submitReview(){ const d=curDoc(); captureEdits(); d.status='review'; dDirty=false; renderDocs(); renderDrawer(); toast('Đã gửi QA lead duyệt'); }
 function withdraw(){ curDoc().status='draft'; renderDocs(); renderDrawer(); }
@@ -1630,7 +1734,7 @@ document.addEventListener('keydown', e=>{ if(e.key==='Escape' && document.getEle
 // ================= LIÊN KẾT DOCSTUDIO ↔ MODULE TESTCASE =================
 // Ánh xạ: Module kho → Bộ testcase · Chức năng → Thư mục · Quy tắc → thẻ yêu cầu trên ca. Khoá ca = mã mục kho | loại ca.
 let TCASES = [], tcLast = [], cSeq = 100, BASELINES = [], TCLOG = [];
-let tcView = {tab:'tc', suite:'all', folder:null, src:'all', q:'', type:'all', pri:'all', st:'active'};
+let tcView = {tab:'tc', suite:'all', folder:null, src:'all', q:'', type:'all', pri:'all', run:'all', st:'active', sort:'section', sel:null, open:{}, sub:true, cols:{type:false, pri:false, run:true, asg:false}, dtab:'res', edit:null, tree:window.innerWidth>=1640};
 const rootOf = n => { let p=n; while(p && p.parent) p=p.parent; return p; };
 const txt = h => { const t=document.createElement('div'); t.innerHTML=h||''; return t.textContent.trim(); };
 const isPh = s => !s || /^<[^>]*>$/.test(s) || s==='…';
@@ -1731,7 +1835,7 @@ function renderTc(){
   document.getElementById('tcProj').innerHTML = `<option>OMICX-TESTER (${A.length})</option>`;
   const rc = A.filter(c=>c.retest).length; document.getElementById('retestCt').textContent = rc||'';
   const body = document.getElementById('tcBody');
-  if(tcView.tab==='tc') body.innerHTML = tcMain();
+  if(tcView.tab==='tc') body.innerHTML = trModule();
   else if(tcView.tab==='retest') body.innerHTML = tcRetest();
   else if(tcView.tab==='baseline') body.innerHTML = `<div class="card"><h2 style="margin-bottom:12px">Baseline</h2><table><thead><tr><th>Tên</th><th>Kho</th><th>Số ca</th><th>Tạo lúc</th></tr></thead><tbody>${BASELINES.map(b=>`<tr><td>${esc(b.name)} <span class="ds">DS</span></td><td>${b.ver}</td><td>${b.n}</td><td>${b.by}<br><span class="muted" style="font-size:12px">${b.at}</span></td></tr>`).join('')||'<tr><td colspan="4" class="empty">Chưa có baseline.</td></tr>'}</tbody></table><p class="muted" style="font-size:12px;margin:12px 0 0">Mỗi lần đồng bộ từ DocStudio có thể tạo baseline để so sánh về sau.</p></div>`;
   else if(tcView.tab==='matrix') body.innerHTML = tcMatrix();
@@ -1740,63 +1844,6 @@ function renderTc(){
   const q=document.getElementById('tcQ'); if(q){ q.oninput=()=>{ tcView.q=q.value; renderTc(); const n=document.getElementById('tcQ'); n.focus(); n.setSelectionRange(n.value.length,n.value.length); }; }
   document.querySelectorAll('[data-f]').forEach(s=>s.onchange=()=>{ tcView[s.dataset.f]=s.value; renderTc(); });
   lucide.createIcons();
-}
-function tcMain(){
-  const all = TCASES.filter(c=> tcView.st==='archived' ? c.status==='archived' : c.status!=='archived');
-  const suites = [...new Set(TCASES.map(c=>c.suite))];
-  const cnt = f => activeCases().filter(f).length;
-  let side = `<div class="su ${tcView.suite==='all'?'sel':''}" onclick="tcView.suite='all';tcView.folder=null;renderTc()"><span class="nm">Tất cả</span><span class="n">${activeCases().length}</span></div>`;
-  suites.forEach(s=>{
-    side += `<div class="su ${tcView.suite===s&&!tcView.folder?'sel':''}" onclick="tcView.suite='${s}';tcView.folder=null;renderTc()"><i data-lucide="folder"></i><span class="nm" title="${esc(KIDX[s].name)}">${esc(KIDX[s].name)}</span>${TCASES.some(c=>c.suite===s&&c.src==='docstudio')?'<span class="ds" title="Có ca đồng bộ từ DocStudio">DS</span>':''}<span class="n">${cnt(c=>c.suite===s)}</span></div>`;
-    [...new Set(TCASES.filter(c=>c.suite===s&&c.folder).map(c=>c.folder))].forEach(f=>{
-      side += `<div class="su fo ${tcView.folder===f?'sel':''}" onclick="tcView.suite='${s}';tcView.folder='${f}';renderTc()"><i data-lucide="folder-open"></i><span class="nm" title="${esc(KIDX[f].name)}">${esc(KIDX[f].name)}</span><span class="n">${cnt(c=>c.folder===f)}</span></div>`;
-    });
-  });
-  side += `<div class="su"><span class="nm">Luồng truy cập</span><span class="n">0</span></div>`;
-  const q = tcView.q.trim().toLowerCase();
-  const list = all.filter(c=>(tcView.suite==='all'||c.suite===tcView.suite) && (!tcView.folder||c.folder===tcView.folder) && (tcView.src==='all'||c.src===tcView.src)
-    && (tcView.type==='all'||c.type===tcView.type) && (tcView.pri==='all'||c.pri===tcView.pri) && (!q || (c.cid+' '+c.title+' '+c.code+' '+txt(c.steps)).toLowerCase().includes(q)));
-  tcLast = list;
-  const miss = activeCases().filter(c=>isPh(txt(c.steps))||isPh(txt(c.exp))).length;
-  const title = tcView.folder ? `${esc(KIDX[tcView.suite].name)} / ${esc(KIDX[tcView.folder].name)}` : tcView.suite!=='all' ? esc(KIDX[tcView.suite].name) : 'Tất cả testcase';
-  const opt = (f, arr) => arr.map(([v,l])=>`<option value="${v}" ${tcView[f]===v?'selected':''}>${l}</option>`).join('');
-  const runPill = r => r==='Pass' ? '<span class="pill green">Pass</span>' : r==='Fail' ? '<span class="pill red">Fail</span>' : '<span class="muted">Chưa chạy</span>';
-  return `<div class="tcgrid">
-    <div class="suites"><div class="sh">Bộ testcase <span><i data-lucide="upload" style="cursor:pointer" title="Import test case / test suite" onclick="openImport()"></i><i data-lucide="plus"></i></span></div>${side}
-      <div class="sep" style="border-top:1px solid var(--line);margin:10px 0"></div>
-      <label class="chk"><input type="checkbox" ${tcView.st==='archived'?'checked':''} onchange="tcView.st=this.checked?'archived':'active';renderTc()"> Ca đã lưu trữ</label></div>
-    <div style="min-width:0">
-      <div class="stats">
-        <div class="stat"><b>${activeCases().length}</b><span>testcase đang dùng · ${activeCases().filter(c=>c.src==='docstudio').length} đã duyệt từ DocStudio</span></div>
-        <div class="stat"><b>0</b><span>đã tự động (0)</span></div>
-        <div class="stat"><b>${miss}</b><span>thiếu bước / kết quả mong đợi</span></div>
-        <div class="stat"><b>${activeCases().filter(c=>c.retest).length}</b><span>cần test lại do nghiệp vụ đổi</span></div>
-      </div>
-      <div class="card-h" style="align-items:center"><h2 style="margin:0">${title}</h2><div style="display:flex;gap:8px">${tcView.folder?`<button class="btn ghost sm" onclick="openImport('${tcView.folder}')"><i data-lucide="upload"></i>Import vào chức năng này</button>`:`<button class="btn ghost sm" onclick="openImport()"><i data-lucide="upload"></i>Import test case</button>`}<button class="btn ghost sm" onclick="exportTcAsk()" title="Xuất danh sách đang lọc theo mẫu OMICX"><i data-lucide="download"></i>Xuất</button></div></div>
-      <div class="filters">
-        <div><label>Tìm</label><input class="input" id="tcQ" placeholder="C123, tiêu đề, bước, R8…" value="${esc(tcView.q)}"></div>
-        <div><label>Type</label><select data-f="type">${opt('type',[['all','Mọi type'],...[...new Set(['Functional','Other','Security',...TCASES.map(c=>c.type)])].map(t=>[t,t])])}</select></div>
-        <div><label>Ưu tiên</label><select data-f="pri">${opt('pri',[['all','Mọi mức'],['Critical','Critical'],['High','High'],['Medium','Medium'],['Low','Low']])}</select></div>
-        <div><label>Trạng thái</label><select disabled><option>${tcView.st==='archived'?'Lưu trữ':'Còn dùng'}</option></select></div>
-        <div><label>Cách chạy</label><select disabled><option>Manual</option></select></div>
-        <div><label>Nguồn</label><select data-f="src">${opt('src',[['all','Mọi nguồn'],['docstudio','DocStudio'],['import','Import'],['manual','Tạo tay']])}</select></div>
-        <div></div>
-      </div>
-      <div class="card" style="padding:6px 14px"><table><thead><tr><th style="width:7%">ID</th><th>Title</th><th style="width:10%">Type</th><th style="width:10%">Priority</th><th style="width:11%">Lần chạy</th><th style="width:22%">Nguồn</th></tr></thead><tbody>
-      ${list.map(c=>`<tr style="cursor:pointer" onclick="caseDetail('${c.cid}')"><td style="font-weight:600">${c.cid}</td><td>${esc(c.title)}<div class="muted" style="font-size:11.5px;margin-top:3px">${esc(KIDX[c.suite]?.name||'')} / ${esc(c.section||KIDX[c.folder]?.name||'')}</div></td><td>${c.type}<div class="muted" style="font-size:11px;margin-top:3px">${c.tpl==='text'?'Text':'Steps'}</div></td><td>${c.pri}</td><td>${runPill(c.run)}</td>
-        <td>${srcBadge(c)} ${c.manual?'<span class="flag man">sửa tay</span>':''} ${c.retest?'<span class="flag re">cần test lại</span>':''}</td></tr>`).join('') || `<tr><td colspan="6" class="empty"><i data-lucide="clipboard-check" style="width:26px;height:26px"></i><br>Chưa có testcase nào. Sinh và duyệt Test case manual trong DocStudio rồi bấm “Đồng bộ sang Testcase”.</td></tr>`}
-      </tbody></table></div>
-    </div></div>`;
-}
-function caseDetail(cid){
-  const c = TCASES.find(x=>x.cid===cid); const S=lines(c.steps), E=lines(c.exp);
-  openModal(`${c.cid} · ${c.title}`, `<div class="muted" style="margin-bottom:12px">Section <b style="color:#fff">${esc(c.section||KIDX[c.folder]?.name||'')}</b> · Bộ ${esc(KIDX[c.suite].name)} · <span class="pill violet">${c.tpl==='text'?'Test case (Text)':'Test case (Steps)'}</span> · Type ${c.type} · Priority ${c.pri}${c.code&&c.code!=='—'?' · References '+esc(c.code):''}${c.ext&&c.ext!==c.cid?' · ID gốc '+esc(c.ext):''}</div>
-    <div style="color:#d5dcea"><b>Preconditions</b><div style="margin:4px 0 12px">${esc(c.pre||'—')}</div>
-    ${c.tpl==='text'?`<table><thead><tr><th style="width:55%">Steps</th><th>Expected Result</th></tr></thead><tbody><tr><td>${S.map(esc).join('<br>')}</td><td>${E.map(esc).join('<br>')}</td></tr></tbody></table>`
-    :`<table><thead><tr><th style="width:46%">Steps (Step)</th><th>Steps (Expected Result)</th></tr></thead><tbody>${Array.from({length:Math.max(S.length,E.length)},(_,i)=>`<tr><td>${esc(S[i]||'')}</td><td>${esc(E[i]||'')}</td></tr>`).join('')}</tbody></table>`}</div>
-    <div style="margin-top:14px;font-size:12.5px">Nguồn: ${srcBadge(c)}${c.src==='docstudio'?' · mục kho <span class="mono">'+esc(c.key.split('|')[0])+'</span>':''}<br>Cập nhật: ${c.updated}${c.manual?' · <span class="flag man">đã sửa tay trong Testcase</span>':''}${c.retest?`<br><span class="flag re">${esc(c.retest)}</span>`:''}</div>
-    ${c.manual||c.src!=='docstudio'?'':`<div style="margin-top:14px"><button class="btn ghost sm" onclick="markManual('${c.cid}')">Sửa tay ca này (mô phỏng)</button></div>`}`);
-  document.querySelector('#modal .box').classList.add('wide');
 }
 function markManual(cid){ const c=TCASES.find(x=>x.cid===cid); c.title += ' (QA sửa tay)'; c.manual=true; closeModal(); renderTc(); toast('Đã sửa tay – lần đồng bộ sau sẽ báo xung đột thay vì ghi đè'); }
 function tcRetest(){
@@ -1857,8 +1904,7 @@ function exportTcAsk(){
 }
 function exportDoc(){
   const d=curDoc(); if(!d || d.kind!=='TC'){ toast('Xuất file (mockup): BRD/SRS/Biên bản → .docx'); return; }
-  if(document.getElementById('paper')) captureEdits();
-  const cases=parseRows(d).map(r=>({...r, cid:TCASES.find(c=>c.key===r.key&&c.status!=='archived')?.cid||''}));
+  const cases=parseRows({...d, html:(dTcDom&&dTcDoc===d.id)?(tcSyncPaper(),dTcDom.innerHTML):d.html}).map(r=>({...r, cid:TCASES.find(c=>c.key===r.key&&c.status!=='archived')?.cid||''}));
   exportTc(cases, (d.title||'test-case').replace(/[\\/:*?"<>|]+/g,'-')+'.xlsx', d.tpl||'steps');
 }
 function downloadTemplate(f){ if(writeXlsx(f==='text'?TPL_TEXT:TPL_STEPS, TPL[f].file)) toast('Đã tải mẫu chuẩn '+TPL[f].label); }
@@ -2045,6 +2091,265 @@ function srcBadge(c){
   if(c.src==='import') return `<span class="srcb imp" title="Import từ file">Import · ${esc(c.file)}${c.code&&c.code!=='—'?' · '+esc(c.code):''}</span>`;
   return `<span class="srcb" onclick="event.stopPropagation();openSourceDoc('${c.cid}')" title="Mở tài liệu nguồn trong DocStudio">DocStudio · ${esc(c.code)} · kho ${c.ver}</span>`;
 }
+// ================= GIAO DIỆN TEST CASE KIỂU TESTRAIL =================
+// Dùng chung cho module Testcase (chạy test, ghi kết quả) và test case vừa sinh trong DocStudio (xem / sửa bản nháp).
+const TR_ST = {Pass:['Passed','#4caf50'], Fail:['Failed','#e5484d'], Blocked:['Blocked','#6b7480'], Retest:['Retest','#f0a020']};
+const trCol = r => r && TR_ST[r] ? TR_ST[r][1] : '#c9ced6';
+const trStName = r => r && TR_ST[r] ? TR_ST[r][0] : 'Untested';
+const PRI_ORD = {Critical:0, High:1, Medium:2, Low:3};
+const trNow = () => { const d=new Date(), p=n=>String(n).padStart(2,'0'); return `${p(d.getDate())}/${p(d.getMonth()+1)}/${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`; };
+const secName = c => c.section || KIDX[c.folder]?.name || 'Chưa phân loại';
+const unNum = s => s.replace(/^\s*\d+[.)]\s*/,'');
+let trChk = new Set();
+function trPb(cs){
+  const n=cs.length||1, K=['Pass','Fail','Blocked','Retest'];
+  return `<span class="tr-pb" title="${K.map(k=>TR_ST[k][0]+' '+cs.filter(c=>c.run===k).length).join(' · ')} · Untested ${cs.filter(c=>!c.run).length}">${K.map(k=>`<i style="width:${cs.filter(c=>c.run===k).length/n*100}%;background:${TR_ST[k][1]}"></i>`).join('')}</span>`;
+}
+function trLabels(c){
+  const L=(c.labels||[]).map(l=>`<span class="tr-lb">${esc(l)}</span>`);
+  if(c.src==='docstudio') L.unshift(`<span class="tr-lb ds">DocStudio${c.code&&c.code!=='—'?' · '+esc(c.code):''}</span>`);
+  if(c.src==='import') L.unshift('<span class="tr-lb">Import</span>');
+  if(c.retest) L.push('<span class="tr-lb re">Cần test lại</span>');
+  if(c.manual) L.push('<span class="tr-lb man">Sửa tay</span>');
+  return L.join('');
+}
+function trGroups(list, keyFn, labelFn){
+  const m=new Map(); list.forEach(c=>{ const k=keyFn(c); if(!m.has(k)) m.set(k,{key:k,label:labelFn(c),items:[]}); m.get(k).items.push(c); });
+  return [...m.values()].sort((a,b)=>a.label.localeCompare(b.label,'vi',{numeric:true}));
+}
+// Khối Steps / Expected Result: Text = 2 khối; Steps = bảng mỗi bước 1 dòng
+function trStepsHtml(tpl, steps, exp, ed, onin){
+  const S=lines(steps), E=lines(exp), ce = ed?`contenteditable="true" ${onin?`oninput="${onin}"`:''}`:'';
+  if(tpl==='text') return `<div class="tr-h4">Steps</div><div class="tr-tx" data-f="steps" ${ce}>${esc(S.join('\n'))||(ed?'':'—')}</div>
+    <div class="tr-h4">Expected Result</div><div class="tr-tx" data-f="exp" ${ce}>${esc(E.join('\n'))||(ed?'':'—')}</div>`;
+  const n=Math.max(S.length,E.length,1);
+  return `<div class="tr-h4">Steps</div><table class="tr-st"><thead><tr><th>#</th><th style="width:48%">Step</th><th>Expected Result</th></tr></thead><tbody>${Array.from({length:n},(_,i)=>`<tr data-st><td class="no">${i+1}</td><td data-s ${ce}>${esc(unNum(S[i]||''))}</td><td data-e ${ce}>${esc(unNum(E[i]||''))}</td></tr>`).join('')}</tbody></table>
+    ${ed?`<div style="margin-top:8px"><span class="lk" onclick="trAddStep(this,'${onin||''}')">+ Thêm bước</span></div>`:''}`;
+}
+function trAddStep(el, onin){
+  const tb=el.closest('.tr-db').querySelector('.tr-st tbody'), n=tb.children.length+1, ce=`contenteditable="true" ${onin?`oninput="${onin}"`:''}`;
+  tb.insertAdjacentHTML('beforeend', `<tr data-st><td class="no">${n}</td><td data-s ${ce}></td><td data-e ${ce}></td></tr>`);
+  tb.lastElementChild.children[1].focus();
+}
+function trReadSteps(root, tpl){
+  const L = t => t.split('\n').map(s=>s.trim()).filter(Boolean);
+  if(tpl==='text') return { steps: L(root.querySelector('[data-f=steps]').innerText).map(esc).join('<br>'), exp: L(root.querySelector('[data-f=exp]').innerText).map(esc).join('<br>') };
+  const R=[...root.querySelectorAll('tr[data-st]')].map(tr=>[tr.querySelector('[data-s]').innerText.trim(), tr.querySelector('[data-e]').innerText.trim()]).filter(([s,e])=>s||e);
+  return { steps: R.map(([s],i)=>`${i+1}. ${esc(s)}`).join('<br>'), exp: R.map(([,e],i)=>`${i+1}. ${esc(e)}`).join('<br>') };
+}
+const trSel = (id, val, opts) => `<select id="${id}" ${val===null?'disabled':''} onchange="${opts.on||''}">${opts.list.map(o=>`<option ${o===val?'selected':''}>${o}</option>`).join('')}</select>`;
+const TC_TYPES = ['Functional','Other','Security'], PRIS = ['Critical','High','Medium','Low'];
+
+// ---------- Module Testcase ----------
+function trModule(){
+  const A = activeCases(), suites = [...new Set(TCASES.map(c=>c.suite))];
+  const base = TCASES.filter(c=> tcView.st==='archived' ? c.status==='archived' : c.status!=='archived');
+  const q = tcView.q.trim().toLowerCase();
+  const list = base.filter(c=>(tcView.suite==='all'||c.suite===tcView.suite) && (!tcView.folder||c.folder===tcView.folder) && (tcView.src==='all'||c.src===tcView.src)
+    && (tcView.type==='all'||c.type===tcView.type) && (tcView.pri==='all'||c.pri===tcView.pri) && (tcView.run==='all'||(tcView.run==='none'?!c.run:c.run===tcView.run))
+    && (!q || (c.cid+' '+c.title+' '+c.code+' '+txt(c.steps)+' '+(c.labels||[]).join(' ')).toLowerCase().includes(q)));
+  if(tcView.sort==='priority') list.sort((a,b)=>(PRI_ORD[a.pri]??9)-(PRI_ORD[b.pri]??9));
+  if(tcView.sort==='id') list.sort((a,b)=>a.cid.localeCompare(b.cid,undefined,{numeric:true}));
+  const groups = trGroups(list, c=>c.suite+'|'+secName(c), c=>secName(c));
+  tcLast = groups.flatMap(g=>g.items);
+  if(tcView.sel && !tcLast.some(c=>c.cid===tcView.sel)) tcView.sel=null;
+  if(tcView.sel===null && tcLast.length) tcView.sel = tcLast[0].cid;
+  // Cây bộ testcase
+  const nd = (on,l) => `tr-node ${l?'l'+l:''} ${on?'sel':''}`;
+  let side = `<div class="${nd(tcView.suite==='all')}" onclick="trScope('all')"><span class="car">▾</span><i data-lucide="folder"></i><span class="nm">OMICX-TESTER</span><span class="n">${A.length}</span></div>`;
+  suites.forEach(s=>{ const open = tcView.open[s]!==false;
+    side += `<div class="${nd(tcView.suite===s&&!tcView.folder,1)}" onclick="trScope('${s}')"><span class="car" onclick="event.stopPropagation();tcView.open['${s}']=${!open};renderTc()">${open?'▾':'▸'}</span><i data-lucide="folder"></i><span class="nm" title="${esc(KIDX[s].name)}">${esc(KIDX[s].name)}</span><span class="n">${A.filter(c=>c.suite===s).length}</span></div>`;
+    if(open && tcView.sub) [...new Set(TCASES.filter(c=>c.suite===s&&c.folder).map(c=>c.folder))].forEach(f=>{
+      side += `<div class="${nd(tcView.folder===f,2)}" onclick="trScope('${s}','${f}')"><span class="car"></span><i data-lucide="folder"></i><span class="nm" title="${esc(KIDX[f].name)}">${esc(KIDX[f].name)}</span><span class="n">${A.filter(c=>c.folder===f).length}</span></div>`; });
+  });
+  const fs = [['type','Type'],['pri','Priority'],['run','Result'],['src','Source']].filter(([k])=>tcView[k]!=='all').map(([,l])=>l);
+  const arch = tcView.st==='archived', C = tcView.cols;
+  const cols = `<col style="width:34px"><col style="width:78px"><col>${C.type?'<col style="width:96px">':''}${C.pri?'<col style="width:86px">':''}${C.run?'<col style="width:104px">':''}${C.asg?'<col style="width:100px">':''}<col style="width:170px"><col style="width:34px">`;
+  const th = (g) => `<tr><th class="ch"><input type="checkbox" ${g.items.every(c=>trChk.has(c.cid))?'checked':''} onchange="trChkAll('${g.key.replace(/'/g,"\\'")}',this.checked)"></th><th>ID</th><th>Title</th>${C.type?'<th>Type</th>':''}${C.pri?'<th>Priority</th>':''}${C.run?'<th>Result</th>':''}${C.asg?'<th>Assigned To</th>':''}<th>Test Labels</th><th class="go"><i data-lucide="columns-3" style="cursor:pointer" onclick="trColumns()"></i></th></tr>`;
+  const row = c => { const on=c.cid===tcView.sel; return `<tr class="r ${on?'sel':''}" onclick="trPick('${c.cid}')"><td class="ch" onclick="event.stopPropagation()"><input type="checkbox" ${trChk.has(c.cid)?'checked':''} onchange="trTick('${c.cid}',this.checked)"></td><td>${c.cid}</td><td class="ti" title="${esc(c.title)}">${esc(c.title)}</td>${C.type?`<td>${c.type}</td>`:''}${C.pri?`<td>${c.pri}</td>`:''}${C.run?`<td><span class="tr-dot" style="background:${trCol(c.run)}"></span>${trStName(c.run)}</td>`:''}${C.asg?`<td>${esc(c.assignee||'—')}</td>`:''}<td class="lb">${trLabels(c)}</td><td class="go">${on?'‹':'›'}</td></tr>`; };
+  const sel = TCASES.find(c=>c.cid===tcView.sel);
+  return `<div class="tr ${tcView.tree?'':'notree'}">
+    <div class="tr-side">
+      <div class="tr-sh">Bộ testcase <span><i data-lucide="upload" title="Import test case / test suite" onclick="openImport(tcView.folder||undefined)"></i><i data-lucide="download" title="Xuất theo mẫu OMICX" onclick="exportTcAsk()"></i></span></div>
+      <div class="tr-sub" onclick="tcView.sub=!tcView.sub;renderTc()">Subgroups <span style="font-size:10px">${tcView.sub?'▾':'▸'}</span></div>
+      ${side}
+      <div class="tr-foot">${A.length} ca đang dùng · ${A.filter(c=>c.src==='docstudio').length} từ DocStudio · ${A.filter(c=>c.retest).length} cần test lại<br>${TCLOG[0]?'Cập nhật '+TCLOG[0].at:''}
+        <label><input type="checkbox" ${arch?'checked':''} onchange="tcView.st=this.checked?'archived':'active';tcView.sel=null;renderTc()"> Ca đã lưu trữ</label></div>
+    </div>
+    <div class="tr-mid">
+      <div class="tr-bar0"><div class="grp">
+        <button class="it" title="${tcView.tree?'Ẩn':'Hiện'} cây bộ testcase" onclick="tcView.tree=!tcView.tree;renderTc()"><i data-lucide="${tcView.tree?'panel-left-close':'panel-left-open'}"></i>${tcView.tree?'':esc(tcView.folder?KIDX[tcView.folder].name:tcView.suite!=='all'?KIDX[tcView.suite].name:'Tất cả bộ')}</button>
+        <button class="it" onclick="trSort()">Sort: <u>${{section:'Section',priority:'Priority',id:'ID'}[tcView.sort]}</u> <span style="font-size:10px">▴</span></button>
+        <button class="it" onclick="trFilter()">Filter: <u>${fs.length?fs.join(', '):'None'}</u></button>
+        <input id="tcQ" placeholder="Tìm C123, tiêu đề, R8, nhãn…" value="${esc(tcView.q)}">
+      </div><span style="flex:1"></span><div class="grp">
+        <button class="it" onclick="trPrioritize()"><i data-lucide="sparkles" style="color:#e0347a"></i>Prioritize <span class="beta">BETA</span></button>
+        <button class="it" onclick="trBulk('label')"><i data-lucide="plus"></i>Add Label</button>
+        <button class="it" onclick="trBulk('assign')"><i data-lucide="user-plus"></i>Assign To</button>
+        <button class="it" onclick="trBulk('result')"><i data-lucide="plus"></i>Add Results</button>
+        <button class="it" onclick="trBulk('${arch?'restore':'remove'}')"><i data-lucide="${arch?'archive-restore':'circle-x'}"></i>${arch?'Restore':'Remove'}</button>
+        <button class="it" onclick="trColumns()"><i data-lucide="columns-3"></i>Columns</button>
+      </div></div>
+      <div class="tr-list">${groups.map(g=>`<div class="tr-sec"><div class="tr-sech">${esc(g.label)} <span class="tr-ct">${g.items.length}</span>${trPb(g.items)}${tcView.suite==='all'&&suites.length>1?`<span class="tr-sub2">${esc(KIDX[g.items[0].suite]?.name||'')}</span>`:''}</div>
+        <table class="tr-t"><colgroup>${cols}</colgroup>${th(g)}${g.items.map(row).join('')}</table></div>`).join('')
+        || `<div class="tr-empty"><i data-lucide="clipboard-check" style="width:28px;height:28px"></i><br><br>${TCASES.length?'Không có test case khớp bộ lọc.':'Chưa có test case. Sinh và duyệt Test case trong DocStudio rồi bấm “Đồng bộ sang Testcase”, hoặc Import file.'}</div>`}</div>
+    </div>
+    ${trDetail(sel)}
+  </div>`;
+}
+function trDetail(c){
+  if(!c) return `<div class="tr-det"><div class="tr-empty">Chọn một test case để xem chi tiết.</div></div>`;
+  const ed = tcView.edit===c.cid, ref = c.code&&c.code!=='—'?esc(c.code):'None';
+  const f = (k,v,span) => `<div ${span?`style="grid-column:span ${span}"`:''}><b>${k}</b><span>${v}</span></div>`;
+  const tab = tcView.dtab, R=(c.results||[]).slice().reverse();
+  let tb;
+  if(tab==='res') tb = `<textarea class="tr-cmt" id="trCmt" placeholder="Comment cho kết quả (tuỳ chọn) – dùng với Add Result / Pass &amp; Next"></textarea>`
+    + (R.map(r=>`<div class="tr-res"><div><span class="tr-stb" style="background:${trCol(r.st)}">${trStName(r.st)}</span><br>${r.at}<br>${esc(r.by)} <span class="lk">Edit</span></div><div><i>${esc(r.cmt||`This test was marked as '${trStName(r.st)}'.`)}</i>${r.def?`<div style="margin-top:6px">Defect: <span class="lk">${r.def}</span></div>`:''}</div></div>`).join('') || '<div class="tr-note">Chưa có kết quả chạy cho ca này.</div>');
+  else if(tab==='his'){
+    const doc = DOCLIST.find(x=>x.id===c.docId);
+    tb = `<div class="tr-note" style="background:#fff;border-style:solid">${c.src==='docstudio'?`Nguồn: <b>DocStudio</b> · <span class="lk" onclick="openSourceDoc('${c.cid}')">${esc(doc?.title||'tài liệu nguồn')}</span><br>Mục kho <span class="mono">${esc(c.key.split('|')[0])}</span> · kho ${c.ver}`:c.src==='import'?`Nguồn: Import · ${esc(c.file||'')}`:'Nguồn: tạo tay'}
+      <br>Cập nhật: ${c.updated||'—'}${c.assignee?`<br>Giao cho: <b>${esc(c.assignee)}</b>`:''}${c.manual?'<br><span class="tr-lb man">Đã sửa tay trong Testcase</span> lần đồng bộ sau sẽ báo xung đột thay vì ghi đè':''}${c.retest?`<br><span class="tr-lb re">Cần test lại</span> ${esc(c.retest)}`:''}</div>
+      ${(c.results||[]).length?`<div class="tr-h4 nl">Lịch sử kết quả</div>${(c.results||[]).map(r=>`<div style="font-size:12.5px;padding:3px 0"><span class="tr-dot" style="background:${trCol(r.st)}"></span>${r.at} · ${trStName(r.st)} · ${esc(r.by)}</div>`).join('')}`:''}`;
+  } else {
+    const D=(c.results||[]).filter(r=>r.st==='Fail');
+    tb = D.length ? D.map((r,i)=>`<div class="tr-res"><div><span class="tr-stb" style="background:${trCol('Fail')}">Failed</span><br>${r.at}</div><div>${r.def?`<span class="lk">${r.def}</span> · `:''}<i>${esc(r.cmt||'Không có mô tả')}</i>${r.def?'':`<div style="margin-top:8px"><button class="tr-btn" onclick="trPushDefect('${c.cid}',${(c.results||[]).indexOf(r)})"><i data-lucide="bug"></i>Push defect (Jira)</button></div>`}</div></div>`).join('') : '<div class="tr-note">Chưa có defect. Defect được tạo từ kết quả Failed.</div>';
+  }
+  return `<div class="tr-det">
+    <div class="tr-dh"><span class="sd" style="background:${trCol(c.run)}" title="${trStName(c.run)}"></span><span class="tr-id">${c.cid}</span><div class="tr-dt" id="trTitle" contenteditable="${ed}" title="${esc(c.title)}">${esc(c.title)}</div>
+      ${ed?`<button class="tr-btn dk" onclick="trSaveEdit('${c.cid}')">Lưu</button><button class="tr-btn" onclick="tcView.edit=null;renderTc()">Huỷ</button>`:`<button class="tr-btn" onclick="tcView.edit='${c.cid}';renderTc()"><i data-lucide="pencil"></i>Edit</button>`}<button class="tr-x" title="Đóng" onclick="tcView.sel='';tcView.edit=null;renderTc()">×</button></div>
+    <div class="tr-db" id="trDet">
+      <div class="tr-h4 nl" style="margin-top:2px">Test Labels <i data-lucide="pencil" class="lk" style="width:13px;height:13px" onclick="trBulk('label','${c.cid}')"></i></div>
+      <div>${trLabels(c)} <span class="lk" style="text-decoration:underline" onclick="trBulk('label','${c.cid}')">Add Label</span></div>
+      <div class="tr-fb">${f('Type', ed?trSel('trType',c.type,{list:TC_TYPES}):c.type)}${f('Priority', ed?trSel('trPri',c.pri,{list:PRIS}):c.pri)}${f('Estimate', c.est||'None')}${f('AI Automated Test','None')}
+        ${f('References', ref)}${f('AI Priority', `<span class="tr-up" title="${esc(c.aiWhy||'')}">● ${c.aiPri||'Unprioritized'}</span>`)}${f('Automation Type','None')}${f('Template', c.tpl==='text'?'Text':'Steps')}
+        ${f('Section', esc(secName(c)), 2)}${f('Assigned To', esc(c.assignee||'None'))}${f('Bộ testcase', esc(KIDX[c.suite]?.name||'—'))}</div>
+      <div class="tr-h4">Preconditions</div><div class="tr-tx" data-f="pre" contenteditable="${ed}">${esc(c.pre||'')||(ed?'':'—')}</div>
+      ${trStepsHtml(c.tpl||'steps', c.steps, c.exp, ed)}
+      <div class="tr-tabs">${[['res','RESULTS & COMMENTS'],['his','HISTORY & CONTEXT'],['def','DEFECTS']].map(([k,l])=>`<button class="${tab===k?'on':''}" onclick="tcView.dtab='${k}';renderTc()">${l}</button>`).join('')}</div>
+      ${tb}
+    </div>
+    <div class="tr-df">
+      <button class="tr-btn dk" onclick="trResultModal(['${c.cid}'])"><i data-lucide="plus"></i>Add Result</button>
+      <span class="tr-menu"><button class="tr-btn dk" onclick="trNext('Pass')" style="border-radius:4px 0 0 4px"><i data-lucide="check"></i>Pass &amp; Next</button><button class="tr-btn dk" style="border-radius:0 4px 4px 0;padding:5px 6px;border-left:1px solid #4d6a8c" onclick="event.stopPropagation();this.nextElementSibling.classList.toggle('on')"><i data-lucide="chevron-down"></i></button>
+        <div class="mn">${['Fail','Blocked','Retest'].map(k=>`<div onclick="trNext('${k}')"><span class="tr-dot" style="background:${TR_ST[k][1]}"></span>${TR_ST[k][0]} &amp; Next</div>`).join('')}</div></span>
+      <button class="tr-btn dk" onclick="trBulk('assign','${c.cid}')"><i data-lucide="user-plus"></i>Assign To</button>
+      <span style="flex:1"></span><button class="tr-btn dk" title="Chạy script automation" onclick="toast('Ca này chưa có script automation')"><i data-lucide="play"></i></button>
+    </div></div>`;
+}
+function trScope(s,f){ tcView.suite=s; tcView.folder=f||null; tcView.sel=null; trChk.clear(); renderTc(); }
+function trPick(cid){ tcView.sel=cid; if(tcView.edit&&tcView.edit!==cid) tcView.edit=null; renderTc(); }
+function trTick(cid,on){ on?trChk.add(cid):trChk.delete(cid); }
+function trChkAll(key,on){ tcLast.filter(c=>c.suite+'|'+secName(c)===key).forEach(c=>on?trChk.add(c.cid):trChk.delete(c.cid)); renderTc(); }
+function trSort(){ const o=['section','priority','id']; tcView.sort=o[(o.indexOf(tcView.sort)+1)%3]; renderTc(); }
+function trRecord(c, st, cmt){ (c.results=c.results||[]).push({st, at:trNow(), by:'quidn', cmt:cmt||''}); c.run=st; if(st==='Pass') c.retest=null; }
+function trNext(st){
+  const i=tcLast.findIndex(c=>c.cid===tcView.sel), c=tcLast[i]; if(!c) return;
+  trRecord(c, st, document.getElementById('trCmt')?.value.trim());
+  if(tcLast[i+1]) tcView.sel=tcLast[i+1].cid;
+  renderTc(); renderDocs(); toast(`${c.cid}: ${trStName(st)}${tcLast[i+1]?' → '+tcLast[i+1].cid:''}`);
+}
+function trResultModal(ids){
+  openModal(`Add Result – ${ids.length>1?ids.length+' test case':ids[0]}`, `<div style="display:flex;gap:8px;flex-wrap:wrap">${Object.keys(TR_ST).map((k,i)=>`<label class="chk" style="border:1px solid var(--line2);border-radius:8px;padding:7px 12px"><input type="radio" name="trs" value="${k}" ${i?'':'checked'}><span class="tr-dot" style="background:${TR_ST[k][1]}"></span>${TR_ST[k][0]}</label>`).join('')}</div>
+    <textarea id="trRc" class="input" style="width:100%;margin-top:12px;min-height:80px" placeholder="Comment"></textarea>
+    <div style="margin-top:14px;display:flex;gap:8px"><button class="btn green" onclick="trResultOk('${ids.join(',')}')"><i data-lucide="check"></i>Add Result</button><button class="btn ghost" onclick="closeModal()">Huỷ</button></div>`);
+  lucide.createIcons();
+}
+function trResultOk(s){
+  const st=document.querySelector('input[name=trs]:checked').value, cm=document.getElementById('trRc').value.trim(), ids=s.split(',');
+  ids.forEach(id=>trRecord(TCASES.find(c=>c.cid===id), st, cm)); closeModal(); renderTc(); renderDocs(); toast(`Đã ghi ${trStName(st)} cho ${ids.length} ca`);
+}
+function trBulk(k, one){
+  const ids = one ? [one] : (trChk.size ? [...trChk] : (tcView.sel ? [tcView.sel] : []));
+  if(!ids.length){ toast('Chọn ít nhất 1 test case'); return; }
+  const cs = ids.map(id=>TCASES.find(c=>c.cid===id)).filter(Boolean);
+  if(k==='result') return trResultModal(ids);
+  if(k==='label'){ const l=prompt(`Thêm nhãn cho ${cs.length} ca`,'Regression'); if(!l||!l.trim()) return; cs.forEach(c=>c.labels=[...new Set([...(c.labels||[]),l.trim()])]); }
+  if(k==='assign'){ const u=prompt(`Giao ${cs.length} ca cho`,'quidn'); if(!u||!u.trim()) return; cs.forEach(c=>c.assignee=u.trim()); }
+  if(k==='remove'){ if(!confirm(`Lưu trữ ${cs.length} ca? Ca không bị xoá, khôi phục được ở “Ca đã lưu trữ”.`)) return; cs.forEach(c=>{c.status='archived';c.updated=nowTs();}); TCLOG.unshift({at:nowTs(),txt:`Lưu trữ ${cs.length} ca: ${ids.join(', ')}`}); tcView.sel=null; }
+  if(k==='restore'){ cs.forEach(c=>{c.status='active';c.updated=nowTs();}); TCLOG.unshift({at:nowTs(),txt:`Khôi phục ${cs.length} ca: ${ids.join(', ')}`}); tcView.sel=null; }
+  trChk.clear(); renderTc(); renderDocs(); toast(`Đã cập nhật ${cs.length} ca`);
+}
+function trPrioritize(){
+  const L=tcLast.filter(c=>c.status!=='archived'); let n={P1:0,P2:0,P3:0};
+  L.forEach(c=>{ const p = c.retest||c.run==='Fail'||c.pri==='Critical'||c.type==='Security' ? 'P1' : c.pri==='High' ? 'P2' : 'P3'; c.aiPri = p; c.aiWhy = c.retest?'Nghiệp vụ thay đổi':c.run==='Fail'?'Lần chạy trước Failed':c.pri+' · '+c.type; n[p]++; });
+  renderTc(); toast(`AI xếp ưu tiên ${L.length} ca: ${n.P1} P1 · ${n.P2} P2 · ${n.P3} P3`);
+}
+function trFilter(){
+  const o=(f,arr)=>`<select class="input" data-tf="${f}">${arr.map(([v,l])=>`<option value="${v}" ${tcView[f]===v?'selected':''}>${l}</option>`).join('')}</select>`;
+  openModal('Filter', `<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+    <label>Type ${o('type',[['all','Tất cả'],...TC_TYPES.map(t=>[t,t])])}</label><label>Priority ${o('pri',[['all','Tất cả'],...PRIS.map(t=>[t,t])])}</label>
+    <label>Result ${o('run',[['all','Tất cả'],['none','Untested'],...Object.keys(TR_ST).map(k=>[k,TR_ST[k][0]])])}</label><label>Source ${o('src',[['all','Tất cả'],['docstudio','DocStudio'],['import','Import'],['manual','Tạo tay']])}</label></div>
+    <div style="margin-top:16px;display:flex;gap:8px"><button class="btn green" onclick="document.querySelectorAll('[data-tf]').forEach(s=>tcView[s.dataset.tf]=s.value);tcView.sel=null;closeModal();renderTc()">Áp dụng</button><button class="btn ghost" onclick="['type','pri','run','src'].forEach(k=>tcView[k]='all');tcView.sel=null;closeModal();renderTc()">Bỏ lọc</button></div>`);
+}
+function trColumns(){
+  const L=[['type','Type'],['pri','Priority'],['run','Result'],['asg','Assigned To']];
+  openModal('Columns', L.map(([k,l])=>`<label class="chk" style="margin-bottom:10px"><input type="checkbox" ${tcView.cols[k]?'checked':''} onchange="tcView.cols['${k}']=this.checked;renderTc()"> ${l}</label>`).join('')+'<p class="muted" style="font-size:12px;margin-bottom:0">ID, Title, Test Labels luôn hiển thị.</p>');
+}
+function trSaveEdit(cid){
+  const c=TCASES.find(x=>x.cid===cid), root=document.getElementById('trDet');
+  const t=document.getElementById('trTitle').innerText.trim(); if(!t){ toast('Title không được trống'); return; }
+  const st=trReadSteps(root, c.tpl||'steps');
+  Object.assign(c, {title:t, pre:root.querySelector('[data-f=pre]').innerText.trim(), type:document.getElementById('trType').value, pri:document.getElementById('trPri').value, steps:st.steps, exp:st.exp, updated:nowTs()});
+  if(c.src==='docstudio') c.manual=true;
+  TCLOG.unshift({at:nowTs(), txt:`Sửa tay ${cid}: ${t}`}); tcView.edit=null; renderTc(); toast(c.src==='docstudio'?'Đã lưu – ca gắn nhãn Sửa tay, lần đồng bộ sau sẽ báo xung đột thay vì ghi đè':'Đã lưu test case');
+}
+function trPushDefect(cid, i){ const c=TCASES.find(x=>x.cid===cid); c.results[i].def='OMI-'+(4200+Math.floor(Math.random()*90)); renderTc(); toast('Đã tạo defect '+c.results[i].def+' (mô phỏng)'); }
+function caseDetail(cid){ tcView.tab='tc'; tcView.sel=cid; renderTc(); }
+document.addEventListener('click', ()=>document.querySelectorAll('.tr-menu .mn.on').forEach(m=>m.classList.remove('on')));
+
+// ---------- Test case sinh trong DocStudio (drawer) ----------
+let dTcDom=null, dTcDoc=null, dTcView='list', dSel=null;
+function tcDomFor(d){ if(!dTcDom || dTcDoc!==d.id || !dDirty){ dTcDom=document.createElement('div'); dTcDom.innerHTML=d.html; dTcDoc=d.id; } return dTcDom; }
+function tcSyncPaper(){ const p=document.getElementById('paper'); if(p && dTcDom && curDoc()?.kind==='TC') dTcDom.innerHTML=p.innerHTML; }
+const docRows = d => parseRows({...d, html:tcDomFor(d).innerHTML});
+const docTr = key => [...dTcDom.querySelectorAll('tr[data-tc]')].find(tr=>tr.dataset.key===key);
+const syncedCase = (d,r) => d.synced ? TCASES.find(c=>c.key===r.key && c.status!=='archived') : null;
+function trDocHtml(d, editable){
+  const rows = docRows(d);
+  if(!rows.some(r=>r.key===dSel)) dSel = rows[0]?.key||null;
+  return `<div class="tr doc"><div class="tr-mid">
+      <div class="tr-bar0"><div class="grp"><span class="it" style="cursor:default">Sort: <u>Section</u></span><span class="it" style="cursor:default">Template: <b style="margin-left:4px">${d.tpl==='text'?'Test case (Text)':'Test case (Steps)'}</b></span><span class="it" style="cursor:default">${rows.length} test case</span></div><span style="flex:1"></span>
+        <div class="grp">${editable?`<button class="it" onclick="addTcRow()"><i data-lucide="plus"></i>Thêm ca</button>`:''}<button class="it" onclick="exportDoc()"><i data-lucide="download"></i>Xuất .xlsx</button></div></div>
+      <div class="tr-list" id="trDocList">${trDocList(d, rows)}</div></div>
+    <div class="tr-det" id="trDocDet">${trDocDetail(d, rows.find(r=>r.key===dSel), editable)}</div></div>`;
+}
+function trDocList(d, rows){
+  const gs = trGroups(rows, r=>r.section||'Chưa phân loại', r=>r.section||'Chưa phân loại');
+  return gs.map(g=>{ const cs=g.items.map(r=>syncedCase(d,r)).filter(Boolean);
+    return `<div class="tr-sec"><div class="tr-sech">${esc(g.label)} <span class="tr-ct">${g.items.length}</span>${cs.length?trPb(cs):''}</div>
+    <table class="tr-t"><colgroup><col style="width:84px"><col><col style="width:84px"><col style="width:90px"><col style="width:90px"><col style="width:34px"></colgroup>
+    <tr><th>ID</th><th>Title</th><th>Priority</th><th>Type</th><th>References</th><th class="go"></th></tr>
+    ${g.items.map(r=>{ const on=r.key===dSel, sc=syncedCase(d,r); return `<tr class="r ${on?'sel':''}" onclick="trDocPick('${r.key.replace(/'/g,"\\'")}')"><td>${sc?`<span class="tr-dot" style="background:${trCol(sc.run)}" title="${sc.cid} · ${trStName(sc.run)}"></span>`:''}${esc(r.tcid)}</td><td class="ti" title="${esc(r.title)}">${esc(r.title)||'<i style="color:#b45309">&lt;chưa có title&gt;</i>'}</td><td>${esc(r.pri)}</td><td>${esc(r.type)}</td><td>${esc(r.code)}</td><td class="go">${on?'‹':'›'}</td></tr>`; }).join('')}</table></div>`; }).join('') || '<div class="tr-empty">Chưa có test case.</div>';
+}
+function trDocDetail(d, r, ed){
+  if(!r) return `<div class="tr-empty">Chọn một test case.</div>`;
+  const sc = syncedCase(d,r), on='trDocEdit()';
+  const f = (k,v,span) => `<div ${span?`style="grid-column:span ${span}"`:''}><b>${k}</b><span>${v}</span></div>`;
+  return `<div class="tr-dh"><span class="sd" style="background:${trCol(sc?.run)}" title="${sc?sc.cid+' · '+trStName(sc.run):'Chưa đồng bộ sang Testcase'}"></span><span class="tr-id">${esc(r.tcid)}</span><div class="tr-dt" id="trDocTitle" contenteditable="${ed}" oninput="${on}" title="${esc(r.title)}">${esc(r.title)}</div>
+      ${ed?`<button class="tr-btn" title="Xoá ca này khỏi bản nháp" onclick="trDocDel()"><i data-lucide="trash-2"></i></button>`:''}</div>
+    <div class="tr-db" id="trDocBody">
+      <div class="tr-h4 nl" style="margin-top:2px">Test Labels</div>
+      <div><span class="tr-lb ds">DocStudio${r.code&&r.code!=='—'?' · '+esc(r.code):''}</span>${sc?.retest?'<span class="tr-lb re">Cần test lại</span>':''}${sc?.manual?'<span class="tr-lb man">Sửa tay</span>':''}</div>
+      <div class="tr-fb">${f('Type', ed?trSel('tdType',r.type,{list:TC_TYPES,on}):esc(r.type))}${f('Priority', ed?trSel('tdPri',r.pri,{list:PRIS,on}):esc(r.pri))}${f('Estimate','None')}${f('AI Automated Test','None')}
+        ${f('References', r.code&&r.code!=='—'?esc(r.code):'None')}${f('AI Priority','<span class="tr-up">● Unprioritized</span>')}${f('Automation Type','None')}${f('Template', d.tpl==='text'?'Text':'Steps')}
+        ${f('Section', esc(r.section||'—'), 2)}${f('Testcase', sc?`<span class="lk" onclick="openTestcase('${sc.folder||sc.suite}');caseDetail('${sc.cid}')">${sc.cid}</span>`:'Chưa đồng bộ', 2)}</div>
+      <div class="tr-h4">Preconditions</div><div class="tr-tx" data-f="pre" contenteditable="${ed}" oninput="${on}">${esc(r.pre||'')||(ed?'':'—')}</div>
+      ${trStepsHtml(d.tpl||'steps', r.steps, r.exp, ed, on)}
+      ${sc ? `<div class="tr-h4">Kết quả chạy gần nhất</div>${(sc.results||[]).slice(-1).map(x=>`<div class="tr-res"><div><span class="tr-stb" style="background:${trCol(x.st)}">${trStName(x.st)}</span><br>${x.at}<br>${esc(x.by)}</div><div><i>${esc(x.cmt||`This test was marked as '${trStName(x.st)}'.`)}</i></div></div>`).join('')||'<div class="tr-note">Chưa chạy.</div>'}`
+        : `<div class="tr-note">${ed?'Sửa trực tiếp các ô có nền vàng; bấm “Lưu nháp” để lưu. ':''}Kết quả chạy, nhãn, giao người test có ở module Testcase sau khi tài liệu được duyệt và đồng bộ.</div>`}
+    </div>`;
+}
+function trDocPick(key){ dSel=key; const d=curDoc(), ed=d.status==='draft'||d.status==='returned', rows=docRows(d);
+  document.getElementById('trDocList').innerHTML=trDocList(d,rows); document.getElementById('trDocDet').innerHTML=trDocDetail(d, rows.find(r=>r.key===key), ed); lucide.createIcons(); }
+function trDocEdit(){
+  const d=curDoc(), tr=docTr(dSel); if(!tr) return; const c=tr.children, root=document.getElementById('trDocBody');
+  const st=trReadSteps(root, d.tpl||'steps');
+  c[3].textContent=document.getElementById('trDocTitle').innerText.trim(); c[4].textContent=root.querySelector('[data-f=pre]').innerText.trim();
+  c[5].textContent=document.getElementById('tdPri').value; c[8].textContent=document.getElementById('tdType').value; c[6].innerHTML=st.steps; c[7].innerHTML=st.exp;
+  markDirty(); document.getElementById('trDocList').innerHTML=trDocList(d, docRows(d));
+}
+function trDocDel(){ const tr=docTr(dSel); if(!tr||!confirm('Xoá test case này khỏi bản nháp?')) return; tr.remove(); dSel=null; markDirty(); renderDrawer(); }
+function setTcView(v){ tcSyncPaper(); dTcView=v; renderDrawer(); }
 // Biên bản nghiệm thu lấy Số TC / Pass / Fail từ Test run của các ca đã đồng bộ
 function bbRow(f,i){
   const nr=f.children.filter(c=>c.st==='ok').length, cs=TCASES.filter(c=>c.folder===f.id && c.status!=='archived');
@@ -2066,7 +2371,8 @@ function seedApproved(){
 function seedTestcase(){
   const d = DOCLIST.find(x=>x.kind==='TC' && x.status==='approved'); if(!d) return;
   doSync(d.id, {silent:true, at:'10:30:02 22/12/2026'});
-  const cs = TCASES.filter(c=>c.docId===d.id); ['Pass','Pass','Pass','Fail'].forEach((r,i)=>{ if(cs[i]) cs[i].run=r; });
+  const cs = TCASES.filter(c=>c.docId===d.id); ['Pass','Pass','Pass','Fail'].forEach((r,i)=>{ if(cs[i]){ cs[i].run=r; cs[i].results=[{st:r, at:'22/12/2026 10:4'+i, by:'quidn', cmt:r==='Fail'?'Đơn giá theo 1.000 ký tự chưa làm tròn lên khi số ký tự lẻ (1.001 ký tự vẫn tính 1 đơn vị).':''}]; } });
+  cs.forEach((c,i)=>{ c.assignee='quidn'; if(i<4) c.labels=['Regression']; });
   if(cs[1]){ cs[1].title += ' (QA sửa tay)'; cs[1].manual = true; }
 }
 
