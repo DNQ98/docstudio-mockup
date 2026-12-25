@@ -55,6 +55,12 @@ Dùng chung cho module Testcase (`#testcase`) và test case vừa sinh trong dra
   - **Trái:** cây Bộ testcase → thư mục, có Subgroups. Tự ẩn khi màn hẹp hơn 1640px, mở lại bằng nút đầu thanh công cụ.
   - **Giữa:** thanh công cụ gồm *Sort: Section / Priority / ID*, *Filter* (Type, Priority, Result, Source), ô tìm, *Add Label*, *Assign To*, *Add Results*, *Remove / Restore* (lưu trữ, không xoá) và *Columns*. Ca được nhóm theo Section, mỗi nhóm có số ca và thanh tiến độ Passed / Failed / Blocked / Retest / Untested. Bảng gồm ô chọn, ID, Title, Result và Test Labels (DocStudio · mã quy tắc, Import, Cần test lại, Sửa tay, nhãn tự thêm).
   - **Phải:** panel chi tiết gồm chấm trạng thái, ID, tiêu đề, nút *Edit* (sửa tay và gắn cờ xung đột khi đồng bộ lại), Test Labels, ô thông tin (Type, Priority, Estimate, References, Template, Section, Assigned To, Bộ testcase), Preconditions, Steps và Expected Result. Dạng Text hiện 2 khối, dạng Steps hiện bảng mỗi bước 1 dòng. Có 3 tab *Results & Comments / History & Context / Defects* (Push defect giả lập) và các nút *Add Result*, *Pass & Next ▾* (Failed / Blocked / Retest & Next), *Assign To*.
+- **Thêm ca thủ công:**
+  - Cách mở: nút *Add Case* trên thanh công cụ, hoặc link *Add Case | Add Subsection* dưới mỗi section.
+  - Panel bên phải chuyển thành form: Title (bắt buộc), chọn Template Steps hoặc Text, Section, Type, Priority, Estimate, References, Assigned To, Preconditions, Steps và Expected Result.
+  - Nút *Add Test Case*, *Add & Next* (lưu rồi mở form trống cùng section) và *Cancel*.
+  - Ca tạo tay gắn nhãn *Tạo tay*, không bị ghi đè khi đồng bộ từ DocStudio.
+  - *Add Subsection* tạo section trống để thêm ca vào.
 - **Test case sinh trong DocStudio:** drawer mở rộng thành danh sách theo Section kèm panel chi tiết cùng kiểu.
   - **Khi bản nháp:** sửa trực tiếp Title, Type, Priority, Preconditions và từng bước (*+ Thêm bước*), thêm hoặc xoá ca. Thay đổi ghi vào bảng của tài liệu, nên đồng bộ và xuất .xlsx vẫn dùng chung dữ liệu.
   - **Khi đã đồng bộ:** hiện mã ca bên Testcase cùng kết quả chạy gần nhất.

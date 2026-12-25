@@ -478,6 +478,17 @@
   .tr-vsw button{background:none;border:0;color:var(--muted);padding:6px 12px;cursor:pointer;font-size:12.5px;display:flex;gap:6px;align-items:center}
   .tr-vsw button.on{background:#e6ebf4;color:#0f1729;font-weight:600}
   .tr-vsw svg{width:14px;height:14px}
+  .tr-lb.new{background:#e3eefb;color:#1d5fa8}
+  .tr-add{padding:8px 4px 0;font-size:13px;color:var(--tm)}.tr-add .lk{text-decoration:underline}
+  .tr-none{background:var(--tb);border:1px solid var(--tl);border-top:0;padding:12px;color:var(--tm);font-size:13px}
+  .tr-lbl{display:block;font-weight:600;font-size:13px;margin-bottom:6px}
+  .tr-in{width:100%;border:1px solid var(--tl);border-radius:4px;padding:7px 9px;font-size:13.5px;color:var(--tt);background:#fff;box-sizing:border-box}
+  .tr-in:focus{outline:2px solid #9cc0ea;border-color:#2f6fb7}.tr-in.sm{padding:3px 6px;font-size:12.5px;margin-top:2px}
+  .tr-new .tr-fb select{width:100%;margin-top:2px}
+  .tr-tpl{display:flex;align-items:center;gap:6px;margin-top:14px;font-size:13px}.tr-tpl span{font-weight:600;margin-right:4px}
+  .tr-tpl button{border:1px solid var(--tl);background:#fff;color:var(--tt);border-radius:4px;padding:4px 10px;cursor:pointer;font-size:12.5px}
+  .tr-tpl button.on{background:var(--tn);border-color:var(--tn);color:#fff}
+  .tr-new .tr-tx[data-f=pre]:empty::before{content:'Điều kiện trước khi test (tuỳ chọn)';color:#9aa5b1}
   .drawer.wide{width:min(1440px,96vw)}
   .dbody.trb{display:flex;flex-direction:column;padding:16px 18px}
   .dbody.trb .tr{flex:1}
@@ -2108,6 +2119,7 @@ function trLabels(c){
   const L=(c.labels||[]).map(l=>`<span class="tr-lb">${esc(l)}</span>`);
   if(c.src==='docstudio') L.unshift(`<span class="tr-lb ds">DocStudio${c.code&&c.code!=='—'?' · '+esc(c.code):''}</span>`);
   if(c.src==='import') L.unshift('<span class="tr-lb">Import</span>');
+  if(c.src==='manual') L.unshift('<span class="tr-lb new">Tạo tay</span>');
   if(c.retest) L.push('<span class="tr-lb re">Cần test lại</span>');
   if(c.manual) L.push('<span class="tr-lb man">Sửa tay</span>');
   return L.join('');
@@ -2150,6 +2162,9 @@ function trModule(){
   if(tcView.sort==='priority') list.sort((a,b)=>(PRI_ORD[a.pri]??9)-(PRI_ORD[b.pri]??9));
   if(tcView.sort==='id') list.sort((a,b)=>a.cid.localeCompare(b.cid,undefined,{numeric:true}));
   const groups = trGroups(list, c=>c.suite+'|'+secName(c), c=>secName(c));
+  if(tcView.st!=='archived' && !q) TCSECS.filter(s=>(tcView.suite==='all'||s.suite===tcView.suite) && (!tcView.folder||s.folder===tcView.folder) && !groups.some(g=>g.key===s.suite+'|'+s.name))
+    .forEach(s=>groups.push({key:s.suite+'|'+s.name, label:s.name, items:[], suite:s.suite, folder:s.folder, parent:s.parent}));
+  groups.sort((a,b)=>a.label.localeCompare(b.label,'vi',{numeric:true})); trGrpLast = groups;
   tcLast = groups.flatMap(g=>g.items);
   if(tcView.sel && !tcLast.some(c=>c.cid===tcView.sel)) tcView.sel=null;
   if(tcView.sel===null && tcLast.length) tcView.sel = tcLast[0].cid;
@@ -2164,7 +2179,7 @@ function trModule(){
   const fs = [['type','Type'],['pri','Priority'],['run','Result'],['src','Source']].filter(([k])=>tcView[k]!=='all').map(([,l])=>l);
   const arch = tcView.st==='archived', C = tcView.cols;
   const cols = `<col style="width:34px"><col style="width:78px"><col>${C.type?'<col style="width:96px">':''}${C.pri?'<col style="width:86px">':''}${C.run?'<col style="width:104px">':''}${C.asg?'<col style="width:100px">':''}<col style="width:170px"><col style="width:34px">`;
-  const th = (g) => `<tr><th class="ch"><input type="checkbox" ${g.items.every(c=>trChk.has(c.cid))?'checked':''} onchange="trChkAll('${g.key.replace(/'/g,"\\'")}',this.checked)"></th><th>ID</th><th>Title</th>${C.type?'<th>Type</th>':''}${C.pri?'<th>Priority</th>':''}${C.run?'<th>Result</th>':''}${C.asg?'<th>Assigned To</th>':''}<th>Test Labels</th><th class="go"><i data-lucide="columns-3" style="cursor:pointer" onclick="trColumns()"></i></th></tr>`;
+  const th = (g) => `<tr><th class="ch"><input type="checkbox" ${g.items.length&&g.items.every(c=>trChk.has(c.cid))?'checked':''} onchange="trChkAll('${g.key.replace(/'/g,"\\'")}',this.checked)"></th><th>ID</th><th>Title</th>${C.type?'<th>Type</th>':''}${C.pri?'<th>Priority</th>':''}${C.run?'<th>Result</th>':''}${C.asg?'<th>Assigned To</th>':''}<th>Test Labels</th><th class="go"><i data-lucide="columns-3" style="cursor:pointer" onclick="trColumns()"></i></th></tr>`;
   const row = c => { const on=c.cid===tcView.sel; return `<tr class="r ${on?'sel':''}" onclick="trPick('${c.cid}')"><td class="ch" onclick="event.stopPropagation()"><input type="checkbox" ${trChk.has(c.cid)?'checked':''} onchange="trTick('${c.cid}',this.checked)"></td><td>${c.cid}</td><td class="ti" title="${esc(c.title)}">${esc(c.title)}</td>${C.type?`<td>${c.type}</td>`:''}${C.pri?`<td>${c.pri}</td>`:''}${C.run?`<td><span class="tr-dot" style="background:${trCol(c.run)}"></span>${trStName(c.run)}</td>`:''}${C.asg?`<td>${esc(c.assignee||'—')}</td>`:''}<td class="lb">${trLabels(c)}</td><td class="go">${on?'‹':'›'}</td></tr>`; };
   const sel = TCASES.find(c=>c.cid===tcView.sel);
   return `<div class="tr ${tcView.tree?'':'notree'}">
@@ -2182,17 +2197,19 @@ function trModule(){
         <button class="it" onclick="trFilter()">Filter: <u>${fs.length?fs.join(', '):'None'}</u></button>
         <input id="tcQ" placeholder="Tìm C123, tiêu đề, R8, nhãn…" value="${esc(tcView.q)}">
       </div><span style="flex:1"></span><div class="grp">
-        <button class="it" onclick="trBulk('label')"><i data-lucide="plus"></i>Add Label</button>
+        ${arch?'':`<button class="it" onclick="trAddCase()"><i data-lucide="plus"></i>Add Case</button>`}
+        <button class="it" onclick="trBulk('label')"><i data-lucide="tag"></i>Add Label</button>
         <button class="it" onclick="trBulk('assign')"><i data-lucide="user-plus"></i>Assign To</button>
         <button class="it" onclick="trBulk('result')"><i data-lucide="plus"></i>Add Results</button>
         <button class="it" onclick="trBulk('${arch?'restore':'remove'}')"><i data-lucide="${arch?'archive-restore':'circle-x'}"></i>${arch?'Restore':'Remove'}</button>
         <button class="it" onclick="trColumns()"><i data-lucide="columns-3"></i>Columns</button>
       </div></div>
-      <div class="tr-list">${groups.map(g=>`<div class="tr-sec"><div class="tr-sech">${esc(g.label)} <span class="tr-ct">${g.items.length}</span>${trPb(g.items)}${tcView.suite==='all'&&suites.length>1?`<span class="tr-sub2">${esc(KIDX[g.items[0].suite]?.name||'')}</span>`:''}</div>
-        <table class="tr-t"><colgroup>${cols}</colgroup>${th(g)}${g.items.map(row).join('')}</table></div>`).join('')
+      <div class="tr-list">${groups.map((g,gi)=>`<div class="tr-sec"><div class="tr-sech">${esc(g.label)} <span class="tr-ct">${g.items.length}</span>${trPb(g.items)}${tcView.suite==='all'&&suites.length>1?`<span class="tr-sub2">${esc(KIDX[g.items[0].suite]?.name||'')}</span>`:''}</div>
+        <table class="tr-t"><colgroup>${cols}</colgroup>${th(g)}${g.items.map(row).join('')}</table>${g.items.length?'':'<div class="tr-none">Section trống – chưa có test case.</div>'}
+        ${arch?'':`<div class="tr-add"><span class="lk" onclick="trAddCase(${gi})">Add Case</span> | <span class="lk" onclick="trAddSub(${gi})">Add Subsection</span></div>`}</div>`).join('')
         || `<div class="tr-empty"><i data-lucide="clipboard-check" style="width:28px;height:28px"></i><br><br>${TCASES.length?'Không có test case khớp bộ lọc.':'Chưa có test case. Sinh và duyệt Test case trong DocStudio rồi bấm “Đồng bộ sang Testcase”, hoặc Import file.'}</div>`}</div>
     </div>
-    ${trDetail(sel)}
+    ${tcNew?trNewForm():trDetail(sel)}
   </div>`;
 }
 function trDetail(c){
@@ -2235,7 +2252,7 @@ function trDetail(c){
     </div></div>`;
 }
 function trScope(s,f){ tcView.suite=s; tcView.folder=f||null; tcView.sel=null; trChk.clear(); renderTc(); }
-function trPick(cid){ tcView.sel=cid; if(tcView.edit&&tcView.edit!==cid) tcView.edit=null; renderTc(); }
+function trPick(cid){ tcNew=null; tcView.sel=cid; if(tcView.edit&&tcView.edit!==cid) tcView.edit=null; renderTc(); }
 function trTick(cid,on){ on?trChk.add(cid):trChk.delete(cid); }
 function trChkAll(key,on){ tcLast.filter(c=>c.suite+'|'+secName(c)===key).forEach(c=>on?trChk.add(c.cid):trChk.delete(c.cid)); renderTc(); }
 function trSort(){ const o=['section','priority','id']; tcView.sort=o[(o.indexOf(tcView.sort)+1)%3]; renderTc(); }
@@ -2285,6 +2302,75 @@ function trSaveEdit(cid){
   Object.assign(c, {title:t, pre:root.querySelector('[data-f=pre]').innerText.trim(), type:document.getElementById('trType').value, pri:document.getElementById('trPri').value, steps:st.steps, exp:st.exp, updated:nowTs()});
   if(c.src==='docstudio') c.manual=true;
   TCLOG.unshift({at:nowTs(), txt:`Sửa tay ${cid}: ${t}`}); tcView.edit=null; renderTc(); toast(c.src==='docstudio'?'Đã lưu – ca gắn nhãn Sửa tay, lần đồng bộ sau sẽ báo xung đột thay vì ghi đè':'Đã lưu test case');
+}
+// ---------- Thêm test case thủ công (Add Case / Add Subsection) ----------
+let tcNew = null, TCSECS = [], trGrpLast = [];
+const trSecsOf = suite => [...new Set([...TCASES.filter(c=>c.suite===suite && c.status!=='archived').map(secName), ...TCSECS.filter(s=>s.suite===suite).map(s=>s.name)])].sort((a,b)=>a.localeCompare(b,'vi',{numeric:true}));
+function trGrpMeta(g){ const c=g.items[0]; return c ? {suite:c.suite, folder:c.folder, section:g.label} : {suite:g.suite, folder:g.folder, section:g.label}; }
+function trAddCase(i){
+  const m = i===undefined ? (()=>{ const c=TCASES.find(x=>x.cid===tcView.sel) || tcLast[0]; return c ? {suite:c.suite, folder:c.folder, section:secName(c)} : null; })() : trGrpMeta(trGrpLast[i]);
+  if(!m){ toast('Chưa có bộ testcase – hãy Import hoặc đồng bộ từ DocStudio trước'); return; }
+  tcNew = {...m, tpl:'steps', title:'', pre:'', steps:'', exp:'', type:'Functional', pri:'Medium', est:'', ref:'', asg:'quidn'}; tcView.edit=null; renderTc();
+  setTimeout(()=>document.getElementById('tnTitle')?.focus(), 0);
+}
+function trAddSub(i){
+  const m = trGrpMeta(trGrpLast[i]);
+  openModal('Add Subsection', `<p class="muted" style="margin-top:0;font-size:13px">Bộ <b>${esc(KIDX[m.suite]?.name||'')}</b> · nằm dưới section <b>${esc(m.section)}</b></p>
+    <label style="display:block;font-size:13px;margin-bottom:6px">Tên section *</label><input id="tnSecName" class="input" style="width:100%" placeholder="VD: ${esc(m.section.replace(/^(\d+).*/,'$1'))}.1 - Đăng nhập bằng Google">
+    <div style="margin-top:14px;display:flex;gap:8px"><button class="btn green" onclick="trAddSubOk(${i})"><i data-lucide="check"></i>Add Section</button><button class="btn ghost" onclick="closeModal()">Huỷ</button></div>`);
+  lucide.createIcons(); setTimeout(()=>document.getElementById('tnSecName').focus(),0);
+}
+function trAddSubOk(i){
+  const m=trGrpMeta(trGrpLast[i]), n=document.getElementById('tnSecName').value.trim();
+  if(!n){ toast('Nhập tên section'); return; }
+  if(trSecsOf(m.suite).includes(n)){ toast('Section đã tồn tại trong bộ này'); return; }
+  TCSECS.push({suite:m.suite, folder:m.folder, name:n, parent:m.section}); TCLOG.unshift({at:nowTs(), txt:`Thêm section “${n}” dưới “${m.section}”`});
+  closeModal(); renderTc(); toast('Đã thêm section – bấm Add Case để thêm ca vào');
+}
+function trNewKeep(){
+  const root=document.getElementById('trNew'); if(!root||!tcNew) return;
+  const v=id=>document.getElementById(id).value, st=trReadSteps(root, tcNew.tpl);
+  Object.assign(tcNew, {title:v('tnTitle').trim(), section:v('tnSec'), type:v('tnType'), pri:v('tnPri'), est:v('tnEst').trim(), ref:v('tnRef').trim(), asg:v('tnAsg'),
+    pre:root.querySelector('[data-f=pre]').innerText.trim(), steps:st.steps, exp:st.exp});
+}
+function trNewTpl(t){ trNewKeep(); tcNew.tpl=t; renderTc(); }
+function trNewCancel(){ tcNew=null; renderTc(); }
+function trNewForm(){
+  const n=tcNew, f=(k,v,span)=>`<div ${span?`style="grid-column:span ${span}"`:''}><b>${k}</b>${v}</div>`;
+  const sel=(id,val,list)=>`<select id="${id}">${list.map(o=>`<option ${o===val?'selected':''}>${esc(o)}</option>`).join('')}</select>`;
+  return `<div class="tr-det tr-new" id="trNew">
+    <div class="tr-dh"><span class="tr-id" style="background:#2e4a6b">Mới</span><div class="tr-dt">Thêm test case</div><button class="tr-x" title="Huỷ" onclick="trNewCancel()">×</button></div>
+    <div class="tr-db">
+      <label class="tr-lbl">Title <span style="color:#c0392b">*</span></label>
+      <input id="tnTitle" class="tr-in" value="${esc(n.title)}" placeholder="VD: Đăng nhập thành công bằng Email và mật khẩu đúng">
+      <div class="tr-tpl"><span>Template</span>${['steps','text'].map(t=>`<button class="${n.tpl===t?'on':''}" onclick="trNewTpl('${t}')">${t==='steps'?'Test Case (Steps)':'Test Case (Text)'}</button>`).join('')}</div>
+      <div class="tr-fb">
+        ${f('Section', sel('tnSec', n.section, trSecsOf(n.suite)), 2)}${f('Type', sel('tnType', n.type, TC_TYPES))}
+        ${f('Priority', sel('tnPri', n.pri, PRIS))}${f('Estimate', `<input id="tnEst" class="tr-in sm" value="${esc(n.est)}" placeholder="30s, 5m">`)}${f('References', `<input id="tnRef" class="tr-in sm" value="${esc(n.ref)}" placeholder="AC1, OMI-123">`)}
+        ${f('Assigned To', sel('tnAsg', n.asg, ['quidn','Chưa giao']))}${f('Bộ testcase', `<span>${esc(KIDX[n.suite]?.name||'')}</span>`, 2)}
+      </div>
+      <div class="tr-h4">Preconditions</div><div class="tr-tx" data-f="pre" contenteditable="true">${esc(n.pre)}</div>
+      ${trStepsHtml(n.tpl, n.steps, n.exp, true)}
+      <div class="tr-note">${n.tpl==='text'?'Dạng Text: mỗi dòng 1 bước, hệ thống tự đánh số 1., 2.… Expected Result là 1 kết quả chung cho cả ca.':'Dạng Steps: mỗi bước có Expected Result riêng; bấm “+ Thêm bước” để thêm dòng.'} Ca tạo tay gắn nhãn <b>Tạo tay</b>, không bị ghi đè khi đồng bộ từ DocStudio.</div>
+    </div>
+    <div class="tr-df">
+      <button class="tr-btn dk" onclick="trNewSave(false)"><i data-lucide="check"></i>Add Test Case</button>
+      <button class="tr-btn dk" onclick="trNewSave(true)"><i data-lucide="plus"></i>Add &amp; Next</button>
+      <button class="tr-btn" onclick="trNewCancel()">Cancel</button>
+    </div></div>`;
+}
+function trNewSave(next){
+  trNewKeep(); const n=tcNew;
+  if(!n.title){ toast('Title không được trống'); document.getElementById('tnTitle').focus(); return; }
+  if(!txt(n.steps) && !txt(n.exp)){ toast('Nhập ít nhất 1 bước hoặc Expected Result'); return; }
+  if(n.tpl==='text') n.steps = lines(n.steps).map((x,i)=>`${i+1}. ${esc(unNum(x))}`).join('<br>');
+  const folder = TCASES.find(c=>c.suite===n.suite && secName(c)===n.section)?.folder ?? TCSECS.find(s=>s.suite===n.suite && s.name===n.section)?.folder ?? n.folder;
+  const c = {cid:'C'+(++cSeq), key:'manual|'+Date.now(), src:'manual', status:'active', run:null, manual:false, retest:null, tpl:n.tpl, title:n.title, pre:n.pre, section:n.section,
+    type:n.type, pri:n.pri, steps:n.steps, exp:n.exp, code:n.ref||'—', estimate:n.est, suite:n.suite, folder, ver:'—', updated:nowTs(), assignee:n.asg==='Chưa giao'?null:n.asg, labels:[], results:[]};
+  TCASES.push(c); TCLOG.unshift({at:nowTs(), txt:`Thêm tay ${c.cid}: ${c.title}`});
+  tcNew = next ? {...n, title:'', pre:'', steps:'', exp:'', est:'', ref:''} : null; if(!next) tcView.sel=c.cid;
+  renderTc(); renderDocs(); toast(`Đã thêm ${c.cid}${next?' – nhập ca tiếp theo':''}`);
+  if(next) setTimeout(()=>document.getElementById('tnTitle')?.focus(), 0);
 }
 function trPushDefect(cid, i){ const c=TCASES.find(x=>x.cid===cid); c.results[i].def='OMI-'+(4200+Math.floor(Math.random()*90)); renderTc(); toast('Đã tạo defect '+c.results[i].def+' (mô phỏng)'); }
 function caseDetail(cid){ tcView.tab='tc'; tcView.sel=cid; renderTc(); }
