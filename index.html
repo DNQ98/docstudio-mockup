@@ -524,6 +524,18 @@
   .tr-btn.rf-no{color:#c0392b;border-color:#c0392b}
   .rp-q{font-size:13px;margin-bottom:10px}.rp-list{max-height:52vh;overflow:auto;border:1px solid var(--line2);border-radius:10px;padding:10px 12px}
   .rp-sec{margin-bottom:12px}.rp-row{margin:6px 0 0 24px;font-size:13px}.rp-row .mono{margin-right:6px;color:var(--muted)}
+  .tr.rd{grid-template-columns:270px minmax(0,1fr) 420px;height:auto;min-height:700px}.tr.rd.nodet{grid-template-columns:270px minmax(0,1fr)}
+  .rd .tr-side{padding:16px}.rd-meta{font-size:13px;line-height:1.7;margin-bottom:14px}
+  .rd-tree{border:1px solid var(--tl);border-radius:4px;padding-bottom:8px}
+  .rd-top{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--tl);padding-bottom:10px}.rd-top h3{margin:0;font-size:17px;color:var(--tt)}
+  .rd-acts{display:flex;gap:6px}
+  .rd-sum{display:grid;grid-template-columns:1.4fr 1fr;gap:14px;margin:14px 0}
+  .rd-card{background:var(--tb);border:1px solid var(--tl);border-radius:4px;padding:18px}
+  .rd-chart{display:flex;align-items:center;justify-content:center;gap:36px}.tr svg.rd-pie{width:150px;height:150px;flex-shrink:0}
+  .rd-leg{display:grid;gap:10px}.rd-leg>div{display:flex;gap:10px;align-items:flex-start}.rd-leg b{display:block;font-size:13.5px}.rd-leg small{color:var(--tm);font-size:12px}
+  .rd-pct{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}.rd-pct b{font-size:38px;line-height:1;font-weight:500}.rd-pct span{font-size:22px;margin-bottom:10px}.rd-pct small{font-size:13px}
+  .rd-bar{border:1px solid var(--tl);border-radius:4px}.rd-f{border:0;background:none;color:var(--tk);font-size:13.5px;cursor:pointer;padding:0}
+  select.rd-st{border:0;border-radius:99px;padding:3px 8px;font-size:12.5px;font-weight:600;cursor:pointer;outline:1px solid var(--tl)}
   .drawer.wide{width:min(1440px,96vw)}
   .dbody.trb{display:flex;flex-direction:column;padding:16px 18px}
   .dbody.trb .tr{flex:1}
@@ -2425,9 +2437,10 @@ let RUNS = [
 ].map(([name,date,ms,plan,c,done],i)=>({id:'R'+(201+i), name, date, ms, plan, by:'Tester VIHAT', cnt:{Pass:c[0],Fail:c[1],Blocked:c[2],Retest:c[3],Untested:c[4]}, done:!!done}));
 let rnView = {group:'day', order:'date', sel:new Set(), showDone:false};
 // Run "sống" gắn với module Testcase: số liệu lấy từ kết quả chạy của các ca đang dùng
+const LIVE = {id:'R301', name:'Sprint S116 – Bảng giá Text to Speech (DocStudio)', date:'2026-12-22', ms:'Sprint 116', plan:null, by:'quidn', cnt:null, done:false, live:true, refs:'OMI-4231'};
 function runLive(){
   const A=activeCases(), cnt={Pass:0,Fail:0,Blocked:0,Retest:0,Untested:0}; A.forEach(c=>cnt[c.run||'Untested']++);
-  return {id:'R301', name:'Sprint S116 – Bảng giá Text to Speech (DocStudio)', date:'2026-12-22', ms:'Sprint 116', plan:null, by:'quidn', cnt, done:false, live:true};
+  LIVE.cnt = cnt; return LIVE;
 }
 function runPb(cnt){
   const tot=Object.values(cnt).reduce((a,b)=>a+b,0)||1, K=['Pass','Retest','Blocked','Fail'];
@@ -2436,6 +2449,7 @@ function runPb(cnt){
 const runPct = cnt => { const tot=Object.values(cnt).reduce((a,b)=>a+b,0); return tot?Math.round(cnt.Pass/tot*100):0; };
 function tcRuns(){
   if(rnForm) return rnFormHtml();
+  if(rdView) return rdHtml();
   const all=[runLive(), ...RUNS], open=all.filter(r=>!r.done), done=all.filter(r=>r.done);
   const sortR = L => L.slice().sort(rnView.order==='name' ? (a,b)=>a.name.localeCompare(b.name,'vi',{numeric:true}) : (a,b)=>b.date.localeCompare(a.date));
   const gkey = r => rnView.group==='day' ? r.date : rnView.group==='ms' ? r.ms : r.by;
@@ -2468,7 +2482,7 @@ function rnTick(id,on){ on?rnView.sel.add(id):rnView.sel.delete(id); renderTc();
 function rnAll(on){ rnView.sel.clear(); if(on) [runLive(),...RUNS].filter(r=>!r.done).forEach(r=>rnView.sel.add(r.id)); renderTc(); }
 function rnClose(){ const ids=[...rnView.sel]; if(ids.includes('R301')){ toast('Run liên kết Testcase là run demo – không đóng được'); ids.splice(ids.indexOf('R301'),1); }
   RUNS.filter(r=>ids.includes(r.id)).forEach(r=>r.done=true); rnView.sel.clear(); if(ids.length) TCLOG.unshift({at:nowTs(), txt:`Đóng ${ids.length} test run: ${ids.join(', ')}`}); renderTc(); if(ids.length) toast(`Đã đóng ${ids.length} test run`); }
-function rnOpen(id){ if(id==='R301'){ tcView.tab='tc'; renderTc(); toast('Mở Tests & Results của run – bấm Pass & Next để ghi kết quả'); return; } toast('Mockup: chi tiết run dùng chung giao diện Tests & Results của tab Testcase'); }
+function rnOpen(id){ rdView={id, sel:null, sec:null, chk:new Set(), st:'all', sub:true}; renderTc(); }
 function rnEdit(id){ const r=[runLive(),...RUNS].find(x=>x.id===id); if(r.live){ toast('Run liên kết Testcase – đổi tên ở Thiết lập'); return; } const n=prompt('Tên test run', r.name); if(n&&n.trim()){ r.name=n.trim(); renderTc(); } }
 // Trang Add Test Run / Add Test Plan – chỉ dùng "Select specific test cases"
 let rnForm = null, rnPick = null;
@@ -2534,6 +2548,131 @@ function rnFormOk(){
   TCLOG.unshift({at:nowTs(), txt:`Tạo ${P?'test plan':'test run'} “${name}” (${n} ca${f.refs?', ref '+f.refs:''})`});
   rnForm=null; rnView.group='day'; rnView.order='date'; renderTc(); toast(`Đã tạo ${P?'test plan '+k+' run':'test run'} – ${n} ca Untested`);
 }
+// ---------- Chi tiết test run: Tests & Results ----------
+let rdView = null;   // {id, sel, sec, chk:Set, st:'all', sub:true}
+const RD_ST = ['Pass','Blocked','Retest','Fail'];
+const rdAll = () => [runLive(), ...RUNS];
+const rdRun = () => rdAll().find(r=>r.id===rdView.id);
+function rdTests(r){
+  const A=activeCases();
+  if(r.live) return A.map(c=>({tid:'T'+(390000+parseInt(c.cid.slice(1))), cid:c.cid, asg:c.assignee||r.by, hist:(c.results||[])}));
+  if(!r.tests){
+    const ids = r.cases ? r.cases.filter(id=>A.some(c=>c.cid===id)) : A.map(c=>c.cid), tot=Object.values(r.cnt).reduce((a,b)=>a+b,0)||1, pool=[];
+    if(!r.cases) ['Pass','Fail','Blocked','Retest'].forEach(k=>{ for(let i=0;i<Math.round(r.cnt[k]/tot*ids.length);i++) pool.push(k); });
+    r.tests = ids.map((cid,i)=>({tid:'T'+(383000+parseInt(r.id.slice(1))*10+i), cid, asg:r.by, st:pool[i]||null, hist: pool[i]?[{st:pool[i], at:runDay(r.date), by:r.by, cmt:''}]:[]}));
+    rdCount(r);
+  }
+  return r.tests;
+}
+const rdCase = t => TCASES.find(c=>c.cid===t.cid);
+const rdSt = (r,t) => r.live ? (rdCase(t).run||null) : t.st;
+function rdCount(r){ if(r.live) return; const cnt={Pass:0,Fail:0,Blocked:0,Retest:0,Untested:0}; r.tests.forEach(t=>cnt[t.st||'Untested']++); r.cnt=cnt; }
+function rdSet(r,t,st,cmt){
+  const c=rdCase(t);
+  if(r.live){ if(st) trRecord(c, st, cmt); else c.run=null; }
+  else { t.st=st||null; if(st) t.hist.push({st, at:trNow(), by:'quidn', cmt:cmt||''}); rdCount(r); }
+}
+function rdPie(cnt){
+  const tot=Object.values(cnt).reduce((a,b)=>a+b,0)||1, K=[['Pass','#4caf50'],['Blocked','#6b7480'],['Retest','#f0a020'],['Fail','#e5484d'],['Untested','#a3abb5']];
+  let acc=0; const C=2*Math.PI*40;
+  return `<svg viewBox="0 0 100 100" class="rd-pie"><g transform="rotate(-90 50 50)">${K.map(([k,col])=>{ const v=cnt[k]/tot*C, s=`<circle r="40" cx="50" cy="50" fill="none" stroke="${col}" stroke-width="20" stroke-dasharray="${v} ${C-v}" stroke-dashoffset="${-acc}"/>`; acc+=v; return cnt[k]?s:''; }).join('')}</g></svg>`;
+}
+function rdHtml(){
+  const r=rdRun(); if(!r){ rdView=null; return tcRuns(); }
+  const T=rdTests(r), cnt=r.live?runLive().cnt:r.cnt, tot=T.length||1, unt=cnt.Untested;
+  const secOf = t => secName(rdCase(t)), suiteOf = t => rdCase(t).suite;
+  const vis = T.filter(t=>(!rdView.sec || secOf(t)===rdView.sec) && (rdView.st==='all' || (rdView.st==='Untested' ? !rdSt(r,t) : rdSt(r,t)===rdView.st)));
+  const G = trGroups(vis, t=>secOf(t), t=>secOf(t));
+  const secs = trGroups(T, t=>suiteOf(t)+'|'+secOf(t), t=>secOf(t));
+  const suites=[...new Set(T.map(suiteOf))];
+  const sel = T.find(t=>t.tid===rdView.sel);
+  const pill = t => { const s=rdSt(r,t); return `<select class="rd-st" style="background:${s?TR_ST[s][1]:'#fff'};color:${s?'#fff':'var(--tt)'}" onclick="event.stopPropagation()" onchange="rdQuick('${t.tid}',this.value)">${['',...RD_ST].map(k=>`<option value="${k}" ${k===(s||'')?'selected':''}>${k?TR_ST[k][0]:'Untested'}</option>`).join('')}</select>`; };
+  const row = t => { const c=rdCase(t), on=t.tid===rdView.sel; return `<tr class="r ${on?'sel':''}" onclick="rdPick('${t.tid}')"><td class="ch" onclick="event.stopPropagation()"><input type="checkbox" ${rdView.chk.has(t.tid)?'checked':''} onchange="rdTick('${t.tid}',this.checked)"></td><td title="Case ${c.cid}">${t.tid}</td><td class="ti" title="${esc(c.title)}">${esc(c.title)}</td>${sel?'':`<td class="lb">${trLabels(c)}</td><td>${esc(t.asg||'')}</td>`}<td>${pill(t)}</td><td class="go">${on?'‹':'›'}</td></tr>`; };
+  const n=rdView.chk.size;
+  return `<div class="tr rd ${sel?'':'nodet'}">
+    <div class="tr-side">
+      <div class="lk" style="font-size:13px;margin-bottom:12px" onclick="rdView=null;renderTc()">‹ Test Runs &amp; Results</div>
+      <div class="rd-meta">Tạo bởi <b>${esc(r.by)}</b> ngày ${runDay(r.date)}.<br>Milestone: ${esc(r.ms)}${r.plan?`<br>Test plan: ${esc(r.plan)}`:''}<br>References: ${r.refs?esc(r.refs):'<span style="color:var(--tm)">—</span>'}${r.end?`<br>Kết thúc dự kiến: ${r.end}`:''}${r.files&&r.files.length?`<br>Đính kèm: ${r.files.map(esc).join(', ')}`:''}</div>
+      <div class="rd-tree"><div class="tr-sh" style="padding:8px 10px">Test Runs</div>
+        <div class="tr-sub" style="padding:8px 10px 4px" onclick="rdView.sub=!rdView.sub;renderTc()">Subgroups <span style="font-size:10px">${rdView.sub?'▾':'▸'}</span></div>
+        <div class="tr-node ${!rdView.sec?'sel':''}" onclick="rdView.sec=null;renderTc()"><span class="car">▾</span><i data-lucide="folder"></i><span class="nm">${esc(r.name)}</span><span class="n">${T.length}</span></div>
+        ${rdView.sub?suites.map(s=>`<div class="tr-node l1"><span class="car">▾</span><i data-lucide="folder"></i><span class="nm">${esc(KIDX[s]?.name||'')}</span></div>`+secs.filter(g=>g.key.startsWith(s+'|')).map(g=>`<div class="tr-node l2 ${rdView.sec===g.label?'sel':''}" onclick="rdView.sec='${g.label.replace(/'/g,"\\'")}';renderTc()"><span class="car"></span><i data-lucide="folder"></i><span class="nm" title="${esc(g.label)}">${esc(g.label)}</span><span class="n">${g.items.length}</span></div>`).join('')).join(''):''}
+      </div>
+    </div>
+    <div class="rn-main rd-main">
+      <div class="rd-top"><span class="tr-id">${r.id}</span><h3>${esc(r.name)}</h3>${r.live?'<span class="tr-lb ds">Liên kết Testcase</span>':''}${r.done?'<span class="tr-lb">Completed</span>':''}<span style="flex:1"></span>
+        <div class="rd-acts">${r.done?'':`<button class="tr-btn" onclick="rdClose()"><i data-lucide="check-circle-2" style="color:#2e8540"></i>Close</button>`}<button class="tr-btn" onclick="rdExport()"><i data-lucide="download"></i>CSV</button><button class="tr-btn" onclick="rdRerun()"><i data-lucide="rotate-ccw"></i>Rerun</button>${r.done?'':`<button class="tr-btn" onclick="rnEdit('${r.id}')"><i data-lucide="pencil"></i>Edit</button>`}</div></div>
+      <div class="rd-sum">
+        <div class="rd-card rd-chart">${rdPie(cnt)}<div class="rd-leg">${RD_ST.map(k=>`<div><span class="tr-dot" style="background:${TR_ST[k][1]};width:14px;height:14px"></span><div><b>${cnt[k]} ${TR_ST[k][0]}</b><small>${Math.round(cnt[k]/tot*100)}% set to ${TR_ST[k][0]}</small></div></div>`).join('')}</div></div>
+        <div class="rd-card rd-pct"><b>${runPct(cnt)}%</b><span>passed</span><small>${unt} / ${T.length} untested (${Math.round(unt/tot*100)}%).</small></div>
+      </div>
+      <div class="tr-bar0 rd-bar"><div class="grp">
+        <button class="it" onclick="toast('Sắp xếp theo Section')">Sort: <u>Section</u> <span style="font-size:10px">▴</span></button>
+        <span class="it" style="cursor:default">Filter: <select class="rd-f" onchange="rdView.st=this.value;renderTc()">${[['all','None'],['Untested','Untested'],...RD_ST.map(k=>[k,TR_ST[k][0]])].map(([v,l])=>`<option value="${v}" ${rdView.st===v?'selected':''}>${l}</option>`).join('')}</select></span>
+      </div><span style="flex:1"></span><div class="grp">
+        <button class="it" ${n?'':'disabled'} onclick="rdBulk('label')"><i data-lucide="tag"></i>Add Label</button>
+        <button class="it" ${n?'':'disabled'} onclick="rdBulk('assign')"><i data-lucide="user-plus"></i>Assign To</button>
+        <button class="it" ${n?'':'disabled'} onclick="rdBulk('result')"><i data-lucide="plus"></i>Add Results</button>
+        <button class="it" ${n&&!r.live?'':'disabled'} onclick="rdBulk('remove')"><i data-lucide="circle-x"></i>Remove</button>
+      </div></div>
+      ${G.map(g=>`<div class="tr-sec"><div class="tr-sech">${esc(g.label)} <span class="tr-ct">${g.items.length}</span>${runPb(g.items.reduce((m,t)=>(m[rdSt(r,t)||'Untested']++,m),{Pass:0,Fail:0,Blocked:0,Retest:0,Untested:0}))}</div>
+        <table class="tr-t"><colgroup><col style="width:34px"><col style="width:84px"><col>${sel?'':'<col style="width:180px"><col style="width:110px">'}<col style="width:118px"><col style="width:30px"></colgroup>
+        <tr><th class="ch"><input type="checkbox" ${g.items.every(t=>rdView.chk.has(t.tid))?'checked':''} onchange="rdChkSec(${JSON.stringify(g.items.map(t=>t.tid)).replace(/"/g,"'")},this.checked)"></th><th>ID</th><th>Title</th>${sel?'':'<th>Test Labels</th><th>Assigned To</th>'}<th>Status</th><th class="go"></th></tr>
+        ${g.items.map(row).join('')}</table></div>`).join('') || '<div class="tr-empty">Không có test khớp bộ lọc.</div>'}
+    </div>
+    ${sel?rdDetail(r,sel):''}
+  </div>`;
+}
+function rdDetail(r,t){
+  const c=rdCase(t), s=rdSt(r,t), H=(r.live?(c.results||[]):t.hist).slice().reverse();
+  const f=(k,v)=>`<div><b>${k}</b><span>${v}</span></div>`;
+  return `<div class="tr-det">
+    <div class="tr-dh"><span class="sd" style="background:${trCol(s)}"></span><span class="tr-id">${t.tid}</span><div class="tr-dt" title="${esc(c.title)}">${esc(c.title)}</div><button class="tr-x" onclick="rdView.sel=null;renderTc()">×</button></div>
+    <div class="tr-db">
+      <div class="tr-h4 nl" style="margin-top:0">Test Labels</div><div>${trLabels(c)||'<span style="color:var(--tm)">—</span>'}</div>
+      <div class="tr-fb">${f('Status', trStName(s))}${f('Assigned To', esc(t.asg||'—'))}${f('Case', `<span class="lk" onclick="rdView=null;tcView.tab='tc';tcView.sel='${c.cid}';renderTc()">${c.cid}</span>`)}${f('Type', c.type)}${f('Priority', c.pri)}${f('Template', c.tpl==='text'?'Text':'Steps')}</div>
+      ${c.pre?`<div class="tr-h4">Preconditions</div><div class="tr-tx">${esc(c.pre)}</div>`:''}
+      ${trStepsHtml(c.tpl||'steps', c.steps, c.exp, false)}
+      <div class="tr-tabs"><button class="on">RESULTS &amp; COMMENTS</button></div>
+      <textarea class="tr-cmt" id="rdCmt" placeholder="Comment cho kết quả (tuỳ chọn)"></textarea>
+      ${H.map(h=>`<div class="tr-res"><div><span class="tr-stb" style="background:${trCol(h.st)}">${trStName(h.st)}</span><br>${h.at}<br>${esc(h.by)}</div><div><i>${esc(h.cmt||`This test was marked as '${trStName(h.st)}'.`)}</i></div></div>`).join('')||'<div class="tr-note">Chưa có kết quả cho test này trong run.</div>'}
+    </div>
+    <div class="tr-df">${r.done?'<span class="tr-note" style="margin:0">Run đã đóng – không ghi thêm kết quả.</span>':`
+      <span class="tr-menu"><button class="tr-btn dk" onclick="rdNext('Pass')" style="border-radius:4px 0 0 4px"><i data-lucide="check"></i>Pass &amp; Next</button><button class="tr-btn dk" style="border-radius:0 4px 4px 0;padding:5px 6px;border-left:1px solid #4d6a8c" onclick="event.stopPropagation();this.nextElementSibling.classList.toggle('on')">▾</button>
+        <div class="mn">${['Fail','Blocked','Retest'].map(k=>`<div onclick="rdNext('${k}')"><span class="tr-dot" style="background:${TR_ST[k][1]}"></span>${TR_ST[k][0]} &amp; Next</div>`).join('')}</div></span>
+      <button class="tr-btn dk" onclick="rdBulk('assign','${t.tid}')"><i data-lucide="user-plus"></i>Assign To</button>`}</div>
+  </div>`;
+}
+function rdPick(tid){ rdView.sel=tid; renderTc(); }
+function rdTick(tid,on){ on?rdView.chk.add(tid):rdView.chk.delete(tid); renderTc(); }
+function rdChkSec(ids,on){ ids.forEach(id=>on?rdView.chk.add(id):rdView.chk.delete(id)); renderTc(); }
+function rdQuick(tid,st){ const r=rdRun(); if(r.done){ toast('Run đã đóng'); renderTc(); return; } rdSet(r, rdTests(r).find(t=>t.tid===tid), st||null, ''); renderTc(); renderDocs(); toast(`${tid}: ${trStName(st||null)}`); }
+function rdNext(st){
+  const r=rdRun(), T=rdTests(r), i=T.findIndex(t=>t.tid===rdView.sel); if(i<0) return;
+  rdSet(r, T[i], st, document.getElementById('rdCmt')?.value.trim()); if(T[i+1]) rdView.sel=T[i+1].tid;
+  renderTc(); renderDocs(); toast(`${T[i].tid}: ${trStName(st)}${T[i+1]?' → '+T[i+1].tid:''}`);
+}
+function rdBulk(k, one){
+  const r=rdRun(), T=rdTests(r), ids=one?[one]:[...rdView.chk], ts=T.filter(t=>ids.includes(t.tid)); if(!ts.length) return;
+  if(k==='result'){ openModal(`Add Results – ${ts.length} test`, `<div style="display:flex;gap:8px;flex-wrap:wrap">${RD_ST.map((s,i)=>`<label class="chk" style="border:1px solid var(--line2);border-radius:8px;padding:7px 12px"><input type="radio" name="rds" value="${s}" ${i?'':'checked'}> ${TR_ST[s][0]}</label>`).join('')}</div>
+      <textarea id="rdRc" class="input" style="width:100%;margin-top:12px;min-height:70px" placeholder="Comment"></textarea><div style="margin-top:14px;display:flex;gap:8px"><button class="btn green" onclick="rdBulkOk('result','${ids.join(',')}')">Add Results</button><button class="btn ghost" onclick="closeModal()">Huỷ</button></div>`); return; }
+  if(k==='assign'){ openModal(`Assign To – ${ts.length} test`, `<select id="rdAsg" class="input" style="width:100%"><option>quidn</option><option>Tester VIHAT</option></select><div style="margin-top:14px;display:flex;gap:8px"><button class="btn green" onclick="rdBulkOk('assign','${ids.join(',')}')">Assign</button><button class="btn ghost" onclick="closeModal()">Huỷ</button></div>`); return; }
+  if(k==='label'){ const l=prompt('Nhãn thêm cho các ca đã chọn', 'Regression'); if(!l) return; ts.forEach(t=>{ const c=rdCase(t); c.labels=[...new Set([...(c.labels||[]), l.trim()])]; }); renderTc(); toast(`Đã gắn nhãn “${l}” cho ${ts.length} ca`); return; }
+  if(k==='remove'){ if(!confirm(`Bỏ ${ts.length} test khỏi run? Test case gốc không bị xoá.`)) return; r.tests=r.tests.filter(t=>!ids.includes(t.tid)); rdCount(r); rdView.chk.clear(); if(ids.includes(rdView.sel)) rdView.sel=null; renderTc(); toast(`Đã bỏ ${ts.length} test khỏi run`); }
+}
+function rdBulkOk(k, s){
+  const r=rdRun(), T=rdTests(r), ids=s.split(','), ts=T.filter(t=>ids.includes(t.tid));
+  if(k==='result'){ const st=document.querySelector('input[name=rds]:checked').value, cm=document.getElementById('rdRc').value.trim(); ts.forEach(t=>rdSet(r,t,st,cm)); toast(`Đã ghi ${TR_ST[st][0]} cho ${ts.length} test`); }
+  if(k==='assign'){ const a=document.getElementById('rdAsg').value; ts.forEach(t=>t.asg=a); toast(`Đã giao ${ts.length} test cho ${a}`); }
+  rdView.chk.clear(); closeModal(); renderTc(); renderDocs();
+}
+function rdClose(){ const r=rdRun(); if(r.live){ toast('Run liên kết Testcase là run demo – không đóng được'); return; } if(!confirm('Đóng run? Sau khi đóng không ghi thêm kết quả.')) return; r.done=true; TCLOG.unshift({at:nowTs(), txt:`Đóng test run ${r.id} “${r.name}”`}); renderTc(); toast('Đã đóng run – chuyển sang Completed'); }
+function rdRerun(){ const r=rdRun(), T=rdTests(r), d=rnToday();
+  RUNS.unshift({id:'R'+(400+RUNS.length), name:r.name+' (Rerun)', date:d.iso, ms:r.ms, plan:r.plan, by:'quidn', cnt:{Pass:0,Fail:0,Blocked:0,Retest:0,Untested:T.length}, done:false, cases:T.map(t=>t.cid), refs:r.refs});
+  rdView={id:RUNS[0].id, sel:null, sec:null, chk:new Set(), st:'all', sub:true}; renderTc(); toast(`Đã tạo run mới ${RUNS[0].id} với ${T.length} test Untested`); }
+function rdExport(){ const r=rdRun(), T=rdTests(r);
+  const rows=[['Test ID','Case ID','Section','Title','Assigned To','Status'], ...T.map(t=>{ const c=rdCase(t); return [t.tid, c.cid, secName(c), c.title, t.asg||'', trStName(rdSt(r,t))]; })];
+  writeXlsx(rows, `${r.id}_${r.name.replace(/[\\/:*?"<>|]+/g,'-')}.xlsx`) && toast('Đã xuất kết quả run'); }
 function trPushDefect(cid, i){ const c=TCASES.find(x=>x.cid===cid); c.results[i].def='OMI-'+(4200+Math.floor(Math.random()*90)); renderTc(); toast('Đã tạo defect '+c.results[i].def+' (mô phỏng)'); }
 function caseDetail(cid){ tcView.tab='tc'; tcView.sel=cid; renderTc(); }
 document.addEventListener('click', ()=>document.querySelectorAll('.tr-menu .mn.on').forEach(m=>m.classList.remove('on')));

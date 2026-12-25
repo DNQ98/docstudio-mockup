@@ -68,6 +68,14 @@ Dùng chung cho module Testcase (`#testcase`) và test case vừa sinh trong dra
     - Chỉ dùng *Select specific test cases*; bỏ *Include all* và *Dynamic Filtering*.
     - *change selection* mở hộp chọn ca theo section, chọn nhanh: Tất cả / Cần test lại / Từ DocStudio / Lần trước Failed.
     - Bắt buộc có Name và ít nhất 1 ca; End Date phải sau Start Date.
+  - **Chi tiết run (Tests & Results), mở khi bấm tên run:**
+    - **Đầu trang:** mã run, tên, nút *Close / CSV / Rerun / Edit*.
+    - **Thẻ tổng hợp:** biểu đồ tròn Passed / Blocked / Retest / Failed kèm %, và thẻ “xx% passed · n / tổng untested”.
+    - **Cột trái:** người tạo, ngày, Milestone, References, cây *Test Runs* theo section (lọc được).
+    - **Danh sách test** (mã T…) nhóm theo section; cột Status là menu Passed / Failed / Blocked / Retest / Untested sửa ngay trên dòng.
+    - **Bấm một test:** mở panel chi tiết có Preconditions, Steps, Results & Comments, *Pass & Next ▾*, *Assign To*.
+    - **Thao tác hàng loạt:** Add Label / Assign To / Add Results / Remove.
+    - Không có AI Priority / AI Reason / Prioritize.
   - Run *Sprint S116* liên kết Testcase: số liệu lấy từ kết quả chạy thật của các ca, bấm vào thì mở Tests & Results.
 - **Test case sinh trong DocStudio:** drawer mở rộng thành danh sách theo Section kèm panel chi tiết cùng kiểu.
   - **Khi bản nháp:** sửa trực tiếp Title, Type, Priority, Preconditions và từng bước (*+ Thêm bước*), thêm hoặc xoá ca. Thay đổi ghi vào bảng của tài liệu, nên đồng bộ và xuất .xlsx vẫn dùng chung dữ liệu.
