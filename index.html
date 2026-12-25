@@ -510,6 +510,20 @@
   .rn-ms{color:var(--tm);font-size:12.5px;width:96px;text-align:right}.rn-by{color:var(--tm);width:100px;text-align:right}
   .rn-pb{display:flex;width:80px;height:12px;border:1px solid #6b7480;border-radius:2px;overflow:hidden}.rn-pb i{display:block;height:100%}
   .rn-pc{width:44px;text-align:right;font-size:13px}
+  .rf-h{font-weight:700;font-size:14px;margin-bottom:6px}.rf-help{font-size:12px;color:var(--tm);margin:4px 0 0;line-height:1.5}
+  .rf-drop{display:flex;align-items:center;justify-content:center;width:46px;height:46px;border:2px dashed #7d8a99;border-radius:50%;cursor:pointer;color:#5b6b7d}
+  .rf-file{display:flex;align-items:center;gap:6px;font-size:12.5px;margin-top:8px}.rf-file span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rf-file b{cursor:pointer;color:var(--tm)}
+  .rf-body{max-width:none;padding-top:6px}.rf-w{max-width:480px}
+  .rf-l{display:block;font-weight:600;font-size:13.5px;margin:16px 0 6px}.rf-l .req{color:#c0392b}
+  .rf-hr{border:0;border-top:1px solid #b9c6d6;max-width:480px;margin:20px 0 4px}
+  .rf textarea.tr-in{resize:vertical;font-family:inherit}
+  .rf-opt{display:flex;gap:10px;align-items:flex-start;margin-top:16px;max-width:480px}.rf-opt input{margin-top:3px;accent-color:#2f6fb7}
+  .rf-cnt{background:#fff;border:1px solid var(--tl);padding:9px 10px;margin-top:12px;font-size:13.5px}
+  .rf-act{display:flex;gap:12px;margin-top:22px}
+  .tr-btn.rf-ok{background:#2e8540;border-color:#2e8540;color:#fff}.tr-btn.rf-ok:hover{background:#256b34}
+  .tr-btn.rf-no{color:#c0392b;border-color:#c0392b}
+  .rp-q{font-size:13px;margin-bottom:10px}.rp-list{max-height:52vh;overflow:auto;border:1px solid var(--line2);border-radius:10px;padding:10px 12px}
+  .rp-sec{margin-bottom:12px}.rp-row{margin:6px 0 0 24px;font-size:13px}.rp-row .mono{margin-right:6px;color:var(--muted)}
   .drawer.wide{width:min(1440px,96vw)}
   .dbody.trb{display:flex;flex-direction:column;padding:16px 18px}
   .dbody.trb .tr{flex:1}
@@ -2421,6 +2435,7 @@ function runPb(cnt){
 }
 const runPct = cnt => { const tot=Object.values(cnt).reduce((a,b)=>a+b,0); return tot?Math.round(cnt.Pass/tot*100):0; };
 function tcRuns(){
+  if(rnForm) return rnFormHtml();
   const all=[runLive(), ...RUNS], open=all.filter(r=>!r.done), done=all.filter(r=>r.done);
   const sortR = L => L.slice().sort(rnView.order==='name' ? (a,b)=>a.name.localeCompare(b.name,'vi',{numeric:true}) : (a,b)=>b.date.localeCompare(a.date));
   const gkey = r => rnView.group==='day' ? r.date : rnView.group==='ms' ? r.ms : r.by;
@@ -2455,27 +2470,69 @@ function rnClose(){ const ids=[...rnView.sel]; if(ids.includes('R301')){ toast('
   RUNS.filter(r=>ids.includes(r.id)).forEach(r=>r.done=true); rnView.sel.clear(); if(ids.length) TCLOG.unshift({at:nowTs(), txt:`Đóng ${ids.length} test run: ${ids.join(', ')}`}); renderTc(); if(ids.length) toast(`Đã đóng ${ids.length} test run`); }
 function rnOpen(id){ if(id==='R301'){ tcView.tab='tc'; renderTc(); toast('Mở Tests & Results của run – bấm Pass & Next để ghi kết quả'); return; } toast('Mockup: chi tiết run dùng chung giao diện Tests & Results của tab Testcase'); }
 function rnEdit(id){ const r=[runLive(),...RUNS].find(x=>x.id===id); if(r.live){ toast('Run liên kết Testcase – đổi tên ở Thiết lập'); return; } const n=prompt('Tên test run', r.name); if(n&&n.trim()){ r.name=n.trim(); renderTc(); } }
+// Trang Add Test Run / Add Test Plan – chỉ dùng "Select specific test cases"
+let rnForm = null, rnPick = null;
+const rnToday = () => { const d=new Date(), p=x=>String(x).padStart(2,'0'); return {iso:`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`, vn:`${p(d.getDate())}/${p(d.getMonth()+1)}/${d.getFullYear()}`}; };
 function rnAdd(kind){
-  const A=activeCases();
-  openModal(kind==='plan'?'Add Test Plan':'Add Test Run', `<div style="display:grid;gap:12px">
-    <label>Tên *<input id="rnName" class="input" style="width:100%" placeholder="${kind==='plan'?'VD: Release 3.3 – Test plan':'VD: Sprint S117 – Regression'}"></label>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><label>Milestone<select id="rnMs" class="input" style="width:100%">${['Sprint 117','Sprint 116','Release 3.3'].map(m=>`<option>${m}</option>`).join('')}</select></label>
-    <label>Assigned To<select id="rnAsg" class="input" style="width:100%"><option>Tester VIHAT</option><option>quidn</option></select></label></div>
-    ${kind==='plan'?`<label>Số run trong plan<select id="rnCnt" class="input" style="width:100%"><option>1</option><option selected>2</option><option>3</option></select></label>`:''}
-    <div><b style="font-size:13px">Chọn test case</b>
-      <label class="chk" style="margin-top:8px"><input type="radio" name="rnInc" value="all" checked> Tất cả ca đang dùng (${A.length} ca)</label>
-      <label class="chk"><input type="radio" name="rnInc" value="retest"> Chỉ ca <b>Cần test lại</b> (${A.filter(c=>c.retest).length} ca)</label>
-      <label class="chk"><input type="radio" name="rnInc" value="ds"> Chỉ ca sinh từ DocStudio (${A.filter(c=>c.src==='docstudio').length} ca)</label></div>
-    <div style="display:flex;gap:8px"><button class="btn green" onclick="rnAddOk('${kind}')"><i data-lucide="check"></i>${kind==='plan'?'Add Test Plan':'Add Test Run'}</button><button class="btn ghost" onclick="closeModal()">Huỷ</button></div></div>`);
-  lucide.createIcons(); setTimeout(()=>document.getElementById('rnName').focus(),0);
+  rnForm = {kind, name:(kind==='plan'?'Test Plan ':'Test Run ')+rnToday().vn, refs:'', ms:'', asg:'', desc:'', start:rnToday().iso, end:'', runs:2, sel:new Set(), files:[]};
+  renderTc(); setTimeout(()=>{ const n=document.getElementById('rfName'); n&&(n.focus(), n.select()); },0);
 }
-function rnAddOk(kind){
-  const name=document.getElementById('rnName').value.trim(); if(!name){ toast('Nhập tên'); return; }
-  const inc=document.querySelector('input[name=rnInc]:checked').value, A=activeCases(), n=(inc==='retest'?A.filter(c=>c.retest):inc==='ds'?A.filter(c=>c.src==='docstudio'):A).length;
-  const d=new Date(), p=x=>String(x).padStart(2,'0'), date=`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`, ms=document.getElementById('rnMs').value, by=document.getElementById('rnAsg').value;
-  const k = kind==='plan' ? +document.getElementById('rnCnt').value : 1, mk=i=>({id:'R'+(400+RUNS.length+i), name: kind==='plan'?`${name} – Run ${i+1}`:name, date, ms, plan: kind==='plan'?name:null, by, cnt:{Pass:0,Fail:0,Blocked:0,Retest:0,Untested:n}, done:false});
-  for(let i=k-1;i>=0;i--) RUNS.unshift(mk(i));
-  TCLOG.unshift({at:nowTs(), txt:`Tạo ${kind==='plan'?'test plan':'test run'} “${name}” (${n} ca)`}); closeModal(); rnView.group='day'; rnView.order='date'; renderTc(); toast(`Đã tạo ${kind==='plan'?'test plan '+k+' run':'test run'} – ${n} ca Untested`);
+function rnKeep(){ if(!rnForm||!document.getElementById('rfName')) return; const v=id=>document.getElementById(id)?.value??'';
+  Object.assign(rnForm,{name:v('rfName'), refs:v('rfRefs'), ms:v('rfMs'), asg:v('rfAsg'), desc:v('rfDesc'), start:v('rfStart'), end:v('rfEnd'), runs:+(v('rfRuns')||2)}); }
+function rnFormHtml(){
+  const f=rnForm, P=f.kind==='plan', h=t=>`<div class="rf-help">${t}</div>`, opt=(L,v)=>['',...L].map(o=>`<option ${o===v?'selected':''}>${esc(o)}</option>`).join('');
+  return `<div class="tr rn rf">
+    <div class="tr-side">
+      <div class="rf-h">Add File</div><div class="rf-help" style="margin-bottom:10px">Kéo thả file đính kèm vào đây, hoặc bấm “+” để chọn.</div>
+      <label class="rf-drop" ondragover="event.preventDefault()" ondrop="event.preventDefault();rnFiles(event.dataTransfer.files)"><i data-lucide="plus"></i><input type="file" multiple hidden onchange="rnFiles(this.files)"></label>
+      ${f.files.map((n,i)=>`<div class="rf-file"><i data-lucide="paperclip"></i><span>${esc(n)}</span><b onclick="rnKeep();rnForm.files.splice(${i},1);renderTc()">×</b></div>`).join('')}
+    </div>
+    <div class="rn-main">
+      <div class="rn-top"><h3>${P?'Add Test Plan':'Add Test Run'}</h3></div>
+      <div class="rf-body">
+        <label class="rf-l">Name <span class="req">*</span></label><input id="rfName" class="tr-in rf-w" value="${esc(f.name)}">${h('VD: <i>Test Run 2026-12-25</i>, <i>Build 240</i> hoặc <i>Version 3.0</i>')}
+        <label class="rf-l">References</label><textarea id="rfRefs" class="tr-in rf-w" rows="4" placeholder="OMI-4231, AC3…">${esc(f.refs)}</textarea>${h('Mã ticket bên ngoài (Jira…) liên quan tới lần chạy này.')}
+        <hr class="rf-hr">
+        <label class="rf-l">Milestone</label><select id="rfMs" class="tr-in rf-w">${opt(['Sprint 117','Sprint 116','Release 3.3'], f.ms)}</select>${h(`Milestone mà ${P?'test plan':'test run'} này thuộc về.`)}
+        <label class="rf-l">Assign To</label><select id="rfAsg" class="tr-in rf-w">${opt(['quidn','Tester VIHAT'], f.asg)}</select>${h('Người được giao các test trong run lúc khởi tạo; có thông báo nếu bật thông báo email.')}
+        ${P?`<label class="rf-l">Số test run trong plan</label><select id="rfRuns" class="tr-in" style="width:120px">${[1,2,3,4].map(n=>`<option ${n===f.runs?'selected':''}>${n}</option>`).join('')}</select>${h('Mỗi run dùng cùng bộ ca đã chọn (VD: Web / API / Mobile).')}`:''}
+        <hr class="rf-hr">
+        <label class="rf-l">Description</label><textarea id="rfDesc" class="tr-in" rows="6" style="width:100%">${esc(f.desc)}</textarea>${h('Mô tả mục đích của lần chạy này.')}
+        <hr class="rf-hr">
+        <label class="rf-l">Start Date</label><input id="rfStart" type="date" class="tr-in" style="width:220px" value="${f.start}">${h('Ngày dự kiến bắt đầu.')}
+        <label class="rf-l">End Date</label><input id="rfEnd" type="date" class="tr-in" style="width:220px" value="${f.end}">${h('Ngày dự kiến kết thúc.')}
+        <hr class="rf-hr">
+        <div class="rf-opt"><input type="radio" checked onclick="return false" title="Chỉ dùng chọn ca cụ thể"><div><b>Select specific test cases</b><div class="rf-help" style="color:var(--tt);font-size:13px">Chọn các test case đưa vào lần chạy này. Ca mới thêm vào bộ testcase sau đó <b>không</b> tự vào run.</div>
+          <div class="rf-cnt"><b>${f.sel.size}</b> test cases included (<span class="lk" onclick="rnPickOpen()">change selection</span>)</div></div></div>
+        <div class="rf-act"><button class="tr-btn rf-ok" onclick="rnFormOk()"><i data-lucide="check"></i>${P?'Add Test Plan':'Add Test Run'}</button><button class="tr-btn rf-no" onclick="rnForm=null;renderTc()"><i data-lucide="x"></i>Cancel</button></div>
+      </div>
+    </div></div>`;
+}
+function rnFiles(fl){ rnKeep(); [...fl].forEach(f=>rnForm.files.push(f.name)); renderTc(); }
+function rnPickOpen(){ rnKeep(); rnPick = new Set(rnForm.sel); rnPickRender(); }
+function rnPickRender(){
+  const A=activeCases(), G=trGroups(A, c=>c.suite+'|'+secName(c), c=>secName(c)), on=c=>rnPick.has(c.cid);
+  const quick=[['Tất cả',`rnPickSet('all')`],['Bỏ hết',`rnPickSet('none')`],[`Cần test lại (${A.filter(c=>c.retest).length})`,`rnPickSet('retest')`],[`Từ DocStudio (${A.filter(c=>c.src==='docstudio').length})`,`rnPickSet('ds')`],[`Lần trước Failed (${A.filter(c=>c.run==='Fail').length})`,`rnPickSet('fail')`]];
+  document.querySelector('#modal .box').classList.add('wide');
+  openModal('Select Test Cases', `<div class="rp">
+    <div class="rp-q">Chọn nhanh: ${quick.map(([l,f])=>`<span class="link" onclick="${f}">${l}</span>`).join(' · ')}</div>
+    <div class="rp-list">${G.map((g,gi)=>`<div class="rp-sec"><label class="chk"><input type="checkbox" ${g.items.every(on)?'checked':''} onchange="rnPickSec(${gi},this.checked)"> <b>${esc(g.label)}</b> <span class="muted">· ${esc(KIDX[g.items[0].suite]?.name||'')} · ${g.items.filter(on).length}/${g.items.length}</span></label>
+      ${g.items.map(c=>`<label class="chk rp-row"><input type="checkbox" ${on(c)?'checked':''} onchange="rnPickOne('${c.cid}',this.checked)"><span class="mono">${c.cid}</span> ${esc(c.title)} ${c.retest?'<span class="flag re">Cần test lại</span>':''}</label>`).join('')}</div>`).join('')}</div>
+    <div style="margin-top:14px;display:flex;gap:8px;align-items:center"><button class="btn green" onclick="rnForm.sel=new Set(rnPick);closeModal();renderTc()"><i data-lucide="check"></i>OK – ${rnPick.size} ca</button><button class="btn ghost" onclick="closeModal()">Huỷ</button></div></div>`);
+  window.rnPickGroups = G; lucide.createIcons();
+}
+function rnPickSet(k){ const A=activeCases(); rnPick=new Set((k==='all'?A:k==='retest'?A.filter(c=>c.retest):k==='ds'?A.filter(c=>c.src==='docstudio'):k==='fail'?A.filter(c=>c.run==='Fail'):[]).map(c=>c.cid)); rnPickRender(); }
+function rnPickSec(gi,on){ window.rnPickGroups[gi].items.forEach(c=>on?rnPick.add(c.cid):rnPick.delete(c.cid)); rnPickRender(); }
+function rnPickOne(cid,on){ on?rnPick.add(cid):rnPick.delete(cid); rnPickRender(); }
+function rnFormOk(){
+  rnKeep(); const f=rnForm, P=f.kind==='plan', name=f.name.trim();
+  if(!name){ toast('Name không được trống'); document.getElementById('rfName').focus(); return; }
+  if(!f.sel.size){ toast('Chọn ít nhất 1 test case (change selection)'); return; }
+  if(f.end && f.start && f.end<f.start){ toast('End Date phải sau Start Date'); return; }
+  const k=P?f.runs:1, date=f.start||rnToday().iso, n=f.sel.size;
+  for(let i=k-1;i>=0;i--) RUNS.unshift({id:'R'+(400+RUNS.length), name:P?`${name} – Run ${i+1}`:name, date, ms:f.ms||'—', plan:P?name:null, by:f.asg||'Chưa giao', cnt:{Pass:0,Fail:0,Blocked:0,Retest:0,Untested:n}, done:false, cases:[...f.sel], refs:f.refs, desc:f.desc, end:f.end, files:f.files});
+  TCLOG.unshift({at:nowTs(), txt:`Tạo ${P?'test plan':'test run'} “${name}” (${n} ca${f.refs?', ref '+f.refs:''})`});
+  rnForm=null; rnView.group='day'; rnView.order='date'; renderTc(); toast(`Đã tạo ${P?'test plan '+k+' run':'test run'} – ${n} ca Untested`);
 }
 function trPushDefect(cid, i){ const c=TCASES.find(x=>x.cid===cid); c.results[i].def='OMI-'+(4200+Math.floor(Math.random()*90)); renderTc(); toast('Đã tạo defect '+c.results[i].def+' (mô phỏng)'); }
 function caseDetail(cid){ tcView.tab='tc'; tcView.sel=cid; renderTc(); }

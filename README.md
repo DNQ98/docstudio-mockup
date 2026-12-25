@@ -62,8 +62,12 @@ Dùng chung cho module Testcase (`#testcase`) và test case vừa sinh trong dra
   - Ca tạo tay gắn nhãn *Tạo tay*, không bị ghi đè khi đồng bộ từ DocStudio.
   - *Add Subsection* tạo section trống để thêm ca vào.
 - **Tab Test run (Test Runs & Results):**
-  - **Cột trái:** nút *Add Test Run* và *Add Test Plan* (chọn ca: tất cả / chỉ Cần test lại / chỉ từ DocStudio), số run đang mở và đã xong, *Group By* (Day / Milestone / Người tạo), *Order By* (Date / Name).
+  - **Cột trái:** nút *Add Test Run* và *Add Test Plan*, số run đang mở và đã xong, *Group By* (Day / Milestone / Người tạo), *Order By* (Date / Name).
   - **Khu chính:** mục *Open* có *Select all*, nhóm theo ngày, mỗi run có thanh tiến độ Passed / Retest / Blocked / Failed / Untested và % Passed. Chọn run để *Close run*; mục *Completed* thu gọn được.
+  - **Trang Add Test Run / Add Test Plan:** Add File (kéo thả), Name, References, Milestone, Assign To (riêng test plan có thêm *Số test run trong plan*), Description, Start Date / End Date.
+    - Chỉ dùng *Select specific test cases*; bỏ *Include all* và *Dynamic Filtering*.
+    - *change selection* mở hộp chọn ca theo section, chọn nhanh: Tất cả / Cần test lại / Từ DocStudio / Lần trước Failed.
+    - Bắt buộc có Name và ít nhất 1 ca; End Date phải sau Start Date.
   - Run *Sprint S116* liên kết Testcase: số liệu lấy từ kết quả chạy thật của các ca, bấm vào thì mở Tests & Results.
 - **Test case sinh trong DocStudio:** drawer mở rộng thành danh sách theo Section kèm panel chi tiết cùng kiểu.
   - **Khi bản nháp:** sửa trực tiếp Title, Type, Priority, Preconditions và từng bước (*+ Thêm bước*), thêm hoặc xoá ca. Thay đổi ghi vào bảng của tài liệu, nên đồng bộ và xuất .xlsx vẫn dùng chung dữ liệu.
