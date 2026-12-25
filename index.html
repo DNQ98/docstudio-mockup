@@ -455,7 +455,7 @@
   .tr-fb b{display:block;font-size:13px}.tr-fb span{font-size:13px;color:#384656}
   .tr-fb select{font-size:12.5px;border:1px solid var(--tl);border-radius:4px;padding:2px 4px;background:#fff;color:var(--tt)}
   .tr-up{display:inline-block;background:#d9dde3;border-radius:99px;padding:0 8px;font-size:12px;color:#384656;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom}
-  .tr-tx{padding:0 4px 0 20px;line-height:1.6;white-space:pre-wrap;outline:none;min-height:22px}
+  .tr-tx{padding:0 4px 0 20px;line-height:2.1;white-space:pre-wrap;outline:none;min-height:22px}
   .tr-tx[contenteditable=true],.tr-st td[contenteditable=true]{background:#fffbea;border:1px dashed #e3cf7a;border-radius:4px;padding:4px 8px}
   table.tr-st{width:100%;border-collapse:collapse;margin-left:0}
   .tr-st th{text-align:left;font-size:12px;color:var(--tm);font-weight:600;padding:4px 6px;border-bottom:1px solid var(--tl)}
@@ -2367,6 +2367,14 @@ function seedTestcase(){
   const cs = TCASES.filter(c=>c.docId===d.id); ['Pass','Pass','Pass','Fail'].forEach((r,i)=>{ if(cs[i]){ cs[i].run=r; cs[i].results=[{st:r, at:'22/12/2026 10:4'+i, by:'quidn', cmt:r==='Fail'?'Đơn giá theo 1.000 ký tự chưa làm tròn lên khi số ký tự lẻ (1.001 ký tự vẫn tính 1 đơn vị).':''}]; } });
   cs.forEach((c,i)=>{ c.assignee='quidn'; if(i<4) c.labels=['Regression']; });
   if(cs[1]){ cs[1].title += ' (QA sửa tay)'; cs[1].manual = true; }
+  // Ca dạng Text (Steps đánh số + 1 khối Expected Result) – import từ file mẫu Text
+  const c0=cs[0]; if(!c0) return;
+  [['Áp dụng đơn giá mới cho lượt tính phí phát sinh sau khi lưu','Đã có cấu hình đơn giá Text to Speech đang áp dụng.','Critical','Functional',['Sửa đơn giá theo 1.000 ký tự và bấm Lưu','Gọi chuyển văn bản 2.500 ký tự'],['Lượt tính phí mới dùng đơn giá vừa lưu, làm tròn lên 3 đơn vị 1.000 ký tự'],'Pass'],
+   ['Không áp dụng đơn giá mới cho lượt đã tính phí trước đó','Có lượt tính phí trước thời điểm đổi đơn giá.','High','Functional',['Mở lịch sử tính phí','Đổi đơn giá và bấm Lưu','Mở lại lịch sử tính phí'],['Các lượt cũ giữ nguyên số tiền theo đơn giá cũ'],null],
+   ['Bỏ trống đơn giá thì không cho lưu','Đang ở màn Cấu hình Bảng giá – Text to Speech.','Medium','Other',['Xoá trống ô đơn giá','Bấm Lưu'],['Báo lỗi bắt buộc nhập dưới ô đơn giá, cấu hình không thay đổi'],null]
+  ].forEach(([title,pre,pri,type,S,E,run],i)=>TCASES.push({cid:'C'+(++cSeq), key:'imp|text-'+i, src:'import', file:'Testcase_text_OMICX.xlsx', suite:c0.suite, folder:c0.folder, code:'—', ver:'—', status:'active', manual:false, retest:null, tpl:'text', title, pre, pri, type,
+     section:'06 - Tính phí Text to Speech', steps:S.map((x,k)=>`${k+1}. ${x}`).join('<br>'), exp:E.join('<br>'), updated:'10:35 22/12/2026', assignee:'quidn', labels:[],
+     run, results: run?[{st:run, at:'22/12/2026 10:50', by:'quidn', cmt:''}]:[]}));
 }
 
 seedDocs(); seedTestcase(); seedApproved();
