@@ -489,6 +489,27 @@
   .tr-tpl button{border:1px solid var(--tl);background:#fff;color:var(--tt);border-radius:4px;padding:4px 10px;cursor:pointer;font-size:12.5px}
   .tr-tpl button.on{background:var(--tn);border-color:var(--tn);color:#fff}
   .tr-new .tr-tx[data-f=pre]:empty::before{content:'Điều kiện trước khi test (tuỳ chọn)';color:#9aa5b1}
+  .tr.rn{grid-template-columns:270px minmax(0,1fr);height:auto;min-height:640px}
+  .rn .tr-side{padding:16px}
+  .rn-big{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;background:#1f5fa8;color:#fff;border:0;border-radius:6px;padding:9px;font-size:13.5px;font-weight:600;cursor:pointer;margin-bottom:10px}
+  .rn-big:hover{background:#18508f}.rn-big svg{width:15px;height:15px}
+  .rn-sum{font-size:13px;margin:6px 0 16px;color:var(--tt)}
+  .rn-lbl{display:block;font-weight:600;font-size:13px;margin:12px 0 6px}
+  .rn-main{padding:14px 18px 28px;overflow:auto;background:var(--tp)}
+  .rn-top{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--tl);padding-bottom:10px}.rn-top h3{margin:0;font-size:17px;color:var(--tt)}
+  .rn-bulk{display:flex;align-items:center;gap:8px;font-size:13px;margin-left:auto}
+  .rn-sec{display:inline-block;font-weight:700;font-size:15px;margin-top:18px;padding-bottom:4px;border-bottom:3px solid #9aa9bb}
+  .rn-all{display:flex;align-items:center;gap:10px;font-size:13.5px;margin:14px 0 4px 8px;cursor:pointer}
+  .rn-day{font-size:13.5px;margin:14px 0 8px;display:inline-block;border-bottom:1px solid #7d8a99}
+  .rn-card{background:var(--tb);border:1px solid var(--tl);border-radius:4px}
+  .rn-h{display:flex;align-items:center;gap:6px;padding:9px 10px;border-bottom:1px solid var(--tl);font-size:13.5px}
+  .rn-tag{font-size:11px;background:#e8edf3;color:#3b4a5c;border-radius:4px;padding:1px 6px;font-weight:500}
+  .rn-row{display:flex;align-items:center;gap:10px;padding:9px 10px;font-size:13.5px}.rn-row+.rn-row{border-top:1px solid #eef1f4}
+  .rn-row input{width:14px;height:14px;accent-color:#2f6fb7}
+  .rn-ic{color:#5b46c7}.rn-ed{color:var(--tk);cursor:pointer;width:13px!important;height:13px!important}
+  .rn-ms{color:var(--tm);font-size:12.5px;width:96px;text-align:right}.rn-by{color:var(--tm);width:100px;text-align:right}
+  .rn-pb{display:flex;width:80px;height:12px;border:1px solid #6b7480;border-radius:2px;overflow:hidden}.rn-pb i{display:block;height:100%}
+  .rn-pc{width:44px;text-align:right;font-size:13px}
   .drawer.wide{width:min(1440px,96vw)}
   .dbody.trb{display:flex;flex-direction:column;padding:16px 18px}
   .dbody.trb .tr{flex:1}
@@ -1846,11 +1867,12 @@ function renderTc(){
   const rc = A.filter(c=>c.retest).length; document.getElementById('retestCt').textContent = rc||'';
   const body = document.getElementById('tcBody');
   if(tcView.tab==='tc') body.innerHTML = trModule();
+  else if(tcView.tab==='run') body.innerHTML = tcRuns();
   else if(tcView.tab==='retest') body.innerHTML = tcRetest();
   else if(tcView.tab==='baseline') body.innerHTML = `<div class="card"><h2 style="margin-bottom:12px">Baseline</h2><table><thead><tr><th>Tên</th><th>Kho</th><th>Số ca</th><th>Tạo lúc</th></tr></thead><tbody>${BASELINES.map(b=>`<tr><td>${esc(b.name)} <span class="ds">DS</span></td><td>${b.ver}</td><td>${b.n}</td><td>${b.by}<br><span class="muted" style="font-size:12px">${b.at}</span></td></tr>`).join('')||'<tr><td colspan="4" class="empty">Chưa có baseline.</td></tr>'}</tbody></table><p class="muted" style="font-size:12px;margin:12px 0 0">Mỗi lần đồng bộ từ DocStudio có thể tạo baseline để so sánh về sau.</p></div>`;
   else if(tcView.tab==='matrix') body.innerHTML = tcMatrix();
   else if(tcView.tab==='log') body.innerHTML = `<div class="card"><h2 style="margin-bottom:12px">Nhật ký thay đổi</h2>${TCLOG.map(l=>`<div class="sp-row"><span class="muted" style="width:150px;flex-shrink:0">${l.at}</span>${esc(l.txt)}</div>`).join('')||'<div class="empty">Chưa có.</div>'}</div>`;
-  else body.innerHTML = `<div class="card empty">Mockup chỉ dựng các tab liên quan tới DocStudio: Testcase, Baseline, Cần test lại, Ma trận truy vết, Nhật ký thay đổi.</div>`;
+  else body.innerHTML = `<div class="card empty">Mockup chỉ dựng các tab liên quan tới DocStudio: Testcase, Test run, Baseline, Cần test lại, Ma trận truy vết, Nhật ký thay đổi.</div>`;
   const q=document.getElementById('tcQ'); if(q){ q.oninput=()=>{ tcView.q=q.value; renderTc(); const n=document.getElementById('tcQ'); n.focus(); n.setSelectionRange(n.value.length,n.value.length); }; }
   document.querySelectorAll('[data-f]').forEach(s=>s.onchange=()=>{ tcView[s.dataset.f]=s.value; renderTc(); });
   lucide.createIcons();
@@ -2371,6 +2393,89 @@ function trNewSave(next){
   tcNew = next ? {...n, title:'', pre:'', steps:'', exp:'', est:'', ref:''} : null; if(!next) tcView.sel=c.cid;
   renderTc(); renderDocs(); toast(`Đã thêm ${c.cid}${next?' – nhập ca tiếp theo':''}`);
   if(next) setTimeout(()=>document.getElementById('tnTitle')?.focus(), 0);
+}
+// ---------- Test Runs & Results ----------
+const VN_MON = ['Một','Hai','Ba','Tư','Năm','Sáu','Bảy','Tám','Chín','Mười','Mười Một','Mười Hai'];
+const runDay = d => { const [y,m,dd]=d.split('-'); return `${dd} Tháng ${VN_MON[+m-1]} ${y}`; };
+let RUNS = [
+  ['Sprint S115 – Regression',      '2026-12-07','Sprint 115', null,                 [24,1,0,0,25]],
+  ['Sprint S114 – Smoke',           '2026-11-19','Sprint 114', null,                 [36,0,0,0,0]],
+  ['Sprint S114 – Mobile',          '2026-11-18','Sprint 114', null,                 [4,0,0,1,29]],
+  ['Sprint S113 & S114 – Web',      '2026-11-11','Sprint 114', 'Release 3.2 – Test plan', [44,3,0,4,13]],
+  ['Sprint S113 & S114 – API',      '2026-11-11','Sprint 114', 'Release 3.2 – Test plan', [30,2,1,0,7]],
+  ['Sprint S113 – Regression',      '2026-11-09','Sprint 113', null,                 [57,7,0,0,0]],
+  ['Sprint S112 – Bảng giá',        '2026-10-28','Sprint 112', null,                 [32,22,0,0,0]],
+  ['Sprint S111 – Đăng nhập',       '2026-10-12','Sprint 111', null,                 [50,10,0,0,0]],
+  ['Sprint S110 – Regression',      '2026-09-21','Sprint 110', null,                 [48,13,0,0,0], true],
+  ['Sprint S109 – Regression',      '2026-09-10','Sprint 109', null,                 [42,10,0,0,0], true],
+].map(([name,date,ms,plan,c,done],i)=>({id:'R'+(201+i), name, date, ms, plan, by:'Tester VIHAT', cnt:{Pass:c[0],Fail:c[1],Blocked:c[2],Retest:c[3],Untested:c[4]}, done:!!done}));
+let rnView = {group:'day', order:'date', sel:new Set(), showDone:false};
+// Run "sống" gắn với module Testcase: số liệu lấy từ kết quả chạy của các ca đang dùng
+function runLive(){
+  const A=activeCases(), cnt={Pass:0,Fail:0,Blocked:0,Retest:0,Untested:0}; A.forEach(c=>cnt[c.run||'Untested']++);
+  return {id:'R301', name:'Sprint S116 – Bảng giá Text to Speech (DocStudio)', date:'2026-12-22', ms:'Sprint 116', plan:null, by:'quidn', cnt, done:false, live:true};
+}
+function runPb(cnt){
+  const tot=Object.values(cnt).reduce((a,b)=>a+b,0)||1, K=['Pass','Retest','Blocked','Fail'];
+  return `<span class="rn-pb" title="${K.map(k=>TR_ST[k][0]+' '+cnt[k]).join(' · ')} · Untested ${cnt.Untested}">${K.map(k=>cnt[k]?`<i style="width:${cnt[k]/tot*100}%;background:${TR_ST[k][1]}"></i>`:'').join('')}<i style="flex:1;background:#9aa3ad"></i></span>`;
+}
+const runPct = cnt => { const tot=Object.values(cnt).reduce((a,b)=>a+b,0); return tot?Math.round(cnt.Pass/tot*100):0; };
+function tcRuns(){
+  const all=[runLive(), ...RUNS], open=all.filter(r=>!r.done), done=all.filter(r=>r.done);
+  const sortR = L => L.slice().sort(rnView.order==='name' ? (a,b)=>a.name.localeCompare(b.name,'vi',{numeric:true}) : (a,b)=>b.date.localeCompare(a.date));
+  const gkey = r => rnView.group==='day' ? r.date : rnView.group==='ms' ? r.ms : r.by;
+  const glabel = k => rnView.group==='day' ? runDay(k) : k;
+  const block = L => { const m=new Map(); sortR(L).forEach(r=>{ const k=gkey(r); if(!m.has(k)) m.set(k,[]); m.get(k).push(r); });
+    return [...m.entries()].map(([k,rs])=>{ const hm=new Map(); rs.forEach(r=>{ const h=r.plan||r.name; if(!hm.has(h)) hm.set(h,[]); hm.get(h).push(r); });
+      return `<div class="rn-day">${esc(glabel(k))}</div>${[...hm.entries()].map(([h,rr])=>`<div class="rn-card"><div class="rn-h">${rr[0].plan?'<i data-lucide="layers"></i>':''}${esc(h)}${rr[0].plan?' <span class="rn-tag">Test plan</span>':''}</div>
+        ${rr.map(r=>`<div class="rn-row"><input type="checkbox" ${rnView.sel.has(r.id)?'checked':''} onchange="rnTick('${r.id}',this.checked)"><i data-lucide="${r.live?'clipboard-check':'play-circle'}" class="rn-ic"></i>
+          <span class="lk rn-nm" onclick="rnOpen('${r.id}')">${esc(r.name)}</span>${r.done?'':`<i data-lucide="pencil" class="rn-ed" title="Sửa" onclick="rnEdit('${r.id}')"></i>`}${r.live?'<span class="tr-lb ds" style="margin-left:8px">Liên kết Testcase</span>':''}
+          <span style="flex:1"></span><span class="rn-ms">${esc(r.ms)}</span><span class="rn-by">${esc(r.by)}</span>${runPb(r.cnt)}<b class="rn-pc">${runPct(r.cnt)}%</b></div>`).join('')}</div>`).join('')}`; }).join(''); };
+  const n=rnView.sel.size;
+  return `<div class="tr rn">
+    <div class="tr-side">
+      <button class="rn-big" onclick="rnAdd('run')"><i data-lucide="plus"></i>Add Test Run</button>
+      <button class="rn-big" onclick="rnAdd('plan')"><i data-lucide="plus"></i>Add Test Plan</button>
+      <p class="rn-sum"><b>${open.length}</b> open and <b>${done.length}</b> completed test runs in this project.</p>
+      <label class="rn-lbl">Group By</label><select class="tr-in" onchange="rnView.group=this.value;renderTc()">${[['day','Day'],['ms','Milestone'],['by','Người tạo']].map(([v,l])=>`<option value="${v}" ${rnView.group===v?'selected':''}>${l}</option>`).join('')}</select>
+      <label class="rn-lbl">Order By</label><select class="tr-in" onchange="rnView.order=this.value;renderTc()">${[['date','Date'],['name','Name']].map(([v,l])=>`<option value="${v}" ${rnView.order===v?'selected':''}>${l}</option>`).join('')}</select>
+    </div>
+    <div class="rn-main">
+      <div class="rn-top"><h3>Test Runs &amp; Results</h3>${n?`<span class="rn-bulk">Đã chọn ${n} <button class="tr-btn" onclick="rnClose()"><i data-lucide="check-circle-2"></i>Close run</button><button class="tr-btn" onclick="rnView.sel.clear();renderTc()">Bỏ chọn</button></span>`:''}</div>
+      <div class="rn-sec">Open</div>
+      <label class="rn-all"><input type="checkbox" ${n&&open.every(r=>rnView.sel.has(r.id))?'checked':''} onchange="rnAll(this.checked)"> Select all</label>
+      ${block(open)||'<div class="tr-empty">Chưa có test run đang mở.</div>'}
+      <div class="rn-sec" style="margin-top:28px;cursor:pointer" onclick="rnView.showDone=!rnView.showDone;renderTc()">Completed <span class="rn-tag">${done.length}</span> <span style="font-size:11px">${rnView.showDone?'▾':'▸'}</span></div>
+      ${rnView.showDone?block(done):''}
+    </div></div>`;
+}
+function rnTick(id,on){ on?rnView.sel.add(id):rnView.sel.delete(id); renderTc(); }
+function rnAll(on){ rnView.sel.clear(); if(on) [runLive(),...RUNS].filter(r=>!r.done).forEach(r=>rnView.sel.add(r.id)); renderTc(); }
+function rnClose(){ const ids=[...rnView.sel]; if(ids.includes('R301')){ toast('Run liên kết Testcase là run demo – không đóng được'); ids.splice(ids.indexOf('R301'),1); }
+  RUNS.filter(r=>ids.includes(r.id)).forEach(r=>r.done=true); rnView.sel.clear(); if(ids.length) TCLOG.unshift({at:nowTs(), txt:`Đóng ${ids.length} test run: ${ids.join(', ')}`}); renderTc(); if(ids.length) toast(`Đã đóng ${ids.length} test run`); }
+function rnOpen(id){ if(id==='R301'){ tcView.tab='tc'; renderTc(); toast('Mở Tests & Results của run – bấm Pass & Next để ghi kết quả'); return; } toast('Mockup: chi tiết run dùng chung giao diện Tests & Results của tab Testcase'); }
+function rnEdit(id){ const r=[runLive(),...RUNS].find(x=>x.id===id); if(r.live){ toast('Run liên kết Testcase – đổi tên ở Thiết lập'); return; } const n=prompt('Tên test run', r.name); if(n&&n.trim()){ r.name=n.trim(); renderTc(); } }
+function rnAdd(kind){
+  const A=activeCases();
+  openModal(kind==='plan'?'Add Test Plan':'Add Test Run', `<div style="display:grid;gap:12px">
+    <label>Tên *<input id="rnName" class="input" style="width:100%" placeholder="${kind==='plan'?'VD: Release 3.3 – Test plan':'VD: Sprint S117 – Regression'}"></label>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><label>Milestone<select id="rnMs" class="input" style="width:100%">${['Sprint 117','Sprint 116','Release 3.3'].map(m=>`<option>${m}</option>`).join('')}</select></label>
+    <label>Assigned To<select id="rnAsg" class="input" style="width:100%"><option>Tester VIHAT</option><option>quidn</option></select></label></div>
+    ${kind==='plan'?`<label>Số run trong plan<select id="rnCnt" class="input" style="width:100%"><option>1</option><option selected>2</option><option>3</option></select></label>`:''}
+    <div><b style="font-size:13px">Chọn test case</b>
+      <label class="chk" style="margin-top:8px"><input type="radio" name="rnInc" value="all" checked> Tất cả ca đang dùng (${A.length} ca)</label>
+      <label class="chk"><input type="radio" name="rnInc" value="retest"> Chỉ ca <b>Cần test lại</b> (${A.filter(c=>c.retest).length} ca)</label>
+      <label class="chk"><input type="radio" name="rnInc" value="ds"> Chỉ ca sinh từ DocStudio (${A.filter(c=>c.src==='docstudio').length} ca)</label></div>
+    <div style="display:flex;gap:8px"><button class="btn green" onclick="rnAddOk('${kind}')"><i data-lucide="check"></i>${kind==='plan'?'Add Test Plan':'Add Test Run'}</button><button class="btn ghost" onclick="closeModal()">Huỷ</button></div></div>`);
+  lucide.createIcons(); setTimeout(()=>document.getElementById('rnName').focus(),0);
+}
+function rnAddOk(kind){
+  const name=document.getElementById('rnName').value.trim(); if(!name){ toast('Nhập tên'); return; }
+  const inc=document.querySelector('input[name=rnInc]:checked').value, A=activeCases(), n=(inc==='retest'?A.filter(c=>c.retest):inc==='ds'?A.filter(c=>c.src==='docstudio'):A).length;
+  const d=new Date(), p=x=>String(x).padStart(2,'0'), date=`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`, ms=document.getElementById('rnMs').value, by=document.getElementById('rnAsg').value;
+  const k = kind==='plan' ? +document.getElementById('rnCnt').value : 1, mk=i=>({id:'R'+(400+RUNS.length+i), name: kind==='plan'?`${name} – Run ${i+1}`:name, date, ms, plan: kind==='plan'?name:null, by, cnt:{Pass:0,Fail:0,Blocked:0,Retest:0,Untested:n}, done:false});
+  for(let i=k-1;i>=0;i--) RUNS.unshift(mk(i));
+  TCLOG.unshift({at:nowTs(), txt:`Tạo ${kind==='plan'?'test plan':'test run'} “${name}” (${n} ca)`}); closeModal(); rnView.group='day'; rnView.order='date'; renderTc(); toast(`Đã tạo ${kind==='plan'?'test plan '+k+' run':'test run'} – ${n} ca Untested`);
 }
 function trPushDefect(cid, i){ const c=TCASES.find(x=>x.cid===cid); c.results[i].def='OMI-'+(4200+Math.floor(Math.random()*90)); renderTc(); toast('Đã tạo defect '+c.results[i].def+' (mô phỏng)'); }
 function caseDetail(cid){ tcView.tab='tc'; tcView.sel=cid; renderTc(); }
