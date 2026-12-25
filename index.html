@@ -416,7 +416,6 @@
   .tr-bar0 .it:last-child{border-right:0}.tr-bar0 .it:hover{background:var(--th)}
   .tr-bar0 .it u{color:var(--tk);text-decoration:none;border-bottom:1px dashed var(--tk)}
   .tr-bar0 .it:disabled{opacity:.45;cursor:not-allowed}
-  .tr-bar0 .beta{background:#e0347a;color:#fff;font-size:10px;font-weight:700;border-radius:99px;padding:1px 6px}
   .tr-bar0 input{border:1px solid var(--tl);border-radius:6px;padding:5px 9px;width:170px;color:var(--tt);background:#fff;margin-left:8px;font-size:13px}
   .tr-list{flex:1;overflow:auto;padding:6px 14px 24px}
   .tr-sec{margin-top:18px}
@@ -2183,7 +2182,6 @@ function trModule(){
         <button class="it" onclick="trFilter()">Filter: <u>${fs.length?fs.join(', '):'None'}</u></button>
         <input id="tcQ" placeholder="Tìm C123, tiêu đề, R8, nhãn…" value="${esc(tcView.q)}">
       </div><span style="flex:1"></span><div class="grp">
-        <button class="it" onclick="trPrioritize()"><i data-lucide="sparkles" style="color:#e0347a"></i>Prioritize <span class="beta">BETA</span></button>
         <button class="it" onclick="trBulk('label')"><i data-lucide="plus"></i>Add Label</button>
         <button class="it" onclick="trBulk('assign')"><i data-lucide="user-plus"></i>Assign To</button>
         <button class="it" onclick="trBulk('result')"><i data-lucide="plus"></i>Add Results</button>
@@ -2221,7 +2219,7 @@ function trDetail(c){
       <div class="tr-h4 nl" style="margin-top:2px">Test Labels <i data-lucide="pencil" class="lk" style="width:13px;height:13px" onclick="trBulk('label','${c.cid}')"></i></div>
       <div>${trLabels(c)} <span class="lk" style="text-decoration:underline" onclick="trBulk('label','${c.cid}')">Add Label</span></div>
       <div class="tr-fb">${f('Type', ed?trSel('trType',c.type,{list:TC_TYPES}):c.type)}${f('Priority', ed?trSel('trPri',c.pri,{list:PRIS}):c.pri)}${f('Estimate', c.est||'None')}${f('AI Automated Test','None')}
-        ${f('References', ref)}${f('AI Priority', `<span class="tr-up" title="${esc(c.aiWhy||'')}">● ${c.aiPri||'Unprioritized'}</span>`)}${f('Automation Type','None')}${f('Template', c.tpl==='text'?'Text':'Steps')}
+        ${f('References', ref)}${f('Automation Type','None')}${f('Template', c.tpl==='text'?'Text':'Steps')}
         ${f('Section', esc(secName(c)), 2)}${f('Assigned To', esc(c.assignee||'None'))}${f('Bộ testcase', esc(KIDX[c.suite]?.name||'—'))}</div>
       <div class="tr-h4">Preconditions</div><div class="tr-tx" data-f="pre" contenteditable="${ed}">${esc(c.pre||'')||(ed?'':'—')}</div>
       ${trStepsHtml(c.tpl||'steps', c.steps, c.exp, ed)}
@@ -2268,11 +2266,6 @@ function trBulk(k, one){
   if(k==='remove'){ if(!confirm(`Lưu trữ ${cs.length} ca? Ca không bị xoá, khôi phục được ở “Ca đã lưu trữ”.`)) return; cs.forEach(c=>{c.status='archived';c.updated=nowTs();}); TCLOG.unshift({at:nowTs(),txt:`Lưu trữ ${cs.length} ca: ${ids.join(', ')}`}); tcView.sel=null; }
   if(k==='restore'){ cs.forEach(c=>{c.status='active';c.updated=nowTs();}); TCLOG.unshift({at:nowTs(),txt:`Khôi phục ${cs.length} ca: ${ids.join(', ')}`}); tcView.sel=null; }
   trChk.clear(); renderTc(); renderDocs(); toast(`Đã cập nhật ${cs.length} ca`);
-}
-function trPrioritize(){
-  const L=tcLast.filter(c=>c.status!=='archived'); let n={P1:0,P2:0,P3:0};
-  L.forEach(c=>{ const p = c.retest||c.run==='Fail'||c.pri==='Critical'||c.type==='Security' ? 'P1' : c.pri==='High' ? 'P2' : 'P3'; c.aiPri = p; c.aiWhy = c.retest?'Nghiệp vụ thay đổi':c.run==='Fail'?'Lần chạy trước Failed':c.pri+' · '+c.type; n[p]++; });
-  renderTc(); toast(`AI xếp ưu tiên ${L.length} ca: ${n.P1} P1 · ${n.P2} P2 · ${n.P3} P3`);
 }
 function trFilter(){
   const o=(f,arr)=>`<select class="input" data-tf="${f}">${arr.map(([v,l])=>`<option value="${v}" ${tcView[f]===v?'selected':''}>${l}</option>`).join('')}</select>`;
@@ -2331,7 +2324,7 @@ function trDocDetail(d, r, ed){
       <div class="tr-h4 nl" style="margin-top:2px">Test Labels</div>
       <div><span class="tr-lb ds">DocStudio${r.code&&r.code!=='—'?' · '+esc(r.code):''}</span>${sc?.retest?'<span class="tr-lb re">Cần test lại</span>':''}${sc?.manual?'<span class="tr-lb man">Sửa tay</span>':''}</div>
       <div class="tr-fb">${f('Type', ed?trSel('tdType',r.type,{list:TC_TYPES,on}):esc(r.type))}${f('Priority', ed?trSel('tdPri',r.pri,{list:PRIS,on}):esc(r.pri))}${f('Estimate','None')}${f('AI Automated Test','None')}
-        ${f('References', r.code&&r.code!=='—'?esc(r.code):'None')}${f('AI Priority','<span class="tr-up">● Unprioritized</span>')}${f('Automation Type','None')}${f('Template', d.tpl==='text'?'Text':'Steps')}
+        ${f('References', r.code&&r.code!=='—'?esc(r.code):'None')}${f('Automation Type','None')}${f('Template', d.tpl==='text'?'Text':'Steps')}
         ${f('Section', esc(r.section||'—'), 2)}${f('Testcase', sc?`<span class="lk" onclick="openTestcase('${sc.folder||sc.suite}');caseDetail('${sc.cid}')">${sc.cid}</span>`:'Chưa đồng bộ', 2)}</div>
       <div class="tr-h4">Preconditions</div><div class="tr-tx" data-f="pre" contenteditable="${ed}" oninput="${on}">${esc(r.pre||'')||(ed?'':'—')}</div>
       ${trStepsHtml(d.tpl||'steps', r.steps, r.exp, ed, on)}
