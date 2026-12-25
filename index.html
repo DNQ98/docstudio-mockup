@@ -536,6 +536,26 @@
   .rd-pct{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}.rd-pct b{font-size:38px;line-height:1;font-weight:500}.rd-pct span{font-size:22px;margin-bottom:10px}.rd-pct small{font-size:13px}
   .rd-bar{border:1px solid var(--tl);border-radius:4px}.rd-f{border:0;background:none;color:var(--tk);font-size:13.5px;cursor:pointer;padding:0}
   select.rd-st{border:0;border-radius:99px;padding:3px 8px;font-size:12.5px;font-weight:600;cursor:pointer;outline:1px solid var(--tl)}
+  .modal .box.trm{background:#fff;color:#1f2a37;border-color:#d5dbe3;width:min(720px,94vw);--tl:#e3e7ec;--tm:#6b7480;--tt:#1f2a37;--tk:#2f6fb7;--tn:#2e4a6b;--tb:#fff;--th:#f4f6f9}
+  .modal .box.trm #mTitle{color:#1f2a37}.modal .box.trm .collapse{color:#6b7480}.modal .box.trm #mBody{color:#1f2a37;line-height:1.5}
+  .modal .box.trm .card-h{background:#dde8f3;margin:-22px -22px 14px;padding:16px 22px 4px;border-radius:14px 14px 0 0}
+  .ti{font-size:13.5px;color:#1f2a37}.ti .lk{color:#2f6fb7;cursor:pointer}.ti .req{color:#c0392b}.ti .ok{color:#2e8540;font-weight:600}
+  .ti-head{display:flex;justify-content:space-between;font-size:16px;border-bottom:1px solid #cdd8e5;padding-bottom:8px;margin-bottom:6px}.ti-step{color:var(--tm)}
+  .ti-l{font-weight:700;margin:16px 0 6px}.ti-help{font-size:12.5px;color:var(--tm);margin-top:6px;line-height:1.5}
+  .ti-file{display:flex;align-items:center;gap:10px;border:1px solid #c5ced9;max-width:480px;cursor:pointer;font-size:13.5px}
+  .ti-btn{background:#eef1f5;border-right:1px solid #c5ced9;padding:5px 10px}
+  .ti-r{display:flex;gap:8px;align-items:flex-start;margin:10px 0 0 18px;cursor:pointer}.ti-r input{margin-top:3px;accent-color:#2f6fb7}
+  .ti-r.big{border:1px solid var(--tl);border-radius:6px;padding:10px 12px;margin:8px 0 0}.ti-r.big .mini{color:#1f2a37}
+  .ti .mini th,.ti .mini td{border-color:#d5dbe3;color:#1f2a37;background:#fff}
+  .ti-hr{border:0;border-top:1px solid #9fb6cf;max-width:450px;margin:18px 0 6px}
+  .ti-adv{display:flex;gap:16px}.ti-al{width:72px;text-align:right;padding-top:4px;flex-shrink:0}
+  .ti-tree{flex:1;max-height:230px;overflow:auto;border-left:1px dotted #9aa5b1;padding-left:8px}
+  .ti-node{display:flex;align-items:center;gap:6px;padding:3px 0;cursor:pointer}.ti-node svg{width:15px;height:15px;color:#e0a100}.ti-node .n{font-size:12px;color:var(--tm);margin-left:4px}
+  .ti-node input{accent-color:#2f6fb7;margin:0}
+  table.ti-map{width:100%;border-collapse:collapse;margin-top:10px}.ti-map th{text-align:left;font-size:12.5px;color:var(--tm);padding:6px;border-bottom:1px solid var(--tl)}.ti-map td{padding:5px 6px;border-bottom:1px solid #eef1f4}
+  .ti-map select{width:100%}
+  .ti-sum{font-size:13.5px;margin:4px 0 10px}.ti-prev{max-height:44vh;overflow:auto}
+  .ti-foot{display:flex;gap:10px;border-top:1px solid var(--tl);margin:18px -4px 0;padding-top:14px}.ti-foot .tr-btn svg{width:14px;height:14px}
   .drawer.wide{width:min(1440px,96vw)}
   .dbody.trb{display:flex;flex-direction:column;padding:16px 18px}
   .dbody.trb .tr{flex:1}
@@ -952,7 +972,7 @@ document.querySelectorAll('.collapse').forEach(b => { if(!b.closest('.modal')) b
 document.getElementById('onlyMissing').onchange = renderTrace;
 
 function openModal(t,b){ mTitle.textContent=t; mBody.innerHTML=b; modal.classList.add('on'); }
-function closeModal(){ modal.classList.remove('on'); document.querySelector('#modal .box').classList.remove('wide'); }
+function closeModal(){ modal.classList.remove('on'); document.querySelector('#modal .box').classList.remove('wide','trm'); }
 let tt; function toast(m){ const t=document.getElementById('toast'); t.textContent=m; t.classList.add('on'); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove('on'),2200); }
 
 // ================= IMPORT – thư viện nguồn theo chức năng =================
@@ -2029,25 +2049,24 @@ function detectFmt(){
 }
 let IMP = null;
 function openImport(fnId){
-  IMP = {step:1, fmt:null, file:'', headers:[], data:[], map:{}, mode: fnId?'one':'col', target: fnId || (tcView.folder||''), dup:'update', rows:[]};
+  IMP = {step:1, fmt:null, file:'', headers:[], data:[], map:{}, mode: fnId?'one':'col', target: fnId || (tcView.folder||''), dup:'update', rows:[], cfg:'new'};
   renderImp();
 }
 function loadImp(src, file){
-  if(!IMP.fmt){ toast('Chọn dạng test case trước'); return; }
   const r = (typeof src==='string' ? parseCSV(src) : src).map(x=>x.map(c=>c==null?'':String(c)));
   const hi = r.findIndex(x=>x.some(c=>c.trim()));
   if(hi<0 || r.length<hi+2){ toast('File không có dữ liệu'); return; }
   IMP.file=file; IMP.headers=r[hi].map(h=>h.trim()); IMP.data=r.slice(hi+1).filter(x=>x.some(c=>c.trim()));
-  autoMap(); IMP.detected = detectFmt();
-  if(IMP.map.fn===undefined && IMP.mode==='col') IMP.mode='one';
-  IMP.step=2; renderImp();
+  IMP.detected = detectFmt(); IMP.fmt = IMP.fmt || IMP.detected || 'steps'; autoMap(); impCfgApply();
+  if(IMP.map.fn===undefined && IMP.mode==='col' && IMP.target) IMP.mode='one';
+  renderImp();
 }
 function setFmt(f){ IMP.fmt=f; if(IMP.step>=2){ autoMap(); } renderImp(); }
 function impFile(inp){
   const f=inp.files[0]; if(!f) return; const rd=new FileReader();
   if(/\.csv$/i.test(f.name)){ rd.onload=()=>loadImp(rd.result.replace(/^﻿/,''), f.name); rd.readAsText(f,'utf-8'); }
   else if(window.XLSX){ rd.onload=()=>{ const wb=XLSX.read(rd.result,{type:'array'}); loadImp(XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:'',raw:false}), f.name); }; rd.readAsArrayBuffer(f); }
-  else { toast('Chưa tải được thư viện xlsx – dùng dữ liệu mẫu'); loadImp(demoRows(IMP.fmt), f.name); }
+  else { toast('Chưa tải được thư viện xlsx – dùng dữ liệu mẫu'); loadImp(demoRows(IMP.fmt||'steps'), f.name); }
 }
 function buildImpRows(){
   const g=(r,k)=> IMP.map[k]!==undefined ? String(r[IMP.map[k]]??'').trim() : '';
@@ -2076,51 +2095,75 @@ const tplMini = f => f==='text'
   ? `<table class="mini"><tr><th>Title</th><th>Steps</th><th>Expected Result</th></tr><tr><td>Ca A</td><td>1. …<br>2. …<br>3. …</td><td>Kết quả</td></tr></table>`
   : `<table class="mini"><tr><th>Title</th><th>Steps (Step)</th><th>Steps (Expected Result)</th></tr><tr><td>Ca A</td><td>1. …</td><td>KQ 1</td></tr><tr><td></td><td>2. …</td><td>KQ 2</td></tr><tr><td></td><td>3. …</td><td>KQ 3</td></tr></table>`;
 function renderImp(){
-  const steps = ['Dạng & nguồn','Ghép cột & đích','Xem trước'];
-  const head = `<div class="impsteps">${steps.map((s,i)=>`<span class="${IMP.step===i+1?'on':IMP.step>i+1?'done':''}"><b>${i+1}</b>${s}</span>`).join('<i></i>')}${IMP.fmt&&IMP.step>1?`<span class="pill violet" style="margin-left:auto">${TPL[IMP.fmt].label}</span>`:''}</div>`;
-  const fnOpts = sel => `<option value="">— Chọn chức năng —</option>` + KT.map(m=>`<optgroup label="${esc(m.name)}">${m.children.filter(f=>f.t==='Chức năng').map(f=>`<option value="${f.id}" ${sel===f.id?'selected':''}>${esc(f.name)}</option>`).join('')}</optgroup>`).join('');
-  let h = head;
-  if(IMP.step===1){
-    h += `<div style="font-weight:600;margin-bottom:8px">1. Chọn dạng test case <span style="color:#ff8a8a">*</span></div>
-      <div class="tplcards">${['text','steps'].map(f=>`<label class="tplcard ${IMP.fmt===f?'on':''}"><input type="radio" name="tplf" ${IMP.fmt===f?'checked':''} onchange="setFmt('${f}')">
-        <div><b>${TPL[f].label}</b><small>${TPL[f].desc}</small>${tplMini(f)}<span class="link" onclick="event.preventDefault();event.stopPropagation();downloadTemplate('${f}')"><i data-lucide="download" style="width:13px;height:13px;vertical-align:-2px"></i> Tải mẫu chuẩn (.xlsx)</span></div></label>`).join('')}</div>
-      <div style="font-weight:600;margin:16px 0 8px">2. Chọn file</div>
-      <label class="dropzone ${IMP.fmt?'':'off'}" style="display:block" ${IMP.fmt?'':'onclick="event.preventDefault();toast(\'Chọn dạng test case trước\')"'}><input type="file" hidden accept=".xlsx,.xls,.csv" ${IMP.fmt?'':'disabled'} onchange="impFile(this)"><i data-lucide="upload-cloud" style="width:24px;height:24px"></i><br>${IMP.fmt?`<b>Chọn file ${TPL[IMP.fmt].label}</b> .xlsx / .csv hoặc kéo thả vào đây`:'Chọn dạng test case ở trên trước'}</label>
-      <div style="display:flex;gap:14px;align-items:center;font-size:12.5px;margin-top:12px">${IMP.fmt?`<span class="link" onclick="loadImp(demoRows(IMP.fmt),'Du_lieu_mau_${IMP.fmt}.xlsx')">Dùng dữ liệu mẫu (${TPL[IMP.fmt].label})</span><span class="muted">·</span>`:''}<span class="muted">Section dạng “01 - Đăng nhập” tự khớp chức năng trong kho.</span></div>`;
-  } else if(IMP.step===2){
-    const other = IMP.detected && IMP.detected!==IMP.fmt ? IMP.detected : null;
-    h += `<div class="muted" style="font-size:12.5px;margin-bottom:10px">File: <b style="color:#fff">${esc(IMP.file)}</b> · ${IMP.data.length} dòng · ${IMP.headers.length} cột</div>
-      ${other?`<div class="errbox" style="margin:0 0 12px;display:flex;gap:10px;align-items:center"><span style="flex:1">File có vẻ là dạng <b>${TPL[other].label}</b>${other==='steps'?' (có dòng bước nối tiếp)':' (cột Steps gộp có dữ liệu)'} nhưng đang chọn ${TPL[IMP.fmt].label}.</span><button class="btn ghost sm" onclick="setFmt('${other}')">Chuyển sang ${TPL[other].label}</button></div>`:''}
-      <div style="font-weight:600;margin-bottom:8px">Import vào đâu?</div>
-      <label class="radio"><input type="radio" name="im" ${IMP.mode==='col'?'checked':''} ${IMP.map.fn===undefined?'disabled':''} onchange="IMP.mode='col';renderImp()"><span>Cả bộ / test suite theo cột “Section”<small>Mỗi ca vào thư mục của chức năng ghi ở Section; bộ testcase theo module của chức năng${IMP.map.fn===undefined?' · <b style="color:#ff8a8a">file chưa có cột Section</b>':''}</small></span></label>
-      <label class="radio"><input type="radio" name="im" ${IMP.mode==='one'?'checked':''} onchange="IMP.mode='one';renderImp()"><span>Tất cả vào một chức năng<small>Bỏ qua cột Section trong file</small></span></label>
-      ${IMP.mode==='one'?`<div class="field" style="margin:6px 0 0 28px"><select onchange="IMP.target=this.value">${fnOpts(IMP.target)}</select></div>`:''}
-      <div style="font-weight:600;margin:16px 0 8px">Ghép cột <span class="muted" style="font-weight:400;font-size:12px">· tự nhận theo mẫu ${TPL[IMP.fmt].label}; Suite, Created/Updated By/On được bỏ qua (CodePulse tự ghi)</span></div>
-      <div class="mapgrid">${impFields().filter(([k])=>!(k==='fn'&&IMP.mode==='one')).map(([k,l,req])=>`<label>${l}${req?' <span style="color:#ff8a8a">*</span>':''}</label><select onchange="IMP.map['${k}']=this.value===''?undefined:+this.value">${`<option value="">— Không dùng —</option>`+IMP.headers.map((x,i)=>`<option value="${i}" ${IMP.map[k]===i?'selected':''}>${esc(x)}</option>`).join('')}</select>`).join('')}</div>
-      <div style="font-weight:600;margin:16px 0 8px">Ca trùng (cùng ID, hoặc cùng Title trong cùng chức năng)</div>
-      <select onchange="IMP.dup=this.value" style="max-width:320px"><option value="update" ${IMP.dup==='update'?'selected':''}>Cập nhật ca đang có (giữ mã, lịch sử chạy)</option><option value="skip" ${IMP.dup==='skip'?'selected':''}>Bỏ qua</option><option value="new" ${IMP.dup==='new'?'selected':''}>Vẫn tạo ca mới</option></select>
-      <div style="display:flex;gap:8px;margin-top:18px"><button class="btn ghost" onclick="IMP.step=1;renderImp()">Quay lại</button><button class="btn green" onclick="impToPreview()">Xem trước</button></div>`;
+  const S=['Load File and Settings','File Format','Column Mapping','Preview & Import'], st=IMP.step;
+  const fnRadio = (id, name, lvl, n) => `<label class="ti-node" style="padding-left:${lvl*18}px"><input type="radio" name="impTo" ${IMP.mode==='one'&&IMP.target===id?'checked':''} onchange="IMP.mode='one';IMP.target='${id}';renderImp()"><i data-lucide="folder"></i>${esc(name)}${n!=null?`<span class="n">${n}</span>`:''}</label>`;
+  let h = `<div class="ti-head"><span>${S[st-1]}</span><span class="ti-step">${st}/4</span></div>`;
+  if(st===1){
+    h += `<div class="ti-l">File <span class="req">*</span></div>
+      <label class="ti-file"><input type="file" hidden accept=".csv,.xlsx,.xls" onchange="impFile(this)"><span class="ti-btn">Choose file</span><span>${IMP.file?esc(IMP.file)+` <b class="ok">· ${IMP.data.length} dòng, ${IMP.headers.length} cột</b>`:'No file chosen'}</span></label>
+      <div class="ti-help">Chọn file CSV hoặc Excel (.xlsx) theo mẫu OMICX. <span class="lk" onclick="downloadTemplate('steps')">Tải mẫu Steps</span> · <span class="lk" onclick="downloadTemplate('text')">Tải mẫu Text</span> · <span class="lk" onclick="loadImp(demoRows('steps'),'Du_lieu_mau_steps.xlsx')">Dùng dữ liệu mẫu</span></div>
+      <div class="ti-l">Format &amp; Mapping</div>
+      <label class="ti-r"><input type="radio" name="impCfg" ${IMP.cfg!=='file'?'checked':''} onchange="IMP.cfg='new';renderImp()"> Configure new mapping</label>
+      <label class="ti-r"><input type="radio" name="impCfg" ${IMP.cfg==='file'?'checked':''} onchange="IMP.cfg='file';renderImp()"> Load mapping from configuration file</label>
+      ${IMP.cfg==='file'?`<label class="ti-file" style="margin-left:24px"><input type="file" hidden accept=".json,.cfg" onchange="impCfgFile(this)"><span class="ti-btn">Choose file</span><span>${IMP.cfgName?esc(IMP.cfgName)+' <b class="ok">· đã nạp</b>':'File cấu hình .json đã lưu ở bước Column Mapping'}</span></label>`:''}
+      <hr class="ti-hr"><div class="ti-l">Advanced Options</div>
+      <div class="ti-adv"><span class="ti-al">Import To</span><div class="ti-tree">
+        <label class="ti-node"><input type="radio" name="impTo" ${IMP.mode==='col'?'checked':''} onchange="IMP.mode='col';renderImp()"><i data-lucide="layers"></i><b>Theo cột Section trong file</b><span class="n">cả bộ / test suite</span></label>
+        <div class="ti-node" style="color:var(--tm)"><i data-lucide="folder-open"></i>OMICX-TESTER</div>
+        ${KT.map(m=>`<div class="ti-node" style="padding-left:18px"><i data-lucide="folder"></i>${esc(m.name)}</div>`+m.children.filter(f=>f.t==='Chức năng').map(f=>fnRadio(f.id, f.name, 2, activeCases().filter(c=>c.folder===f.id).length)).join('')).join('')}
+      </div></div>`;
+  } else if(st===2){
+    const det = IMP.detected;
+    h += `<div class="ti-l">Template <span class="req">*</span></div>
+      ${['steps','text'].map(f=>`<label class="ti-r big"><input type="radio" name="impFmt" ${IMP.fmt===f?'checked':''} onchange="setFmt('${f}')"><div><b>${f==='steps'?'Test Case (Steps)':'Test Case (Text)'}</b>${det===f?' <span class="tr-lb ds">Nhận diện từ file</span>':''}<div class="ti-help" style="margin:2px 0 6px">${TPL[f].desc}</div>${tplMini(f)}</div></label>`).join('')}
+      ${det && det!==IMP.fmt?`<div class="tr-note" style="border-color:#e3cf7a;background:#fffbea">File có vẻ là dạng <b>${det==='steps'?'Steps':'Text'}</b> nhưng đang chọn ${IMP.fmt==='steps'?'Steps':'Text'}.</div>`:''}
+      <div class="ti-l">Dòng tiêu đề</div><div class="ti-help" style="margin-top:0">Dòng đầu tiên có dữ liệu là tiêu đề cột: <span class="mono">${IMP.headers.slice(0,6).map(esc).join(' · ')}${IMP.headers.length>6?' …':''}</span></div>`;
+  } else if(st===3){
+    h += `<div class="ti-help" style="margin-top:0">Tự ghép theo tên cột của mẫu ${IMP.fmt==='text'?'Text':'Steps'}. Suite, Created/Updated By/On được bỏ qua (CodePulse tự ghi).</div>
+      <table class="ti-map"><tr><th>Trường CodePulse</th><th>Cột trong file</th></tr>${impFields().filter(([k])=>!(k==='fn'&&IMP.mode==='one')).map(([k,l,req])=>`<tr><td>${l}${req?' <span class="req">*</span>':''}</td><td><select class="tr-in" onchange="IMP.map['${k}']=this.value===''?undefined:+this.value">${`<option value="">— Không dùng —</option>`+IMP.headers.map((x,i)=>`<option value="${i}" ${IMP.map[k]===i?'selected':''}>${esc(x)}</option>`).join('')}</select></td></tr>`).join('')}</table>
+      <div class="ti-l">Ca trùng (cùng ID, hoặc cùng Title trong cùng chức năng)</div>
+      <select class="tr-in" style="max-width:340px" onchange="IMP.dup=this.value"><option value="update" ${IMP.dup==='update'?'selected':''}>Cập nhật ca đang có (giữ mã, lịch sử chạy)</option><option value="skip" ${IMP.dup==='skip'?'selected':''}>Bỏ qua</option><option value="new" ${IMP.dup==='new'?'selected':''}>Vẫn tạo ca mới</option></select>
+      <div style="margin-top:12px"><span class="lk" onclick="impCfgSave()"><i data-lucide="download" style="width:13px;height:13px;vertical-align:-2px"></i> Lưu cấu hình mapping (.json) để dùng lại</span></div>`;
   } else {
-    const st = IMP.rows.map(r=>({r, s:impStatus(r)}));
-    const c = k => st.filter(x=>!x.r.skip && x.s[0]===k).length;
-    const ok = st.filter(x=>!x.r.skip && (x.s[0]==='new'||x.s[0]==='upd')).length;
-    const bad = st.filter(x=>!x.r.skip && (x.s[0]==='err'||x.s[0]==='nofn')).length;
-    const fnsHit = [...new Set(st.filter(x=>!x.r.skip&&x.r.fn&&(x.s[0]==='new'||x.s[0]==='upd')).map(x=>x.r.fn))];
-    h += `<div class="sp-sum"><span class="pill">${IMP.rows.length} ca từ ${IMP.data.length} dòng</span><span class="pill green">${c('new')} ca mới</span><span class="pill blue">${c('upd')} cập nhật</span><span class="pill">${c('same')} bỏ qua</span><span class="pill red">${bad} lỗi / không khớp</span></div>
-      <div class="muted" style="font-size:12px;margin:-4px 0 10px">→ ${fnsHit.length} chức năng: ${fnsHit.map(f=>esc(KIDX[f].name)).join(', ')||'—'}${IMP.dropped?` · <b style="color:#fbbf24">${IMP.dropped} dòng bước nối tiếp bị bỏ qua vì đang import dạng Text</b>`:''}</div>
-      <div class="imptable"><table><thead><tr><th style="width:4%"></th><th style="width:30%">Title</th><th style="width:26%">Chức năng đích (Section)</th><th style="width:14%">References</th><th>Trạng thái</th></tr></thead><tbody>
-      ${st.map(({r,s})=>{ const fn=KIDX[r.fn]; return `<tr style="${r.skip?'opacity:.4':''}"><td><input type="checkbox" ${r.skip?'':'checked'} onchange="IMP.rows[${r.i}].skip=!this.checked;renderImp()" title="Import ca này"></td>
-        <td><div style="color:#fff">${esc(r.title||'(trống)')}</div><div class="muted" style="font-size:11px">${esc(r.ext||'—')} · ${esc(r.type)} · ${esc(r.pri)} · ${r.nStep} bước</div></td>
-        <td>${IMP.mode==='col'?`<select style="padding:5px 8px;font-size:12px" onchange="IMP.rows[${r.i}].fn=this.value;IMP.rows[${r.i}].rule='';renderImp()">${fnOpts(r.fn)}</select>${r.fnText?`<div class="muted" style="font-size:11px;margin-top:3px">Section: “${esc(r.fnText)}”</div>`:''}`:esc(fn?.name||'')}</td>
-        <td>${fn?`<select style="padding:5px 8px;font-size:12px" onchange="IMP.rows[${r.i}].rule=this.value"><option value="">—</option>${fn.children.filter(x=>x.st==='ok').map(x=>`<option value="${x.id}" ${r.rule===x.id?'selected':''}>${esc(x.code||x.name.slice(0,18))}</option>`).join('')}</select>`:'<span class="dash">—</span>'}</td>
-        <td><span class="pill ${s[2]}">${s[1]}</span></td></tr>`; }).join('')}
-      </tbody></table></div>
-      ${bad?`<div class="errbox">${bad} ca lỗi / không khớp chức năng: sửa chức năng đích ở cột trên, hoặc bỏ tích để không import.</div>`:''}
-      <label class="chk" style="margin-top:12px"><input type="checkbox" id="impBase"> Tạo baseline sau khi import</label>
-      <div style="display:flex;gap:8px;margin-top:14px"><button class="btn ghost" onclick="IMP.step=2;renderImp()">Quay lại</button><button class="btn green" ${!ok||bad?'disabled style="opacity:.45"':''} onclick="doImport()"><i data-lucide="upload"></i>Import ${ok} ca</button></div>`;
+    const L = IMP.rows.map(r=>({r, s:impStatus(r)})), c=k=>L.filter(x=>!x.r.skip && x.s[0]===k).length;
+    const ok=L.filter(x=>!x.r.skip&&(x.s[0]==='new'||x.s[0]==='upd')).length, bad=L.filter(x=>!x.r.skip&&(x.s[0]==='err'||x.s[0]==='nofn')).length;
+    const fnSel = r => `<select class="tr-in sm" onchange="IMP.rows[${r.i}].fn=this.value;IMP.rows[${r.i}].rule='';renderImp()"><option value="">— Chọn chức năng —</option>${KT.map(m=>`<optgroup label="${esc(m.name)}">${m.children.filter(f=>f.t==='Chức năng').map(f=>`<option value="${f.id}" ${r.fn===f.id?'selected':''}>${esc(f.name)}</option>`).join('')}</optgroup>`).join('')}</select>`;
+    const pc = {green:'#2e8540', blue:'#2f6fb7', red:'#c0392b', '':'#6b7480'};
+    h += `<div class="ti-sum"><b>${IMP.rows.length}</b> ca từ ${IMP.data.length} dòng · <b style="color:#2e8540">${c('new')} mới</b> · <b style="color:#2f6fb7">${c('upd')} cập nhật</b> · ${c('same')} bỏ qua · <b style="color:#c0392b">${bad} lỗi</b>${IMP.dropped?` · ${IMP.dropped} dòng bước bị bỏ (dạng Text)`:''}</div>
+      <div class="ti-prev"><table class="tr-t"><colgroup><col style="width:34px"><col><col style="width:210px"><col style="width:170px"></colgroup><tr><th class="ch"></th><th>Title</th><th>Section đích</th><th>Trạng thái</th></tr>
+      ${L.map(({r,s})=>`<tr style="${r.skip?'opacity:.45':''}"><td class="ch"><input type="checkbox" ${r.skip?'':'checked'} onchange="IMP.rows[${r.i}].skip=!this.checked;renderImp()"></td>
+        <td style="white-space:normal"><div>${esc(r.title||'(trống)')}</div><div class="ti-help" style="margin:0">${esc(r.ext||'—')} · ${esc(r.type)} · ${esc(r.pri)} · ${r.nStep} bước</div></td>
+        <td>${IMP.mode==='col'?fnSel(r):esc(KIDX[r.fn]?.name||'')}</td><td style="white-space:normal"><span style="color:${pc[s[2]]};font-weight:600;font-size:12.5px">${s[1]}</span></td></tr>`).join('')}</table></div>
+      ${bad?`<div class="tr-note" style="border-color:#e5a4a4;background:#fdeeee">${bad} ca lỗi hoặc không khớp chức năng: chọn Section đích, hoặc bỏ tích để không import.</div>`:''}
+      <label class="ti-r" style="margin-top:10px"><input type="checkbox" id="impBase"> Tạo baseline sau khi import</label>`;
   }
-  openModal(IMP.target && IMP.mode==='one' && IMP.step===1 ? `Import test case vào “${KIDX[IMP.target]?.name}”` : 'Import test case / test suite', h);
-  document.querySelector('#modal .box').classList.add('wide'); lucide.createIcons();
+  const next = st<4 ? `<button class="tr-btn rf-ok" onclick="impNext()">Next <i data-lucide="arrow-right"></i></button>`
+    : `<button class="tr-btn rf-ok" onclick="doImport()" ${IMP.rows.some(r=>!r.skip&&['err','nofn'].includes(impStatus(r)[0]))||!IMP.rows.some(r=>!r.skip&&['new','upd'].includes(impStatus(r)[0]))?'disabled style="opacity:.45"':''}><i data-lucide="upload"></i>Import</button>`;
+  h += `<div class="ti-foot">${st>1?`<button class="tr-btn" onclick="IMP.step--;renderImp()"><i data-lucide="arrow-left"></i>Back</button>`:''}${next}<button class="tr-btn rf-no" onclick="closeModal()"><i data-lucide="x"></i>Cancel</button></div>`;
+  openModal('Import from CSV', `<div class="ti">${h}</div>`);
+  const b=document.querySelector('#modal .box'); b.classList.add('wide','trm'); lucide.createIcons();
+}
+function impNext(){
+  if(IMP.step===1){
+    if(!IMP.file){ toast('Chọn file để import'); return; }
+    if(IMP.mode==='one' && !IMP.target){ toast('Chọn nơi import (Import To)'); return; }
+    if(IMP.mode==='col' && IMP.map.fn===undefined){ toast('File không có cột Section – chọn 1 thư mục ở Import To'); return; }
+  }
+  if(IMP.step===3){ impToPreview(); return; }
+  IMP.step++; renderImp();
+}
+function impCfgSave(){
+  const cfg={fmt:IMP.fmt, mode:IMP.mode, dup:IMP.dup, map:Object.fromEntries(Object.entries(IMP.map).filter(([,v])=>v!==undefined).map(([k,v])=>[k,IMP.headers[v]]))};
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(cfg,null,2)],{type:'application/json'})); a.download='mapping_testcase_OMICX.json'; a.click(); toast('Đã lưu cấu hình mapping');
+}
+function impCfgFile(inp){
+  const f=inp.files[0]; if(!f) return; const rd=new FileReader();
+  rd.onload=()=>{ try{ IMP.cfgData=JSON.parse(rd.result); IMP.cfgName=f.name; impCfgApply(); renderImp(); toast('Đã nạp cấu hình mapping'); }catch(e){ toast('File cấu hình không hợp lệ'); } }; rd.readAsText(f);
+}
+function impCfgApply(){
+  const c=IMP.cfgData; if(!c||!IMP.headers.length) return;
+  if(c.fmt) IMP.fmt=c.fmt; if(c.dup) IMP.dup=c.dup;
+  Object.entries(c.map||{}).forEach(([k,h])=>{ const i=IMP.headers.findIndex(x=>norm(x)===norm(h)); if(i>-1) IMP.map[k]=i; });
 }
 function impToPreview(){
   const m=IMP.map, miss=[];
@@ -2129,7 +2172,7 @@ function impToPreview(){
   if(m.exp===undefined && m.expAlt===undefined) miss.push(IMP.fmt==='text'?'Expected Result':'Steps (Expected Result)');
   if(miss.length){ toast('Chưa ghép cột bắt buộc: '+miss.join(', ')); return; }
   if(IMP.mode==='one' && !IMP.target){ toast('Chọn chức năng đích'); return; }
-  IMP.dropped=0; buildImpRows(); IMP.step=3; renderImp();
+  IMP.dropped=0; buildImpRows(); IMP.step=4; renderImp();
 }
 function doImport(){
   const at=nowTs(); let add=0, upd=0; const fns=new Set();
@@ -2245,7 +2288,7 @@ function trModule(){
         <button class="it" onclick="trFilter()">Filter: <u>${fs.length?fs.join(', '):'None'}</u></button>
         <input id="tcQ" placeholder="Tìm C123, tiêu đề, R8, nhãn…" value="${esc(tcView.q)}">
       </div><span style="flex:1"></span><div class="grp">
-        ${arch?'':`<button class="it" onclick="trAddCase()"><i data-lucide="plus"></i>Add Case</button>`}
+        ${arch?'':`<button class="it" onclick="trAddCase()"><i data-lucide="plus"></i>Add Case</button><button class="it" onclick="openImport(tcView.folder||undefined)"><i data-lucide="file-up"></i>Import</button>`}
         <button class="it" onclick="trBulk('label')"><i data-lucide="tag"></i>Add Label</button>
         <button class="it" onclick="trBulk('assign')"><i data-lucide="user-plus"></i>Assign To</button>
         <button class="it" onclick="trBulk('result')"><i data-lucide="plus"></i>Add Results</button>

@@ -55,6 +55,11 @@ Dùng chung cho module Testcase (`#testcase`) và test case vừa sinh trong dra
   - **Trái:** cây Bộ testcase → thư mục, có Subgroups. Tự ẩn khi màn hẹp hơn 1640px, mở lại bằng nút đầu thanh công cụ.
   - **Giữa:** thanh công cụ gồm *Sort: Section / Priority / ID*, *Filter* (Type, Priority, Result, Source), ô tìm, *Add Label*, *Assign To*, *Add Results*, *Remove / Restore* (lưu trữ, không xoá) và *Columns*. Ca được nhóm theo Section, mỗi nhóm có số ca và thanh tiến độ Passed / Failed / Blocked / Retest / Untested. Bảng gồm ô chọn, ID, Title, Result và Test Labels (DocStudio · mã quy tắc, Import, Cần test lại, Sửa tay, nhãn tự thêm).
   - **Phải:** panel chi tiết gồm chấm trạng thái, ID, tiêu đề, nút *Edit* (sửa tay và gắn cờ xung đột khi đồng bộ lại), Test Labels, ô thông tin (Type, Priority, Estimate, References, Template, Section, Assigned To, Bộ testcase), Preconditions, Steps và Expected Result. Dạng Text hiện 2 khối, dạng Steps hiện bảng mỗi bước 1 dòng. Có 3 tab *Results & Comments / History & Context / Defects* (Push defect giả lập) và các nút *Add Result*, *Pass & Next ▾* (Failed / Blocked / Retest & Next), *Assign To*.
+- **Import from CSV (4 bước kiểu TestRail):** mở bằng nút *Import* trên thanh công cụ hoặc icon upload ở cây bộ testcase.
+  1. **Load File and Settings:** chọn file CSV/xlsx (hoặc dữ liệu mẫu). *Format & Mapping*: cấu hình mapping mới hoặc nạp file cấu hình .json. *Advanced Options → Import To*: theo cột Section trong file, hoặc vào 1 thư mục chức năng trên cây.
+  2. **File Format:** chọn Template Steps / Text, tự nhận diện dạng của file.
+  3. **Column Mapping:** ghép cột, chọn cách xử lý ca trùng, lưu cấu hình mapping (.json) để dùng lại.
+  4. **Preview & Import:** đếm ca mới / cập nhật / lỗi, sửa Section đích từng ca, bỏ tích ca không import.
 - **Thêm ca thủ công:**
   - Cách mở: nút *Add Case* trên thanh công cụ, hoặc link *Add Case | Add Subsection* dưới mỗi section.
   - Panel bên phải chuyển thành form: Title (bắt buộc), chọn Template Steps hoặc Text, Section, Type, Priority, Estimate, References, Assigned To, Preconditions, Steps và Expected Result.
